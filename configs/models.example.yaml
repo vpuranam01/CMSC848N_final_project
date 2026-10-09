@@ -1,0 +1,31 @@
+# Real run against models served by vLLM's OpenAI-compatible server on the
+# GPU box, e.g.:
+#   vllm serve Qwen/Qwen2.5-Coder-1.5B-Instruct --port 8000
+#   vllm serve Qwen/Qwen2.5-Coder-7B-Instruct   --port 8001
+#
+# Copy this file, fill in base_url with the GPU machine's address/ports,
+# and run:
+#   python -m router.cli.run_baseline --config configs/models.local.yaml
+
+benchmark: humaneval
+limit: null              # null = all 164 problems
+samples_per_problem: 1
+output_path: data/results/baseline.jsonl
+cache_dir: data/cache
+
+models:
+  - name: small
+    model_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+    base_url: "http://GPU_HOST:8000/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.2
+    timeout_s: 120
+
+  - name: large
+    model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    base_url: "http://GPU_HOST:8001/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.2
+    timeout_s: 120

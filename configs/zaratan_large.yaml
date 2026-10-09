@@ -1,0 +1,17 @@
+# Other half of the sequential single-GPU Zaratan run -- same port, run
+# after the small model's server has been shut down. See
+# scripts/zaratan/run_baseline.slurm.
+benchmark: humaneval
+limit: null
+samples_per_problem: 1
+output_path: data/results/zaratan_baseline.jsonl
+cache_dir: data/cache
+
+models:
+  - name: large
+    model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    base_url: "http://127.0.0.1:8000/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.2
+    timeout_s: 120

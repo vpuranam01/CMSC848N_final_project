@@ -1,0 +1,18 @@
+# Zero-GPU smoke test: exercises the full pipeline (load -> prompt ->
+# "generate" -> extract -> sandbox -> score -> record) with the mock
+# backend. Run with:
+#   python -m router.cli.run_baseline --config configs/smoke_test.yaml
+
+benchmark: humaneval
+limit: 5
+samples_per_problem: 1
+output_path: data/results/smoke_test.jsonl
+cache_dir: data/cache
+
+models:
+  - name: small
+    model_id: mock-small
+    backend: mock
+  - name: large
+    model_id: mock-large
+    backend: mock
