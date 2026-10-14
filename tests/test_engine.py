@@ -1,5 +1,5 @@
-from CMSC848N_final_project.src.router.routing.load_aware import EscalationKind
-from CMSC848N_final_project.src.router.simulation.engine import SimRequest, run_simulation
+from router.routing.load_aware import EscalationKind
+from router.simulation.engine import SimRequest, run_simulation
 
 
 def _req(idx, arrival, escalate_required, large_latency, risk=0.5, small_latency=1.0,

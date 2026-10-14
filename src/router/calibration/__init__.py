@@ -1,4 +1,4 @@
-from CMSC848N_final_project.src.router.calibration.thresholds import (
+from router.calibration.thresholds import (
     ThresholdResult,
     broadcast_threshold,
     calibrate_global_threshold,

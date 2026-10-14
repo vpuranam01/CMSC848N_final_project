@@ -1,8 +1,8 @@
 import pytest
 
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.evaluation.dataset import build_eval_items
-from CMSC848N_final_project.src.router.storage.records import RunRecord
+from router.data.types import Problem
+from router.evaluation.dataset import build_eval_items
+from router.storage.records import RunRecord
 
 PROBLEMS = [
     Problem(

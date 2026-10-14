@@ -16,8 +16,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem
-from CMSC848N_final_project.src.router.simulation.engine import SimMetrics, SimOutcome, SimRequest, run_simulation
+from router.evaluation.dataset import EvalItem
+from router.simulation.engine import SimMetrics, SimOutcome, SimRequest, run_simulation
 
 RequiredFn = Callable[[list[float], list[str]], list[bool]]
 

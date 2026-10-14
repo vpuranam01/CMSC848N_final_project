@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from CMSC848N_final_project.src.router.models.base import GenerationResult, ModelClient
+from router.models.base import GenerationResult, ModelClient
 
 
 def _default_responder(prompt: str) -> str:

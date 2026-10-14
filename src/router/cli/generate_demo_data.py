@@ -21,12 +21,12 @@ import argparse
 import datetime as dt
 import random
 
-from CMSC848N_final_project.src.router.config import ModelConfig
-from CMSC848N_final_project.src.router.data import load_humaneval
-from CMSC848N_final_project.src.router.execution import score_candidate
-from CMSC848N_final_project.src.router.generation import build_prompt, extract_code
-from CMSC848N_final_project.src.router.models.mock import MockModelClient
-from CMSC848N_final_project.src.router.storage import RunRecord, append_record
+from router.config import ModelConfig
+from router.data import load_humaneval
+from router.execution import score_candidate
+from router.generation import build_prompt, extract_code
+from router.models.mock import MockModelClient
+from router.storage import RunRecord, append_record
 
 
 def _make_responder(problems, correct_rate: float, rng: random.Random):

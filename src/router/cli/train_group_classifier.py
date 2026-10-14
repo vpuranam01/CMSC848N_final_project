@@ -14,8 +14,8 @@ from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.code_contests import load_code_contests_groups
+from router.classification.group_classifier import GroupClassifier
+from router.data.code_contests import load_code_contests_groups
 
 
 def main() -> None:

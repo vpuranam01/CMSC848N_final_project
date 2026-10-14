@@ -1,4 +1,4 @@
-from CMSC848N_final_project.src.router.simulation.traffic import TrafficConfig, generate_arrival_times
+from router.simulation.traffic import TrafficConfig, generate_arrival_times
 
 
 def test_arrivals_are_sorted_and_within_duration():

@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem
-from CMSC848N_final_project.src.router.simulation.engine import SimMetrics, SimOutcome
+from router.evaluation.dataset import EvalItem
+from router.simulation.engine import SimMetrics, SimOutcome
 
 
 @dataclass

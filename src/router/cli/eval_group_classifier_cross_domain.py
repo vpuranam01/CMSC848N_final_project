@@ -39,9 +39,9 @@ from pathlib import Path
 
 from sklearn.metrics import confusion_matrix
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.groups import ALL_GROUPS
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
+from router.classification.group_classifier import GroupClassifier
+from router.data.groups import ALL_GROUPS
+from router.data.humaneval import load_humaneval
 
 
 def main() -> None:

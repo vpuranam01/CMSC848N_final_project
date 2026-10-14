@@ -32,11 +32,11 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.groups import ALL_GROUPS
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
-from CMSC848N_final_project.src.router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.classification.group_classifier import GroupClassifier
+from router.data.groups import ALL_GROUPS
+from router.data.humaneval import load_humaneval
+from router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
+from router.evaluation.dataset import (
     EvalItem,
     build_eval_items,
     resolve_groups,
@@ -44,11 +44,11 @@ from CMSC848N_final_project.src.router.evaluation.dataset import (
     split_fingerprint,
     validate_split_fingerprint,
 )
-from CMSC848N_final_project.src.router.evaluation.failure_analysis import find_failure_examples
-from CMSC848N_final_project.src.router.evaluation.metrics import compute_metrics
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.simulation.traffic import TrafficConfig, generate_arrival_times
-from CMSC848N_final_project.src.router.storage.records import read_records
+from router.evaluation.failure_analysis import find_failure_examples
+from router.evaluation.metrics import compute_metrics
+from router.risk.risk_predictor import RiskPredictor
+from router.simulation.traffic import TrafficConfig, generate_arrival_times
+from router.storage.records import read_records
 
 PATTERNS = ["low", "normal", "bursty"]
 _METRIC_FIELDS = [

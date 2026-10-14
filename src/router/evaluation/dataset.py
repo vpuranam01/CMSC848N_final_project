@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING, Literal
 
 from sklearn.model_selection import train_test_split
 
-from CMSC848N_final_project.src.router.data.groups import assign_group
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.storage.records import RunRecord
+from router.data.groups import assign_group
+from router.data.types import Problem
+from router.storage.records import RunRecord
 
 if TYPE_CHECKING:
-    from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
+    from router.classification.group_classifier import GroupClassifier
 
 DuplicatePolicy = Literal["error", "first", "last", "majority_vote"]
 

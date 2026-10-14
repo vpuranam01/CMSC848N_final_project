@@ -1,5 +1,5 @@
-from CMSC848N_final_project.src.router.simulation.engine import SimMetrics, SimOutcome, SimRequest, run_simulation
-from CMSC848N_final_project.src.router.simulation.traffic import TrafficConfig, generate_arrival_times
+from router.simulation.engine import SimMetrics, SimOutcome, SimRequest, run_simulation
+from router.simulation.traffic import TrafficConfig, generate_arrival_times
 
 __all__ = [
     "SimRequest",

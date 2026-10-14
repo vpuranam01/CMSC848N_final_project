@@ -75,7 +75,7 @@ def run_python_snippet(
     """Run `code` as a standalone Python program and capture the result."""
     with tempfile.TemporaryDirectory(prefix="router_sandbox_") as tmpdir:
         script_path = Path(tmpdir) / "snippet.py"
-        script_path.write_text(code)
+        script_path.write_text(code, encoding="utf-8")
 
         preexec_fn = _limit_resources(memory_mb, cpu_s=int(timeout_s) + 2)
         try:
@@ -84,6 +84,8 @@ def run_python_snippet(
                 cwd=tmpdir,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout_s,
                 preexec_fn=preexec_fn,
             )

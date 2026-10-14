@@ -17,12 +17,12 @@ import datetime as dt
 import sys
 from collections import defaultdict
 
-from CMSC848N_final_project.src.router.config import RunConfig, load_run_config
-from CMSC848N_final_project.src.router.data import load_humaneval
-from CMSC848N_final_project.src.router.execution import score_candidate
-from CMSC848N_final_project.src.router.generation import build_prompt, extract_code
-from CMSC848N_final_project.src.router.models import build_client
-from CMSC848N_final_project.src.router.storage import RunRecord, append_record
+from router.config import RunConfig, load_run_config
+from router.data import load_humaneval
+from router.execution import score_candidate
+from router.generation import build_prompt, extract_code
+from router.models import build_client
+from router.storage import RunRecord, append_record
 
 
 def run(cfg: RunConfig) -> bool:

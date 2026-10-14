@@ -1,5 +1,5 @@
-from CMSC848N_final_project.src.router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem
+from router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
+from router.evaluation.dataset import EvalItem
 
 DP = "dynamic_programming"
 ARR = "arrays_strings"

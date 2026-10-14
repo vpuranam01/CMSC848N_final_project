@@ -1,4 +1,4 @@
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
+from router.classification.group_classifier import GroupClassifier
 
 # Small, clearly-separable synthetic corpus so a TF-IDF + logistic model
 # can learn it deterministically without needing real benchmark data.

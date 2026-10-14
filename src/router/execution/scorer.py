@@ -2,16 +2,20 @@
 runs it through the sandbox to get a pass/fail label.
 
 Candidate code is expected to be a *complete* function definition (as
-produced by `generation.prompting` + `generation.extraction`), not a bare
-continuation of `problem.prompt` -- see prompting.py for why.
+produced by `generation.prompting` + `generation.extraction`). The
+problem's own prompt is placed in front of it because HumanEval prompts
+carry imports (e.g. `from typing import List`) and, for a few problems
+(HumanEval/10, 32, 38, 50), helper functions the solution calls. The
+prompt's docstring-only stub of the entry point is then redefined by the
+candidate's full definition.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.execution.sandbox import SandboxResult, run_python_snippet
+from router.data.types import Problem
+from router.execution.sandbox import SandboxResult, run_python_snippet
 
 
 @dataclass
@@ -23,7 +27,12 @@ class ScoreResult:
 
 
 def build_program(candidate_code: str, problem: Problem) -> str:
-    return f"{candidate_code}\n\n{problem.test}\n\ncheck({problem.entry_point})\n"
+    return (
+        f"{problem.prompt}\n"
+        f"{candidate_code}\n\n"
+        f"{problem.test}\n\n"
+        f"check({problem.entry_point})\n"
+    )
 
 
 def score_candidate(

@@ -11,7 +11,7 @@ import time
 
 import requests
 
-from CMSC848N_final_project.src.router.models.base import GenerationResult, ModelClient
+from router.models.base import GenerationResult, ModelClient
 
 
 class OpenAICompatibleClient(ModelClient):

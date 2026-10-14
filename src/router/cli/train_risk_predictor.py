@@ -21,16 +21,16 @@ import argparse
 import json
 from pathlib import Path
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.classification.group_classifier import GroupClassifier
+from router.data.humaneval import load_humaneval
+from router.evaluation.dataset import (
     build_eval_items,
     resolve_groups,
     split_eval_items_3way,
     split_fingerprint,
 )
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.storage.records import read_records
+from router.risk.risk_predictor import RiskPredictor
+from router.storage.records import read_records
 
 
 def main() -> None:

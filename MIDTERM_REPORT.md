@@ -29,7 +29,7 @@ different: it evaluates the group classifier (trained on real CodeContests
 data in step 2) against real HumanEval reference labels — this is this
 project's one piece of real preliminary evidence, and the only part of the
 demo whose numbers should be read as a finding (see §4.1). `pytest -q` runs
-the 89-test suite covering every module.
+the 91-test suite covering every module.
 
 **On the problem counts below**: the demo uses 80 of HumanEval's 164
 problems (a deliberately small subset so the local demo stays fast; full

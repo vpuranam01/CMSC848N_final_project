@@ -5,7 +5,7 @@ offline so the rest of the suite stays runnable without network access.
 import pytest
 import requests
 
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
+from router.data.humaneval import load_humaneval
 
 
 def _online() -> bool:

@@ -1,4 +1,4 @@
-from CMSC848N_final_project.src.router.generation.extraction import extract_code
+from router.generation.extraction import extract_code
 
 
 def test_extracts_python_fenced_block():
