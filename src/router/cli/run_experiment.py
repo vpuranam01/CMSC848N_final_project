@@ -34,7 +34,7 @@ from pathlib import Path
 
 from router.classification.group_classifier import GroupClassifier
 from router.data.groups import ALL_GROUPS
-from router.data.humaneval import load_humaneval
+from router.data.benchmarks import BENCHMARKS, load_benchmark
 from router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
 from router.evaluation.dataset import (
     EvalItem,
@@ -164,7 +164,7 @@ def _run_one_group_source(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", required=True)
-    parser.add_argument("--benchmark", default="humaneval")
+    parser.add_argument("--benchmark", choices=BENCHMARKS, default="humaneval")
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--group-classifier", default=None)
     parser.add_argument("--risk-predictor", required=True)
@@ -184,9 +184,7 @@ def main() -> None:
     parser.add_argument("--output", default="data/results/experiment_report.json")
     args = parser.parse_args()
 
-    if args.benchmark != "humaneval":
-        raise ValueError(f"Unsupported benchmark: {args.benchmark!r}")
-    problems = load_humaneval(cache_dir=args.cache_dir, with_groups=True)
+    problems = load_benchmark(args.benchmark, cache_dir=args.cache_dir, with_groups=True)
     records = read_records(args.records)
     items = build_eval_items(problems, records)
 

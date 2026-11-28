@@ -15,6 +15,10 @@ reference it's built on. For a one-command reproduction, run
 `bash scripts/run_demo.sh` -- see MIDTERM_REPORT.md §0 for what it does
 and why, and §4 below for the CLIs it chains together.
 
+**After the midterm:** see `POST_MIDTERM_PROGRESS.md` for the response to the
+midterm feedback -- the failure taxonomy, the docstring-example cascade, MBPP+
+support and results, and next steps.
+
 ## 1. The research idea, in one paragraph
 
 Route each coding request to either a small (cheap) or large (expensive) code

@@ -4,7 +4,7 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/cache/
-data/results/
+data/results/*.bak
 *.egg-info/
 .DS_Store
 .claude/
