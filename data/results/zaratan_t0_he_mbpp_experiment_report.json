@@ -1,0 +1,2053 @@
+{
+  "reference_labels": {
+    "low": {
+      "always_small": {
+        "overall_pass_rate": 0.5779467680608364,
+        "pass_rate_delta_vs_always_large": -0.19771863117870725,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_small_retained_failure_rate": 0.6,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_final_failure_rate": 0.6,
+        "pct_to_large": 0.0,
+        "missed_escalations": 111,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.1827600933611393,
+        "latency_p95_s": 1.0246920559555288
+      },
+      "always_large": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.48192966740586135,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4957629395697642
+      },
+      "random": {
+        "overall_pass_rate": 0.6615969581749049,
+        "pass_rate_delta_vs_always_large": -0.11406844106463876,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.44594594594594594,
+          "math_greedy": 0.43103448275862066,
+          "dynamic_programming": 0.5384615384615384
+        },
+        "worst_group_small_retained_failure_rate": 0.5384615384615384,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.31007751937984496,
+          "math_greedy": 0.3394495412844037,
+          "dynamic_programming": 0.48
+        },
+        "worst_group_final_failure_rate": 0.48,
+        "pct_to_large": 0.44866920152091255,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 72,
+        "gpu_utilization": 0.16393375987909314,
+        "throughput_per_s": 0.1980098893347137,
+        "avg_queue_depth": 0.18692238305142383,
+        "p95_queue_depth": 1.0,
+        "latency_p50_s": 0.37139466032385826,
+        "latency_p95_s": 1.782565700657986
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.7680608365019012,
+        "pass_rate_delta_vs_always_large": -0.0076045627376425395,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.2692307692307692,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.2692307692307692,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.20930232558139536,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 0.9011406844106464,
+        "missed_escalations": 7,
+        "unnecessary_escalations": 133,
+        "gpu_utilization": 0.3251227955427597,
+        "throughput_per_s": 0.39690339677642095,
+        "avg_queue_depth": 0.430361016779508,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8176200743764639,
+        "latency_p95_s": 2.4354228820613733
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.7718631178707225,
+        "pass_rate_delta_vs_always_large": -0.0038022813688212143,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.25925925925925924,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.25925925925925924,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.20155038759689922,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 0.8973384030418251,
+        "missed_escalations": 7,
+        "unnecessary_escalations": 132,
+        "gpu_utilization": 0.3217576607520456,
+        "throughput_per_s": 0.39522869889972717,
+        "avg_queue_depth": 0.4253652913247101,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8176200743764639,
+        "latency_p95_s": 2.4354228820613733
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.4843384416314709,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4646596703492585
+      }
+    },
+    "normal": {
+      "always_small": {
+        "overall_pass_rate": 0.5793991416309013,
+        "pass_rate_delta_vs_always_large": -0.2240343347639484,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_small_retained_failure_rate": 0.5204081632653061,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_final_failure_rate": 0.5204081632653061,
+        "pct_to_large": 0.0,
+        "missed_escalations": 490,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 675,
+        "gpu_utilization": 0.9990173910550273,
+        "throughput_per_s": 1.278518304228567,
+        "avg_queue_depth": 182.29622833377604,
+        "p95_queue_depth": 362.0,
+        "latency_p50_s": 135.98598140356717,
+        "latency_p95_s": 295.9467891040519
+      },
+      "random": {
+        "overall_pass_rate": 0.6695278969957081,
+        "pass_rate_delta_vs_always_large": -0.1339055793991416,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.468,
+          "arrays_strings": 0.3954248366013072,
+          "dynamic_programming": 0.56
+        },
+        "worst_group_small_retained_failure_rate": 0.56,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32987551867219916,
+          "arrays_strings": 0.31794871794871793,
+          "dynamic_programming": 0.40816326530612246
+        },
+        "worst_group_final_failure_rate": 0.40816326530612246,
+        "pct_to_large": 0.4798283261802575,
+        "missed_escalations": 266,
+        "unnecessary_escalations": 335,
+        "gpu_utilization": 0.7185292469642552,
+        "throughput_per_s": 0.9317375776410642,
+        "avg_queue_depth": 2.1077518039400807,
+        "p95_queue_depth": 7.0,
+        "latency_p50_s": 0.5089294724166393,
+        "latency_p95_s": 5.123364981029741
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.8,
+        "pass_rate_delta_vs_always_large": -0.0034334763948496994,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.25663716814159293,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.25663716814159293,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.21025641025641026,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 0.9030042918454936,
+        "missed_escalations": 29,
+        "unnecessary_escalations": 591,
+        "gpu_utilization": 0.9980066037603899,
+        "throughput_per_s": 1.2405009219930392,
+        "avg_queue_depth": 140.96640239982787,
+        "p95_queue_depth": 283.0,
+        "latency_p50_s": 97.80560233627716,
+        "latency_p95_s": 236.59610945045802
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.8025751072961373,
+        "pass_rate_delta_vs_always_large": -0.0008583690987123971,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.25,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.25,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20512820512820512,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 0.9004291845493563,
+        "missed_escalations": 29,
+        "unnecessary_escalations": 588,
+        "gpu_utilization": 0.9979923325642166,
+        "throughput_per_s": 1.24581908581118,
+        "avg_queue_depth": 136.83916577062533,
+        "p95_queue_depth": 275.0,
+        "latency_p50_s": 93.17246963906757,
+        "latency_p95_s": 230.5679150443882
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.8025751072961373,
+        "pass_rate_delta_vs_always_large": -0.0008583690987123971,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.24347826086956523,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.24347826086956523,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20512820512820512,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 0.9012875536480687,
+        "missed_escalations": 28,
+        "unnecessary_escalations": 588,
+        "gpu_utilization": 0.9989366427894618,
+        "throughput_per_s": 1.247006711250466,
+        "avg_queue_depth": 136.84796279216798,
+        "p95_queue_depth": 275.0,
+        "latency_p50_s": 93.17246963906757,
+        "latency_p95_s": 230.5679150443882,
+        "failure_examples": {
+          "missed_escalations": [
+            {
+              "task_id": "Mbpp/313",
+              "group": "arrays_strings",
+              "risk": 0.37189123676473645,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/436",
+              "group": "arrays_strings",
+              "risk": 0.3706616902384835,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/885",
+              "group": "arrays_strings",
+              "risk": 0.3686078601315886,
+              "escalated": false
+            },
+            {
+              "task_id": "HumanEval/26",
+              "group": "arrays_strings",
+              "risk": 0.3641664967327108,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/790",
+              "group": "arrays_strings",
+              "risk": 0.3205118616725852,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/69",
+              "group": "arrays_strings",
+              "risk": 0.30099958876436195,
+              "escalated": false
+            }
+          ],
+          "double_failures": [
+            {
+              "task_id": "Mbpp/626",
+              "group": "math_greedy",
+              "risk": 0.6488043510176879,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/158",
+              "group": "math_greedy",
+              "risk": 0.647584743198436,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/881",
+              "group": "math_greedy",
+              "risk": 0.6402515088278581,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/594",
+              "group": "math_greedy",
+              "risk": 0.6378041928412237,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/510",
+              "group": "dynamic_programming",
+              "risk": 0.6230966536724158,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/145",
+              "group": "arrays_strings",
+              "risk": 0.619098266659052,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/780",
+              "group": "arrays_strings",
+              "risk": 0.6142041138372426,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/347",
+              "group": "math_greedy",
+              "risk": 0.6141921584971068,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/140",
+              "group": "arrays_strings",
+              "risk": 0.611845269119868,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/752",
+              "group": "dynamic_programming",
+              "risk": 0.6096327530032857,
+              "escalated": true
+            }
+          ],
+          "harmful_escalations": [
+            {
+              "task_id": "Mbpp/211",
+              "group": "math_greedy",
+              "risk": 0.5914480149477824,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/453",
+              "group": "math_greedy",
+              "risk": 0.5766507386297741,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/368",
+              "group": "arrays_strings",
+              "risk": 0.5200686123429992,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/351",
+              "group": "arrays_strings",
+              "risk": 0.5158432895017075,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/905",
+              "group": "math_greedy",
+              "risk": 0.5144883931832845,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/76",
+              "group": "math_greedy",
+              "risk": 0.49696667047597826,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/50",
+              "group": "arrays_strings",
+              "risk": 0.4659781446709859,
+              "escalated": true
+            }
+          ]
+        }
+      }
+    },
+    "bursty": {
+      "always_small": {
+        "overall_pass_rate": 0.5807504078303426,
+        "pass_rate_delta_vs_always_large": -0.22267536704730828,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_small_retained_failure_rate": 0.5098039215686274,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_final_failure_rate": 0.5098039215686274,
+        "pct_to_large": 0.0,
+        "missed_escalations": 514,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 712,
+        "gpu_utilization": 0.9999115481845536,
+        "throughput_per_s": 1.2759151333151966,
+        "avg_queue_depth": 247.60958070263482,
+        "p95_queue_depth": 456.0,
+        "latency_p50_s": 200.5966045909157,
+        "latency_p95_s": 369.97214777060356
+      },
+      "random": {
+        "overall_pass_rate": 0.6712887438825449,
+        "pass_rate_delta_vs_always_large": -0.132137030995106,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.46387832699619774,
+          "arrays_strings": 0.39751552795031053,
+          "dynamic_programming": 0.5490196078431373
+        },
+        "worst_group_small_retained_failure_rate": 0.5490196078431373,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32938856015779094,
+          "arrays_strings": 0.31766612641815234,
+          "dynamic_programming": 0.39215686274509803
+        },
+        "worst_group_final_failure_rate": 0.39215686274509803,
+        "pct_to_large": 0.4812398042414356,
+        "missed_escalations": 278,
+        "unnecessary_escalations": 354,
+        "gpu_utilization": 0.7626582209667643,
+        "throughput_per_s": 0.9837499055652247,
+        "avg_queue_depth": 15.61381387962081,
+        "p95_queue_depth": 48.0,
+        "latency_p50_s": 0.6728690969845843,
+        "latency_p95_s": 33.778510251113744
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.8017944535073409,
+        "pass_rate_delta_vs_always_large": -0.0016313213703099683,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.23387096774193547,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.23387096774193547,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.2106969205834684,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 0.8988580750407831,
+        "missed_escalations": 29,
+        "unnecessary_escalations": 617,
+        "gpu_utilization": 0.9999046519871061,
+        "throughput_per_s": 1.2362827465015194,
+        "avg_queue_depth": 199.7622171530711,
+        "p95_queue_depth": 365.0,
+        "latency_p50_s": 139.08338413914296,
+        "latency_p95_s": 303.6944183684924
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.8042414355628059,
+        "pass_rate_delta_vs_always_large": 0.0008156606851550396,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.2283464566929134,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.2283464566929134,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20583468395461912,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 0.8964110929853181,
+        "missed_escalations": 29,
+        "unnecessary_escalations": 614,
+        "gpu_utilization": 0.9999040027817233,
+        "throughput_per_s": 1.2413118698530325,
+        "avg_queue_depth": 195.73927952495217,
+        "p95_queue_depth": 357.0,
+        "latency_p50_s": 134.47031595533025,
+        "latency_p95_s": 297.6662239624226
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.8042414355628059,
+        "pass_rate_delta_vs_always_large": 0.0008156606851550396,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": 0.2222222222222222,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.2222222222222222,
+        "n_groups_exceeding_budget": 1,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20583468395461912,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 0.8972267536704731,
+        "missed_escalations": 28,
+        "unnecessary_escalations": 614,
+        "gpu_utilization": 0.9999040889182204,
+        "throughput_per_s": 1.241326542752664,
+        "avg_queue_depth": 196.5634035045206,
+        "p95_queue_depth": 358.0,
+        "latency_p50_s": 135.06458786842975,
+        "latency_p95_s": 297.79608814897483
+      }
+    }
+  },
+  "predicted_labels": {
+    "low": {
+      "always_small": {
+        "overall_pass_rate": 0.5779467680608364,
+        "pass_rate_delta_vs_always_large": -0.19771863117870725,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_small_retained_failure_rate": 0.6,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_final_failure_rate": 0.6,
+        "pct_to_large": 0.0,
+        "missed_escalations": 111,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.1827600933611393,
+        "latency_p95_s": 1.0246920559555288
+      },
+      "always_large": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.48192966740586135,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4957629395697642
+      },
+      "random": {
+        "overall_pass_rate": 0.6615969581749049,
+        "pass_rate_delta_vs_always_large": -0.11406844106463876,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.44594594594594594,
+          "math_greedy": 0.43103448275862066,
+          "dynamic_programming": 0.5384615384615384
+        },
+        "worst_group_small_retained_failure_rate": 0.5384615384615384,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.31007751937984496,
+          "math_greedy": 0.3394495412844037,
+          "dynamic_programming": 0.48
+        },
+        "worst_group_final_failure_rate": 0.48,
+        "pct_to_large": 0.44866920152091255,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 72,
+        "gpu_utilization": 0.16393375987909314,
+        "throughput_per_s": 0.1980098893347137,
+        "avg_queue_depth": 0.18692238305142383,
+        "p95_queue_depth": 1.0,
+        "latency_p50_s": 0.37139466032385826,
+        "latency_p95_s": 1.782565700657986
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.752851711026616,
+        "pass_rate_delta_vs_always_large": -0.02281368821292773,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.23333333333333334,
+          "math_greedy": 0.2857142857142857,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.20930232558139536,
+          "math_greedy": 0.26605504587155965,
+          "dynamic_programming": 0.36
+        },
+        "worst_group_final_failure_rate": 0.36,
+        "pct_to_large": 0.7984790874524715,
+        "missed_escalations": 14,
+        "unnecessary_escalations": 113,
+        "gpu_utilization": 0.2895379710675502,
+        "throughput_per_s": 0.35168655410568944,
+        "avg_queue_depth": 0.373565363170022,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.7285282695665956,
+        "latency_p95_s": 2.3978621333837506
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.752851711026616,
+        "pass_rate_delta_vs_always_large": -0.02281368821292773,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.23333333333333334,
+          "math_greedy": 0.2857142857142857,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.20930232558139536,
+          "math_greedy": 0.26605504587155965,
+          "dynamic_programming": 0.36
+        },
+        "worst_group_final_failure_rate": 0.36,
+        "pct_to_large": 0.7984790874524715,
+        "missed_escalations": 14,
+        "unnecessary_escalations": 113,
+        "gpu_utilization": 0.2895379710675502,
+        "throughput_per_s": 0.35168655410568944,
+        "avg_queue_depth": 0.373565363170022,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.7285282695665956,
+        "latency_p95_s": 2.3978621333837506
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.4844684516190684,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4646596703492585
+      }
+    },
+    "normal": {
+      "always_small": {
+        "overall_pass_rate": 0.5793991416309013,
+        "pass_rate_delta_vs_always_large": -0.2240343347639484,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_small_retained_failure_rate": 0.5204081632653061,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_final_failure_rate": 0.5204081632653061,
+        "pct_to_large": 0.0,
+        "missed_escalations": 490,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 675,
+        "gpu_utilization": 0.9990173910550273,
+        "throughput_per_s": 1.278518304228567,
+        "avg_queue_depth": 182.29622833377604,
+        "p95_queue_depth": 362.0,
+        "latency_p50_s": 135.98598140356717,
+        "latency_p95_s": 295.9467891040519
+      },
+      "random": {
+        "overall_pass_rate": 0.6695278969957081,
+        "pass_rate_delta_vs_always_large": -0.1339055793991416,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.468,
+          "arrays_strings": 0.3954248366013072,
+          "dynamic_programming": 0.56
+        },
+        "worst_group_small_retained_failure_rate": 0.56,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32987551867219916,
+          "arrays_strings": 0.31794871794871793,
+          "dynamic_programming": 0.40816326530612246
+        },
+        "worst_group_final_failure_rate": 0.40816326530612246,
+        "pct_to_large": 0.4798283261802575,
+        "missed_escalations": 266,
+        "unnecessary_escalations": 335,
+        "gpu_utilization": 0.7185292469642552,
+        "throughput_per_s": 0.9317375776410642,
+        "avg_queue_depth": 2.1077518039400807,
+        "p95_queue_depth": 7.0,
+        "latency_p50_s": 0.5089294724166393,
+        "latency_p95_s": 5.123364981029741
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.7751072961373391,
+        "pass_rate_delta_vs_always_large": -0.028326180257510658,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.2967032967032967,
+          "arrays_strings": 0.248,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21784232365145229,
+          "arrays_strings": 0.2222222222222222,
+          "dynamic_programming": 0.2755102040816326
+        },
+        "worst_group_final_failure_rate": 0.2755102040816326,
+        "pct_to_large": 0.8077253218884121,
+        "missed_escalations": 62,
+        "unnecessary_escalations": 513,
+        "gpu_utilization": 0.9957674477264611,
+        "throughput_per_s": 1.2432893271308827,
+        "avg_queue_depth": 85.16949986786001,
+        "p95_queue_depth": 174.0,
+        "latency_p50_s": 43.7440695409249,
+        "latency_p95_s": 148.06320768693047
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.7751072961373391,
+        "pass_rate_delta_vs_always_large": -0.028326180257510658,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.2967032967032967,
+          "arrays_strings": 0.248,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21784232365145229,
+          "arrays_strings": 0.2222222222222222,
+          "dynamic_programming": 0.2755102040816326
+        },
+        "worst_group_final_failure_rate": 0.2755102040816326,
+        "pct_to_large": 0.8077253218884121,
+        "missed_escalations": 62,
+        "unnecessary_escalations": 513,
+        "gpu_utilization": 0.9957674477264611,
+        "throughput_per_s": 1.2432893271308827,
+        "avg_queue_depth": 85.16949986786001,
+        "p95_queue_depth": 174.0,
+        "latency_p50_s": 43.7440695409249,
+        "latency_p95_s": 148.06320768693047
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.7751072961373391,
+        "pass_rate_delta_vs_always_large": -0.028326180257510658,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.3,
+          "arrays_strings": 0.248,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21784232365145229,
+          "arrays_strings": 0.2222222222222222,
+          "dynamic_programming": 0.2755102040816326
+        },
+        "worst_group_final_failure_rate": 0.2755102040816326,
+        "pct_to_large": 0.8085836909871245,
+        "missed_escalations": 62,
+        "unnecessary_escalations": 514,
+        "gpu_utilization": 0.9988170067389044,
+        "throughput_per_s": 1.2446105697739547,
+        "avg_queue_depth": 85.17837430669623,
+        "p95_queue_depth": 174.0,
+        "latency_p50_s": 43.7440695409249,
+        "latency_p95_s": 148.06320768693047,
+        "failure_examples": {
+          "missed_escalations": [
+            {
+              "task_id": "Mbpp/320",
+              "group": "math_greedy",
+              "risk": 0.37722519328805937,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/423",
+              "group": "dynamic_programming",
+              "risk": 0.37480287769699905,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/299",
+              "group": "arrays_strings",
+              "risk": 0.37215616781976696,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/305",
+              "group": "arrays_strings",
+              "risk": 0.3694501098075105,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/885",
+              "group": "arrays_strings",
+              "risk": 0.3686078601315886,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/850",
+              "group": "math_greedy",
+              "risk": 0.36152093722223305,
+              "escalated": false
+            },
+            {
+              "task_id": "HumanEval/103",
+              "group": "math_greedy",
+              "risk": 0.36070250668470655,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/494",
+              "group": "math_greedy",
+              "risk": 0.34758320083542726,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/313",
+              "group": "arrays_strings",
+              "risk": 0.33307119916908123,
+              "escalated": false
+            },
+            {
+              "task_id": "Mbpp/436",
+              "group": "arrays_strings",
+              "risk": 0.33190217904083974,
+              "escalated": false
+            }
+          ],
+          "double_failures": [
+            {
+              "task_id": "Mbpp/510",
+              "group": "dynamic_programming",
+              "risk": 0.6774658440701917,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/780",
+              "group": "arrays_strings",
+              "risk": 0.675871197880489,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/140",
+              "group": "arrays_strings",
+              "risk": 0.6736890846196592,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/490",
+              "group": "arrays_strings",
+              "risk": 0.6579392706495558,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/881",
+              "group": "math_greedy",
+              "risk": 0.6402515088278581,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/936",
+              "group": "arrays_strings",
+              "risk": 0.6192038390307766,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/260",
+              "group": "dynamic_programming",
+              "risk": 0.6183208875841794,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/752",
+              "group": "dynamic_programming",
+              "risk": 0.6096327530032857,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/114",
+              "group": "arrays_strings",
+              "risk": 0.5991661769450002,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/626",
+              "group": "math_greedy",
+              "risk": 0.592509795331403,
+              "escalated": true
+            }
+          ],
+          "harmful_escalations": [
+            {
+              "task_id": "Mbpp/368",
+              "group": "arrays_strings",
+              "risk": 0.5866564453281661,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/351",
+              "group": "arrays_strings",
+              "risk": 0.5825467943023713,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/453",
+              "group": "math_greedy",
+              "risk": 0.5766507386297741,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/50",
+              "group": "arrays_strings",
+              "risk": 0.5333366321732812,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/905",
+              "group": "math_greedy",
+              "risk": 0.5144883931832845,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/10",
+              "group": "arrays_strings",
+              "risk": 0.44402347195005065,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/211",
+              "group": "math_greedy",
+              "risk": 0.4232269285127918,
+              "escalated": true
+            }
+          ]
+        }
+      }
+    },
+    "bursty": {
+      "always_small": {
+        "overall_pass_rate": 0.5807504078303426,
+        "pass_rate_delta_vs_always_large": -0.22267536704730828,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_small_retained_failure_rate": 0.5098039215686274,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_final_failure_rate": 0.5098039215686274,
+        "pct_to_large": 0.0,
+        "missed_escalations": 514,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 712,
+        "gpu_utilization": 0.9999115481845536,
+        "throughput_per_s": 1.2759151333151966,
+        "avg_queue_depth": 247.60958070263482,
+        "p95_queue_depth": 456.0,
+        "latency_p50_s": 200.5966045909157,
+        "latency_p95_s": 369.97214777060356
+      },
+      "random": {
+        "overall_pass_rate": 0.6712887438825449,
+        "pass_rate_delta_vs_always_large": -0.132137030995106,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.46387832699619774,
+          "arrays_strings": 0.39751552795031053,
+          "dynamic_programming": 0.5490196078431373
+        },
+        "worst_group_small_retained_failure_rate": 0.5490196078431373,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32938856015779094,
+          "arrays_strings": 0.31766612641815234,
+          "dynamic_programming": 0.39215686274509803
+        },
+        "worst_group_final_failure_rate": 0.39215686274509803,
+        "pct_to_large": 0.4812398042414356,
+        "missed_escalations": 278,
+        "unnecessary_escalations": 354,
+        "gpu_utilization": 0.7626582209667643,
+        "throughput_per_s": 0.9837499055652247,
+        "avg_queue_depth": 15.61381387962081,
+        "p95_queue_depth": 48.0,
+        "latency_p50_s": 0.6728690969845843,
+        "latency_p95_s": 33.778510251113744
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.7765089722675367,
+        "pass_rate_delta_vs_always_large": -0.0269168026101142,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.29896907216494845,
+          "arrays_strings": 0.24060150375939848,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21696252465483234,
+          "arrays_strings": 0.22204213938411668,
+          "dynamic_programming": 0.2647058823529412
+        },
+        "worst_group_final_failure_rate": 0.2647058823529412,
+        "pct_to_large": 0.8058727569331158,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 539,
+        "gpu_utilization": 0.999893290820837,
+        "throughput_per_s": 1.2404615038375977,
+        "avg_queue_depth": 140.63363928357208,
+        "p95_queue_depth": 252.0,
+        "latency_p50_s": 84.957350182603,
+        "latency_p95_s": 211.37147216245734
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.7765089722675367,
+        "pass_rate_delta_vs_always_large": -0.0269168026101142,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.29896907216494845,
+          "arrays_strings": 0.24060150375939848,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21696252465483234,
+          "arrays_strings": 0.22204213938411668,
+          "dynamic_programming": 0.2647058823529412
+        },
+        "worst_group_final_failure_rate": 0.2647058823529412,
+        "pct_to_large": 0.8058727569331158,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 539,
+        "gpu_utilization": 0.999893290820837,
+        "throughput_per_s": 1.2404615038375977,
+        "avg_queue_depth": 140.63363928357208,
+        "p95_queue_depth": 252.0,
+        "latency_p50_s": 84.957350182603,
+        "latency_p95_s": 211.37147216245734
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.7765089722675367,
+        "pass_rate_delta_vs_always_large": -0.0269168026101142,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.29896907216494845,
+          "arrays_strings": 0.24060150375939848,
+          "dynamic_programming": 0.5
+        },
+        "worst_group_small_retained_failure_rate": 0.5,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.21696252465483234,
+          "arrays_strings": 0.22204213938411668,
+          "dynamic_programming": 0.2647058823529412
+        },
+        "worst_group_final_failure_rate": 0.2647058823529412,
+        "pct_to_large": 0.8058727569331158,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 539,
+        "gpu_utilization": 0.999893290820837,
+        "throughput_per_s": 1.2404615038375977,
+        "avg_queue_depth": 140.63363928357208,
+        "p95_queue_depth": 252.0,
+        "latency_p50_s": 84.957350182603,
+        "latency_p95_s": 211.37147216245734
+      }
+    }
+  },
+  "predicted_labels_recalibrated": {
+    "low": {
+      "always_small": {
+        "overall_pass_rate": 0.5779467680608364,
+        "pass_rate_delta_vs_always_large": -0.19771863117870725,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_small_retained_failure_rate": 0.6,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.3643410852713178,
+          "math_greedy": 0.44954128440366975,
+          "dynamic_programming": 0.6
+        },
+        "worst_group_final_failure_rate": 0.6,
+        "pct_to_large": 0.0,
+        "missed_escalations": 111,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.1827600933611393,
+        "latency_p95_s": 1.0246920559555288,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": 0.39325842696629215,
+            "dynamic_programming": 0.43410852713178294,
+            "math_greedy": 0.4418604651162791,
+            "arrays_strings": 0.5
+          },
+          "worst_group_small_retained_failure_rate": 0.5,
+          "n_groups_exceeding_budget": 4
+        }
+      },
+      "always_large": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.48192966740586135,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4957629395697642,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": null,
+            "dynamic_programming": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "random": {
+        "overall_pass_rate": 0.6615969581749049,
+        "pass_rate_delta_vs_always_large": -0.11406844106463876,
+        "small_retained_failure_rate": {
+          "arrays_strings": 0.44594594594594594,
+          "math_greedy": 0.43103448275862066,
+          "dynamic_programming": 0.5384615384615384
+        },
+        "worst_group_small_retained_failure_rate": 0.5384615384615384,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.31007751937984496,
+          "math_greedy": 0.3394495412844037,
+          "dynamic_programming": 0.48
+        },
+        "worst_group_final_failure_rate": 0.48,
+        "pct_to_large": 0.44866920152091255,
+        "missed_escalations": 65,
+        "unnecessary_escalations": 72,
+        "gpu_utilization": 0.16393375987909314,
+        "throughput_per_s": 0.1980098893347137,
+        "avg_queue_depth": 0.18692238305142383,
+        "p95_queue_depth": 1.0,
+        "latency_p50_s": 0.37139466032385826,
+        "latency_p95_s": 1.782565700657986,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": 0.38,
+            "dynamic_programming": 0.4788732394366197,
+            "math_greedy": 0.5217391304347826,
+            "arrays_strings": 0.0
+          },
+          "worst_group_small_retained_failure_rate": 0.5217391304347826,
+          "n_groups_exceeding_budget": 3
+        }
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.48192966740586135,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.4957629395697642,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": null,
+            "dynamic_programming": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": 0.0,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.0,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 0.9809885931558935,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 147,
+        "gpu_utilization": 0.3450484279374815,
+        "throughput_per_s": 0.4320720521869899,
+        "avg_queue_depth": 0.46673682755554297,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8824227899312973,
+        "latency_p95_s": 2.4394245042399234,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": null,
+            "dynamic_programming": null,
+            "math_greedy": 0.0,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": 0.0,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.7756653992395437,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "arrays_strings": null,
+          "math_greedy": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "arrays_strings": 0.1937984496124031,
+          "math_greedy": 0.23853211009174313,
+          "dynamic_programming": 0.32
+        },
+        "worst_group_final_failure_rate": 0.32,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 152,
+        "gpu_utilization": 0.3518653697433578,
+        "throughput_per_s": 0.4404455415704587,
+        "avg_queue_depth": 0.4825322623254796,
+        "p95_queue_depth": 2.0,
+        "latency_p50_s": 0.8988008555024862,
+        "latency_p95_s": 2.5028642441492535,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "graphs_trees": null,
+            "dynamic_programming": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      }
+    },
+    "normal": {
+      "always_small": {
+        "overall_pass_rate": 0.5793991416309013,
+        "pass_rate_delta_vs_always_large": -0.2240343347639484,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_small_retained_failure_rate": 0.5204081632653061,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.45643153526970953,
+          "arrays_strings": 0.37435897435897436,
+          "dynamic_programming": 0.5204081632653061
+        },
+        "worst_group_final_failure_rate": 0.5204081632653061,
+        "pct_to_large": 0.0,
+        "missed_escalations": 490,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": 0.4462081128747795,
+            "graphs_trees": 0.3780487804878049,
+            "math_greedy": 0.43820224719101125,
+            "arrays_strings": 0.4
+          },
+          "worst_group_small_retained_failure_rate": 0.4462081128747795,
+          "n_groups_exceeding_budget": 4
+        }
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 675,
+        "gpu_utilization": 0.9990173910550273,
+        "throughput_per_s": 1.278518304228567,
+        "avg_queue_depth": 182.29622833377604,
+        "p95_queue_depth": 362.0,
+        "latency_p50_s": 135.98598140356717,
+        "latency_p95_s": 295.9467891040519,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "random": {
+        "overall_pass_rate": 0.6695278969957081,
+        "pass_rate_delta_vs_always_large": -0.1339055793991416,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.468,
+          "arrays_strings": 0.3954248366013072,
+          "dynamic_programming": 0.56
+        },
+        "worst_group_small_retained_failure_rate": 0.56,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32987551867219916,
+          "arrays_strings": 0.31794871794871793,
+          "dynamic_programming": 0.40816326530612246
+        },
+        "worst_group_final_failure_rate": 0.40816326530612246,
+        "pct_to_large": 0.4798283261802575,
+        "missed_escalations": 266,
+        "unnecessary_escalations": 335,
+        "gpu_utilization": 0.7185292469642552,
+        "throughput_per_s": 0.9317375776410642,
+        "avg_queue_depth": 2.1077518039400807,
+        "p95_queue_depth": 7.0,
+        "latency_p50_s": 0.5089294724166393,
+        "latency_p95_s": 5.123364981029741,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": 0.4684385382059801,
+            "graphs_trees": 0.38461538461538464,
+            "math_greedy": 0.4606741573033708,
+            "arrays_strings": 0.5
+          },
+          "worst_group_small_retained_failure_rate": 0.5,
+          "n_groups_exceeding_budget": 4
+        }
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 675,
+        "gpu_utilization": 0.9990173910550273,
+        "throughput_per_s": 1.278518304228567,
+        "avg_queue_depth": 182.29622833377604,
+        "p95_queue_depth": 362.0,
+        "latency_p50_s": 135.98598140356717,
+        "latency_p95_s": 295.9467891040519,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.0,
+          "arrays_strings": 0.0,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.0,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 0.975107296137339,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 646,
+        "gpu_utilization": 0.9989972582663509,
+        "throughput_per_s": 1.272236154519892,
+        "avg_queue_depth": 168.75072414572577,
+        "p95_queue_depth": 339.0,
+        "latency_p50_s": 120.99494591985206,
+        "latency_p95_s": 278.7170941468909,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": 0.0,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": 0.0,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.8034334763948497,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.0,
+          "arrays_strings": 0.0,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.0,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.18049792531120332,
+          "arrays_strings": 0.20341880341880342,
+          "dynamic_programming": 0.23469387755102042
+        },
+        "worst_group_final_failure_rate": 0.23469387755102042,
+        "pct_to_large": 0.975107296137339,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 646,
+        "gpu_utilization": 0.9989972582663509,
+        "throughput_per_s": 1.272236154519892,
+        "avg_queue_depth": 168.75072414572577,
+        "p95_queue_depth": 339.0,
+        "latency_p50_s": 120.99494591985206,
+        "latency_p95_s": 278.7170941468909,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": 0.0,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": 0.0,
+          "n_groups_exceeding_budget": 0
+        },
+        "failure_examples": {
+          "missed_escalations": [],
+          "double_failures": [
+            {
+              "task_id": "Mbpp/510",
+              "group": "dynamic_programming",
+              "risk": 0.6774658440701917,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/780",
+              "group": "arrays_strings",
+              "risk": 0.675871197880489,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/140",
+              "group": "arrays_strings",
+              "risk": 0.6736890846196592,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/490",
+              "group": "arrays_strings",
+              "risk": 0.6579392706495558,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/881",
+              "group": "math_greedy",
+              "risk": 0.6402515088278581,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/936",
+              "group": "arrays_strings",
+              "risk": 0.6192038390307766,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/260",
+              "group": "dynamic_programming",
+              "risk": 0.6183208875841794,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/752",
+              "group": "dynamic_programming",
+              "risk": 0.6096327530032857,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/114",
+              "group": "arrays_strings",
+              "risk": 0.5991661769450002,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/626",
+              "group": "math_greedy",
+              "risk": 0.592509795331403,
+              "escalated": true
+            }
+          ],
+          "harmful_escalations": [
+            {
+              "task_id": "Mbpp/368",
+              "group": "arrays_strings",
+              "risk": 0.5866564453281661,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/351",
+              "group": "arrays_strings",
+              "risk": 0.5825467943023713,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/453",
+              "group": "math_greedy",
+              "risk": 0.5766507386297741,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/50",
+              "group": "arrays_strings",
+              "risk": 0.5333366321732812,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/905",
+              "group": "math_greedy",
+              "risk": 0.5144883931832845,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/10",
+              "group": "arrays_strings",
+              "risk": 0.44402347195005065,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/211",
+              "group": "math_greedy",
+              "risk": 0.4232269285127918,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/879",
+              "group": "arrays_strings",
+              "risk": 0.33477198655526086,
+              "escalated": true
+            },
+            {
+              "task_id": "HumanEval/76",
+              "group": "math_greedy",
+              "risk": 0.3336709066803662,
+              "escalated": true
+            },
+            {
+              "task_id": "Mbpp/450",
+              "group": "arrays_strings",
+              "risk": 0.2880128250836886,
+              "escalated": true
+            }
+          ]
+        }
+      }
+    },
+    "bursty": {
+      "always_small": {
+        "overall_pass_rate": 0.5807504078303426,
+        "pass_rate_delta_vs_always_large": -0.22267536704730828,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_small_retained_failure_rate": 0.5098039215686274,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.4536489151873767,
+          "arrays_strings": 0.3760129659643436,
+          "dynamic_programming": 0.5098039215686274
+        },
+        "worst_group_final_failure_rate": 0.5098039215686274,
+        "pct_to_large": 0.0,
+        "missed_escalations": 514,
+        "unnecessary_escalations": 0,
+        "gpu_utilization": 0.0,
+        "throughput_per_s": 0.0,
+        "avg_queue_depth": 0.0,
+        "p95_queue_depth": 0.0,
+        "latency_p50_s": 0.18006480857729912,
+        "latency_p95_s": 1.0052854288369417,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": 0.4431438127090301,
+            "graphs_trees": 0.37995337995337997,
+            "math_greedy": 0.43386243386243384,
+            "arrays_strings": 0.4
+          },
+          "worst_group_small_retained_failure_rate": 0.4431438127090301,
+          "n_groups_exceeding_budget": 4
+        }
+      },
+      "always_large": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 712,
+        "gpu_utilization": 0.9999115481845536,
+        "throughput_per_s": 1.2759151333151966,
+        "avg_queue_depth": 247.60958070263482,
+        "p95_queue_depth": 456.0,
+        "latency_p50_s": 200.5966045909157,
+        "latency_p95_s": 369.97214777060356,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "random": {
+        "overall_pass_rate": 0.6712887438825449,
+        "pass_rate_delta_vs_always_large": -0.132137030995106,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.46387832699619774,
+          "arrays_strings": 0.39751552795031053,
+          "dynamic_programming": 0.5490196078431373
+        },
+        "worst_group_small_retained_failure_rate": 0.5490196078431373,
+        "n_groups_exceeding_budget": 3,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.32938856015779094,
+          "arrays_strings": 0.31766612641815234,
+          "dynamic_programming": 0.39215686274509803
+        },
+        "worst_group_final_failure_rate": 0.39215686274509803,
+        "pct_to_large": 0.4812398042414356,
+        "missed_escalations": 278,
+        "unnecessary_escalations": 354,
+        "gpu_utilization": 0.7626582209667643,
+        "throughput_per_s": 0.9837499055652247,
+        "avg_queue_depth": 15.61381387962081,
+        "p95_queue_depth": 48.0,
+        "latency_p50_s": 0.6728690969845843,
+        "latency_p95_s": 33.778510251113744,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": 0.4603174603174603,
+            "graphs_trees": 0.39814814814814814,
+            "math_greedy": 0.44329896907216493,
+            "arrays_strings": 0.5
+          },
+          "worst_group_small_retained_failure_rate": 0.5,
+          "n_groups_exceeding_budget": 4
+        }
+      },
+      "global_threshold": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": null,
+          "arrays_strings": null,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": null,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 1.0,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 712,
+        "gpu_utilization": 0.9999115481845536,
+        "throughput_per_s": 1.2759151333151966,
+        "avg_queue_depth": 247.60958070263482,
+        "p95_queue_depth": 456.0,
+        "latency_p50_s": 200.5966045909157,
+        "latency_p95_s": 369.97214777060356,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": null,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": null,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.0,
+          "arrays_strings": 0.0,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.0,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 0.9747145187601958,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 681,
+        "gpu_utilization": 0.9999097116147257,
+        "throughput_per_s": 1.2694756021645703,
+        "avg_queue_depth": 233.213977831059,
+        "p95_queue_depth": 427.0,
+        "latency_p50_s": 184.32681344447928,
+        "latency_p95_s": 351.37015927351706,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": 0.0,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": 0.0,
+          "n_groups_exceeding_budget": 0
+        }
+      },
+      "group_threshold_load_aware": {
+        "overall_pass_rate": 0.8034257748776509,
+        "pass_rate_delta_vs_always_large": 0.0,
+        "small_retained_failure_rate": {
+          "math_greedy": 0.0,
+          "arrays_strings": 0.0,
+          "dynamic_programming": null
+        },
+        "worst_group_small_retained_failure_rate": 0.0,
+        "n_groups_exceeding_budget": 0,
+        "final_outcome_failure_rate": {
+          "math_greedy": 0.17751479289940827,
+          "arrays_strings": 0.20745542949756887,
+          "dynamic_programming": 0.22549019607843138
+        },
+        "worst_group_final_failure_rate": 0.22549019607843138,
+        "pct_to_large": 0.9747145187601958,
+        "missed_escalations": 0,
+        "unnecessary_escalations": 681,
+        "gpu_utilization": 0.9999097116147257,
+        "throughput_per_s": 1.2694756021645703,
+        "avg_queue_depth": 233.213977831059,
+        "p95_queue_depth": 427.0,
+        "latency_p50_s": 184.32681344447928,
+        "latency_p95_s": 351.37015927351706,
+        "by_routing_group": {
+          "small_retained_failure_rate": {
+            "dynamic_programming": null,
+            "graphs_trees": null,
+            "math_greedy": 0.0,
+            "arrays_strings": null
+          },
+          "worst_group_small_retained_failure_rate": 0.0,
+          "n_groups_exceeding_budget": 0
+        }
+      }
+    }
+  }
+}

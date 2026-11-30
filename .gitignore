@@ -4,8 +4,16 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/cache/
-data/results/
+data/results/*.bak
 *.egg-info/
 .DS_Store
 .claude/
 logs/
+# local-only results: mock/demo runs, 0.5B/1.5B Nexus test pair, smoke runs, moved-aside files
+data/results/baseline.jsonl
+data/results/demo_*
+data/results/experiment_report.json
+data/results/nexus/
+data/results/nexus_*
+data/results/signals_smoke_*
+data/results/*.before_*

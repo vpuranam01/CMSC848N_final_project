@@ -131,6 +131,7 @@ def load_mbpp(
                     test=mbpp_check(row.get("test_setup_code", ""), tests),
                     entry_point=_entry_point(row["code"], tests),
                     tags=tags,
+                    benchmark="mbpp",
                 )
             )
             if limit is not None and len(problems) >= limit:

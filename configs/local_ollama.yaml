@@ -1,0 +1,21 @@
+benchmark: humaneval
+limit: 20
+samples_per_problem: 1
+output_path: data/results/local_pilot.jsonl
+cache_dir: data/cache
+
+models:
+  - name: small
+    model_id: qwen2.5-coder:1.5b
+    base_url: "http://localhost:11434/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.2
+    timeout_s: 300
+  - name: large
+    model_id: qwen2.5-coder:7b
+    base_url: "http://localhost:11434/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.2
+    timeout_s: 300

@@ -23,7 +23,7 @@ class Problem:
     entry_point: str
     """Name of the function the candidate implementation must define."""
     tags: list[str] = field(default_factory=list)
-    benchmark: str = ""
-    """Set by loaders that need their own prompt template (e.g. "mbpp_plus")."""
+    benchmark: str = "humaneval"
+    """Which benchmark this came from; selects the generation prompt template."""
     timeout_s: float = 10.0
     """Time limit for running the problem's whole test oracle once."""

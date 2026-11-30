@@ -1,0 +1,587 @@
+{
+  "n": {
+    "train": 449,
+    "calib": 337,
+    "test": 338
+  },
+  "test_always_small_pass": 0.5857988165680473,
+  "test_always_large_pass": 0.7840236686390533,
+  "test_large_only": 77,
+  "target_risk": 0.2,
+  "routers": {
+    "tfidf_risk": {
+      "test_auc_small_fails": 0.628066378066378,
+      "test_auc_95ci": [
+        0.5680656113805501,
+        0.684383225221139
+      ],
+      "test_auc_large_needed": 0.6032243618450516,
+      "train_oof_auc": 0.6016789516789517,
+      "curve": {
+        "area": 0.7048203844403209,
+        "pass_at_50pct_large": 0.7071005917159763,
+        "share_for_large_minus_1pt": 0.8195266272189349
+      },
+      "crc_alpha": {
+        "tau": 0.3776540609141492,
+        "calib_corrected_risk": 0.19607843137254902,
+        "test_pct_to_large": 0.8994082840236687,
+        "test_pass_rate": 0.7781065088757396,
+        "test_small_retained_failure_rate": 0.20588235294117646,
+        "test_n_kept_small": 34
+      },
+      "feasibility_model_keep_at_auc_n337": 0.06437074082278567
+    },
+    "learned_router": {
+      "test_auc_small_fails": 0.5834776334776335,
+      "test_auc_95ci": [
+        0.5248017556684532,
+        0.6463694382291388
+      ],
+      "test_auc_large_needed": 0.5379409862168484,
+      "train_oof_auc": null,
+      "curve": {
+        "area": 0.6923689646721054,
+        "pass_at_50pct_large": 0.6923076923076923,
+        "share_for_large_minus_1pt": 0.9585798816568047
+      },
+      "crc_alpha": {
+        "tau": null,
+        "calib_corrected_risk": null,
+        "test_pct_to_large": 1.0,
+        "test_pass_rate": 0.7840236686390533,
+        "test_small_retained_failure_rate": null,
+        "test_n_kept_small": 0
+      },
+      "feasibility_model_keep_at_auc_n337": 0.02333799323087815
+    },
+    "tfidf+name_check": {
+      "test_auc_small_fails": 0.6388167388167388,
+      "test_auc_95ci": [
+        0.5777322095370055,
+        0.6940653530172977
+      ],
+      "test_auc_large_needed": 0.6184505150022392,
+      "train_oof_auc": null,
+      "curve": {
+        "area": 0.7076345366058613,
+        "pass_at_50pct_large": 0.7071005917159763,
+        "share_for_large_minus_1pt": 0.8195266272189349
+      },
+      "crc_alpha": {
+        "tau": 0.3776540609141492,
+        "calib_corrected_risk": 0.19607843137254902,
+        "test_pct_to_large": 0.8994082840236687,
+        "test_pass_rate": 0.7781065088757396,
+        "test_small_retained_failure_rate": 0.20588235294117646,
+        "test_n_kept_small": 34
+      },
+      "feasibility_model_keep_at_auc_n337": 0.07834761209471687
+    },
+    "random": {
+      "curve": {
+        "area": 0.6991133013549946,
+        "pass_at_50pct_large": 0.7041420118343196,
+        "share_for_large_minus_1pt": 0.9911242603550295
+      }
+    },
+    "oracle": {
+      "curve": {
+        "area": 0.7872098315885299,
+        "pass_at_50pct_large": 0.8136094674556213,
+        "share_for_large_minus_1pt": 0.1893491124260355
+      }
+    }
+  },
+  "signal_notes": {
+    "name_check": {
+      "n_flagged": 13,
+      "n_flagged_and_small_failed": 13,
+      "n_small_failures": 472
+    }
+  },
+  "feasibility": {
+    "base_fail_rate": 0.4362017804154303,
+    "alpha": 0.2,
+    "min_kept_with_zero_failures": 4,
+    "table": {
+      "0.60": {
+        "population": 0.0025785229441896694,
+        "50": {
+          "mean_keep": 0.07286020794490243,
+          "p_infeasible": 0.66,
+          "mean_true_retained_risk": 0.31305856176775104,
+          "p_violates_alpha": 1.0
+        },
+        "111": {
+          "mean_keep": 0.055550085669886416,
+          "p_infeasible": 0.5725,
+          "mean_true_retained_risk": 0.2896286505040087,
+          "p_violates_alpha": 1.0
+        },
+        "211": {
+          "mean_keep": 0.04590807532679561,
+          "p_infeasible": 0.5025,
+          "mean_true_retained_risk": 0.27804371096640695,
+          "p_violates_alpha": 0.9949748743718593
+        },
+        "337": {
+          "mean_keep": 0.03627627808077299,
+          "p_infeasible": 0.45,
+          "mean_true_retained_risk": 0.2678952915398019,
+          "p_violates_alpha": 1.0
+        },
+        "1000": {
+          "mean_keep": 0.022373142593067427,
+          "p_infeasible": 0.3825,
+          "mean_true_retained_risk": 0.24799975476096364,
+          "p_violates_alpha": 0.9473684210526315
+        }
+      },
+      "0.62": {
+        "population": 0.014051430303114886,
+        "50": {
+          "mean_keep": 0.0910067546016375,
+          "p_infeasible": 0.5975,
+          "mean_true_retained_risk": 0.29264213327624167,
+          "p_violates_alpha": 1.0
+        },
+        "111": {
+          "mean_keep": 0.07395134878514076,
+          "p_infeasible": 0.4875,
+          "mean_true_retained_risk": 0.2679121940624651,
+          "p_violates_alpha": 0.9853658536585366
+        },
+        "211": {
+          "mean_keep": 0.06415910017482183,
+          "p_infeasible": 0.4125,
+          "mean_true_retained_risk": 0.2564052156040968,
+          "p_violates_alpha": 0.9531914893617022
+        },
+        "337": {
+          "mean_keep": 0.054822766676803754,
+          "p_infeasible": 0.3525,
+          "mean_true_retained_risk": 0.24739902612118522,
+          "p_violates_alpha": 0.9227799227799228
+        },
+        "1000": {
+          "mean_keep": 0.03768358646628554,
+          "p_infeasible": 0.2425,
+          "mean_true_retained_risk": 0.22671772372213578,
+          "p_violates_alpha": 0.801980198019802
+        }
+      },
+      "0.65": {
+        "population": 0.05839061732247548,
+        "50": {
+          "mean_keep": 0.1253296064182476,
+          "p_infeasible": 0.5075,
+          "mean_true_retained_risk": 0.2675827443217773,
+          "p_violates_alpha": 0.9543147208121827
+        },
+        "111": {
+          "mean_keep": 0.11232164621003114,
+          "p_infeasible": 0.3625,
+          "mean_true_retained_risk": 0.24248980456819988,
+          "p_violates_alpha": 0.803921568627451
+        },
+        "211": {
+          "mean_keep": 0.10177598492944184,
+          "p_infeasible": 0.2575,
+          "mean_true_retained_risk": 0.22842274985542765,
+          "p_violates_alpha": 0.7441077441077442
+        },
+        "337": {
+          "mean_keep": 0.09443120567465835,
+          "p_infeasible": 0.2125,
+          "mean_true_retained_risk": 0.2233413721822057,
+          "p_violates_alpha": 0.726984126984127
+        },
+        "1000": {
+          "mean_keep": 0.07989965633264604,
+          "p_infeasible": 0.09,
+          "mean_true_retained_risk": 0.20880108929722815,
+          "p_violates_alpha": 0.6456043956043956
+        }
+      },
+      "0.70": {
+        "population": 0.18767369224251954,
+        "50": {
+          "mean_keep": 0.19379053946042477,
+          "p_infeasible": 0.345,
+          "mean_true_retained_risk": 0.23018760601897284,
+          "p_violates_alpha": 0.6755725190839694
+        },
+        "111": {
+          "mean_keep": 0.20169529338104047,
+          "p_infeasible": 0.185,
+          "mean_true_retained_risk": 0.21391151335580263,
+          "p_violates_alpha": 0.6196319018404908
+        },
+        "211": {
+          "mean_keep": 0.20239699324437255,
+          "p_infeasible": 0.085,
+          "mean_true_retained_risk": 0.2058666817691509,
+          "p_violates_alpha": 0.5956284153005464
+        },
+        "337": {
+          "mean_keep": 0.20153016141560268,
+          "p_infeasible": 0.0575,
+          "mean_true_retained_risk": 0.20425932923945594,
+          "p_violates_alpha": 0.623342175066313
+        },
+        "1000": {
+          "mean_keep": 0.19514611615410327,
+          "p_infeasible": 0.005,
+          "mean_true_retained_risk": 0.2005261893705748,
+          "p_violates_alpha": 0.5577889447236181
+        }
+      },
+      "0.75": {
+        "population": 0.33124794025205984,
+        "50": {
+          "mean_keep": 0.2775078304941003,
+          "p_infeasible": 0.205,
+          "mean_true_retained_risk": 0.2031572110606021,
+          "p_violates_alpha": 0.4968553459119497
+        },
+        "111": {
+          "mean_keep": 0.3141731869337521,
+          "p_infeasible": 0.06,
+          "mean_true_retained_risk": 0.1982106753370915,
+          "p_violates_alpha": 0.5106382978723404
+        },
+        "211": {
+          "mean_keep": 0.3169755456914338,
+          "p_infeasible": 0.015,
+          "mean_true_retained_risk": 0.19449465203109445,
+          "p_violates_alpha": 0.49746192893401014
+        },
+        "337": {
+          "mean_keep": 0.3243734897114895,
+          "p_infeasible": 0.0125,
+          "mean_true_retained_risk": 0.19759350261224448,
+          "p_violates_alpha": 0.5113924050632911
+        },
+        "1000": {
+          "mean_keep": 0.33119419018280793,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19942127455129177,
+          "p_violates_alpha": 0.52
+        }
+      },
+      "0.80": {
+        "population": 0.45681525314329685,
+        "50": {
+          "mean_keep": 0.374360526786504,
+          "p_infeasible": 0.105,
+          "mean_true_retained_risk": 0.18677949856504014,
+          "p_violates_alpha": 0.40502793296089384
+        },
+        "111": {
+          "mean_keep": 0.42508146979108363,
+          "p_infeasible": 0.0175,
+          "mean_true_retained_risk": 0.19164931666195378,
+          "p_violates_alpha": 0.44529262086513993
+        },
+        "211": {
+          "mean_keep": 0.43970560585739915,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19392997304994927,
+          "p_violates_alpha": 0.4525
+        },
+        "337": {
+          "mean_keep": 0.44952730210993996,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.1974158782395627,
+          "p_violates_alpha": 0.505
+        },
+        "1000": {
+          "mean_keep": 0.45659868916625324,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.1998485032768282,
+          "p_violates_alpha": 0.505
+        }
+      },
+      "0.85": {
+        "population": 0.5567400080279636,
+        "50": {
+          "mean_keep": 0.4705681913762383,
+          "p_infeasible": 0.045,
+          "mean_true_retained_risk": 0.17706939061523647,
+          "p_violates_alpha": 0.3717277486910995
+        },
+        "111": {
+          "mean_keep": 0.528599478471418,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.18986053996994523,
+          "p_violates_alpha": 0.4325
+        },
+        "211": {
+          "mean_keep": 0.5420614970117312,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19446024666134068,
+          "p_violates_alpha": 0.4625
+        },
+        "337": {
+          "mean_keep": 0.5500913398977432,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19759055915282583,
+          "p_violates_alpha": 0.485
+        },
+        "1000": {
+          "mean_keep": 0.5569992055621249,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.20028435208976766,
+          "p_violates_alpha": 0.5375
+        }
+      },
+      "0.90": {
+        "population": 0.6311503796371111,
+        "50": {
+          "mean_keep": 0.5619195403237915,
+          "p_infeasible": 0.0125,
+          "mean_true_retained_risk": 0.1712377729918403,
+          "p_violates_alpha": 0.3240506329113924
+        },
+        "111": {
+          "mean_keep": 0.610535310151164,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19011494583156793,
+          "p_violates_alpha": 0.42
+        },
+        "211": {
+          "mean_keep": 0.6197075568943983,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19428580898199335,
+          "p_violates_alpha": 0.44
+        },
+        "337": {
+          "mean_keep": 0.625729437684004,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19740077505702502,
+          "p_violates_alpha": 0.4675
+        },
+        "1000": {
+          "mean_keep": 0.6318806267149896,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.20069490271694115,
+          "p_violates_alpha": 0.5175
+        }
+      },
+      "0.95": {
+        "population": 0.6811893138610393,
+        "50": {
+          "mean_keep": 0.6369868708587578,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.16713587601402524,
+          "p_violates_alpha": 0.285
+        },
+        "111": {
+          "mean_keep": 0.6650080964059788,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.1872097749716295,
+          "p_violates_alpha": 0.405
+        },
+        "211": {
+          "mean_keep": 0.6723777322474576,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19274707564454988,
+          "p_violates_alpha": 0.395
+        },
+        "337": {
+          "mean_keep": 0.6776068707958703,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.19692861569922612,
+          "p_violates_alpha": 0.4175
+        },
+        "1000": {
+          "mean_keep": 0.6819350416587128,
+          "p_infeasible": 0.0,
+          "mean_true_retained_risk": 0.20049893339566416,
+          "p_violates_alpha": 0.5
+        }
+      }
+    }
+  },
+  "taxonomy": {
+    "large_only": {
+      "n": 265,
+      "benchmark": {
+        "HumanEval": 33,
+        "Mbpp": 232
+      },
+      "group": {
+        "arrays_strings": 144,
+        "math_greedy": 100,
+        "dynamic_programming": 21
+      },
+      "median_prompt_chars": 286.0,
+      "median_small_answer_tokens": 45.0,
+      "small_answer_truncated_1024": 0,
+      "small_error_kind": {
+        "AssertionError": 223,
+        "TypeError": 16,
+        "NameError (wrong/missing function name)": 12,
+        "IndexError": 8,
+        "ValueError": 4,
+        "RecursionError": 1,
+        "AttributeError": 1
+      },
+      "examples": {
+        "AssertionError": [
+          "HumanEval/39 [dynamic_programming] def prime_fib(n: int):",
+          "HumanEval/54 [arrays_strings] def same_chars(s0: str, s1: str):",
+          "HumanEval/59 [math_greedy] def largest_prime_factor(n: int):",
+          "HumanEval/69 [arrays_strings] def search(lst):",
+          "HumanEval/74 [arrays_strings] def total_match(lst1, lst2):",
+          "HumanEval/75 [math_greedy] def is_multiply_prime(a):",
+          "HumanEval/88 [arrays_strings] def sort_array(array):",
+          "HumanEval/89 [arrays_strings] def encrypt(s):"
+        ],
+        "ValueError": [
+          "HumanEval/67 [math_greedy] def fruit_distribution(s,n):",
+          "HumanEval/148 [arrays_strings] def bf(planet1, planet2):",
+          "Mbpp/301 [arrays_strings] Write a function to find the depth of a dictionary.",
+          "Mbpp/949 [arrays_strings] Write a function to sort the given tuple list basis the total digits in tuple."
+        ],
+        "NameError (wrong/missing function name)": [
+          "HumanEval/81 [math_greedy] def numerical_letter_grade(grades):",
+          "HumanEval/139 [math_greedy] def special_factorial(n):",
+          "Mbpp/45 [math_greedy] Write a function to find the gcd of the given array elements.",
+          "Mbpp/175 [arrays_strings] Write a function to verify validity of a string of parentheses.",
+          "Mbpp/352 [arrays_strings] Write a python function to check whether all the characters in a given string are unique.",
+          "Mbpp/388 [math_greedy] Write a python function to find the highest power of 2 that is less than or equal to n.",
+          "Mbpp/611 [arrays_strings] Write a function to find the maximum of nth column from the given tuple list.",
+          "Mbpp/692 [math_greedy] Write a python function to find the last two digits in factorial of a given number."
+        ],
+        "TypeError": [
+          "HumanEval/86 [arrays_strings] def anti_shuffle(s):",
+          "Mbpp/24 [math_greedy] Write a function to convert the given binary number to its decimal equivalent.",
+          "Mbpp/106 [arrays_strings] Write a function to add the given list to the given tuples.",
+          "Mbpp/126 [math_greedy] Write a python function to find the sum of common divisors of two given numbers.",
+          "Mbpp/156 [arrays_strings] Write a function to convert a tuple of string values to a tuple of integer values.",
+          "Mbpp/294 [arrays_strings] Write a function to find the maximum value in a given heterogeneous list.",
+          "Mbpp/410 [arrays_strings] Write a function to find the minimum value in a given heterogeneous list.",
+          "Mbpp/445 [arrays_strings] Write a function to perform index wise multiplication of tuple elements in the given two tuples."
+        ],
+        "IndexError": [
+          "Mbpp/36 [math_greedy] Write a python function to find the nth digit in the proper fraction of two given numbers.",
+          "Mbpp/119 [arrays_strings] Write a python function to find the element that appears only once in a sorted array.",
+          "Mbpp/121 [arrays_strings] Write a function to find the triplet with sum of the given array",
+          "Mbpp/314 [dynamic_programming] Write a function to find out the maximum sum such that no two chosen numbers are adjacent for the given rectan",
+          "Mbpp/466 [arrays_strings] Write a function to find the peak element in the given array.",
+          "Mbpp/597 [arrays_strings] Write a function to find kth element from the given two sorted arrays.",
+          "Mbpp/868 [arrays_strings] Write a python function to find the length of the last word in a given string.",
+          "Mbpp/916 [arrays_strings] Write a function to find if there is a triplet in the array whose sum is equal to a given value."
+        ],
+        "RecursionError": [
+          "Mbpp/103 [dynamic_programming] Write a function to find eulerian number a(n, m)."
+        ],
+        "AttributeError": [
+          "Mbpp/763 [arrays_strings] Write a python function to find the minimum difference between any two elements in a given array."
+        ]
+      }
+    },
+    "both_pass": {
+      "n": 618,
+      "benchmark": {
+        "HumanEval": 104,
+        "Mbpp": 514
+      },
+      "group": {
+        "arrays_strings": 401,
+        "math_greedy": 190,
+        "dynamic_programming": 27
+      },
+      "median_prompt_chars": 265.0,
+      "median_small_answer_tokens": 32.0,
+      "small_answer_truncated_1024": 0
+    },
+    "both_fail": {
+      "n": 207,
+      "benchmark": {
+        "HumanEval": 20,
+        "Mbpp": 187
+      },
+      "group": {
+        "arrays_strings": 98,
+        "math_greedy": 92,
+        "dynamic_programming": 17
+      },
+      "median_prompt_chars": 263.0,
+      "median_small_answer_tokens": 44.0,
+      "small_answer_truncated_1024": 0,
+      "small_error_kind": {
+        "AssertionError": 183,
+        "NameError (wrong/missing function name)": 11,
+        "TypeError": 7,
+        "IndexError": 2,
+        "ValueError": 2,
+        "timeout": 1,
+        "AttributeError": 1
+      },
+      "examples": {
+        "IndexError": [
+          "HumanEval/6 [arrays_strings] from typing import List",
+          "HumanEval/130 [dynamic_programming] def tri(n):"
+        ],
+        "AssertionError": [
+          "HumanEval/26 [arrays_strings] from typing import List",
+          "HumanEval/83 [math_greedy] def starts_one_ends(n):",
+          "HumanEval/87 [arrays_strings] def get_row(lst, x):",
+          "HumanEval/93 [arrays_strings] def encode(message):",
+          "HumanEval/120 [arrays_strings] def maximum(arr, k):",
+          "HumanEval/127 [math_greedy] def intersection(interval1, interval2):",
+          "HumanEval/132 [arrays_strings] def is_nested(string):",
+          "HumanEval/134 [arrays_strings] def check_if_last_char_is_a_letter(txt):"
+        ],
+        "timeout": [
+          "HumanEval/32 [math_greedy] import math"
+        ],
+        "TypeError": [
+          "HumanEval/65 [arrays_strings] def circular_shift(x, shift):",
+          "HumanEval/77 [math_greedy] def iscube(a):",
+          "Mbpp/216 [arrays_strings] Write a function to check if a nested list is a subset of another nested list.",
+          "Mbpp/321 [math_greedy] Write a function to find the demlo number for the given number.",
+          "Mbpp/324 [arrays_strings] Write a function to extract the sum of alternate chains of tuples.",
+          "Mbpp/444 [arrays_strings] Write a function to trim each tuple by k in the given tuple list.",
+          "Mbpp/513 [arrays_strings] Write a function to convert tuple into list by adding the given string after every element."
+        ],
+        "AttributeError": [
+          "HumanEval/95 [arrays_strings] def check_dict_case(dict):"
+        ],
+        "NameError (wrong/missing function name)": [
+          "HumanEval/115 [math_greedy] def max_fill(grid, capacity):",
+          "Mbpp/33 [math_greedy] Write a python function to convert a decimal number to binary number.",
+          "Mbpp/233 [math_greedy] Write a function to find the lateral surface area of a cylinder.",
+          "Mbpp/237 [arrays_strings] Write a function to check the occurrences of records which occur similar times in the given tuples.",
+          "Mbpp/243 [arrays_strings] Write a function to sort the given list based on the occurrence of first element of tuples.",
+          "Mbpp/308 [math_greedy] Write a function to find the specified number of largest products from two given lists.",
+          "Mbpp/483 [math_greedy] Write a python function to find the first natural number whose factorial is divisible by x.",
+          "Mbpp/546 [arrays_strings] Write a function to find the last occurrence of a character in a string."
+        ],
+        "ValueError": [
+          "Mbpp/636 [math_greedy] Write a python function to check if roots of a quadratic equation are reciprocal of each other or not.",
+          "Mbpp/936 [arrays_strings] Write a function to re-arrange the given tuples based on the given ordered list."
+        ]
+      }
+    },
+    "small_only": {
+      "n": 34,
+      "benchmark": {
+        "HumanEval": 7,
+        "Mbpp": 27
+      },
+      "group": {
+        "arrays_strings": 19,
+        "math_greedy": 13,
+        "graphs_trees": 1,
+        "dynamic_programming": 1
+      },
+      "median_prompt_chars": 286.0,
+      "median_small_answer_tokens": 43.0,
+      "small_answer_truncated_1024": 0
+    }
+  }
+}

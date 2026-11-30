@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "what": "Hand labels for a random sample of the 'large-only' problems (Qwen2.5-Coder-1.5B fails, 7B passes; 265 of 1124 in the Zaratan temperature-0 runs).",
+    "sample": "30 problems: random.seed(1) sample of 18, then random.seed(2) sample of 40 minus those, first 12; over the list of large-only task_ids in record order.",
+    "labeller": "Single LLM rater, reading the prompt, both answers and the failing assert. Not independently checked; categories are coarse and a few problems could fit two.",
+    "categories": {
+      "tests_define_behaviour": "The text is vague or the tests use an unusual convention (e.g. return None instead of False, a specific output order or format) and the 1.5B wrote a reasonable answer that ignores what the examples show.",
+      "simple_slip": "An easy task by any measure, but the 1.5B's code is wrong (wrong comprehension, misused map/lambda, contiguity ignored).",
+      "missed_detail": "The text states a detail (sides in any order, collapse runs of spaces, signed first digit) that the 1.5B skipped.",
+      "needs_algorithm": "Needs a real algorithm or derivation (heap merging, Kadane-style DP, modular reasoning).",
+      "function_name_mismatch": "The 1.5B 'corrected' the function name given in the tests (typo or capitalisation), so the tests can't call it."
+    }
+  },
+  "labels": {
+    "Mbpp/147": "tests_define_behaviour",
+    "HumanEval/157": "missed_detail",
+    "Mbpp/408": "needs_algorithm",
+    "Mbpp/125": "needs_algorithm",
+    "Mbpp/925": "function_name_mismatch",
+    "Mbpp/843": "needs_algorithm",
+    "Mbpp/874": "simple_slip",
+    "Mbpp/692": "function_name_mismatch",
+    "Mbpp/307": "tests_define_behaviour",
+    "Mbpp/74": "missed_detail",
+    "Mbpp/915": "tests_define_behaviour",
+    "HumanEval/101": "simple_slip",
+    "Mbpp/706": "simple_slip",
+    "Mbpp/801": "simple_slip",
+    "HumanEval/54": "tests_define_behaviour",
+    "Mbpp/840": "needs_algorithm",
+    "Mbpp/431": "tests_define_behaviour",
+    "Mbpp/353": "simple_slip",
+    "HumanEval/140": "missed_detail",
+    "Mbpp/69": "simple_slip",
+    "Mbpp/47": "needs_algorithm",
+    "Mbpp/647": "simple_slip",
+    "Mbpp/229": "tests_define_behaviour",
+    "Mbpp/526": "simple_slip",
+    "Mbpp/396": "simple_slip",
+    "Mbpp/314": "needs_algorithm",
+    "HumanEval/108": "missed_detail",
+    "Mbpp/190": "tests_define_behaviour",
+    "Mbpp/317": "tests_define_behaviour",
+    "Mbpp/539": "simple_slip"
+  }
+}

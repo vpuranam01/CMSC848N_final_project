@@ -1,0 +1,41 @@
+pool: 542 problems (164 HumanEval, 378 MBPP+); 0 small answers without a large answer / signals / problem
+example check: running 542 answers (0 cached)
+extra probe training data: 589 original-MBPP problems not in MBPP+
+  seed  0: probe auc 0.678 to_large 0.65 | probe_then_check pass 0.767 to_large 0.23 | large 0.804
+  seed  1: probe auc 0.716 to_large 0.66 | probe_then_check pass 0.724 to_large 0.27 | large 0.724
+  seed  2: probe auc 0.702 to_large 0.61 | probe_then_check pass 0.742 to_large 0.29 | large 0.718
+  seed  3: probe auc 0.738 to_large 0.46 | probe_then_check pass 0.742 to_large 0.23 | large 0.742
+  seed  4: probe auc 0.764 to_large 0.72 | probe_then_check pass 0.779 to_large 0.25 | large 0.822
+  seed  5: probe auc 0.714 to_large 0.69 | probe_then_check pass 0.755 to_large 0.25 | large 0.785
+  seed  6: probe auc 0.695 to_large 0.68 | probe_then_check pass 0.779 to_large 0.26 | large 0.755
+  seed  7: probe auc 0.727 to_large 0.65 | probe_then_check pass 0.767 to_large 0.26 | large 0.785
+  seed  8: probe auc 0.717 to_large 0.58 | probe_then_check pass 0.791 to_large 0.29 | large 0.748
+  seed  9: probe auc 0.683 to_large 0.61 | probe_then_check pass 0.755 to_large 0.23 | large 0.779
+  seed 10: probe auc 0.741 to_large 0.75 | probe_then_check pass 0.785 to_large 0.33 | large 0.767
+  seed 11: probe auc 0.740 to_large 0.74 | probe_then_check pass 0.767 to_large 0.27 | large 0.779
+  seed 12: probe auc 0.704 to_large 0.77 | probe_then_check pass 0.785 to_large 0.36 | large 0.767
+  seed 13: probe auc 0.713 to_large 0.46 | probe_then_check pass 0.791 to_large 0.31 | large 0.822
+  seed 14: probe auc 0.683 to_large 0.58 | probe_then_check pass 0.755 to_large 0.25 | large 0.755
+  seed 15: probe auc 0.754 to_large 0.67 | probe_then_check pass 0.736 to_large 0.22 | large 0.761
+  seed 16: probe auc 0.722 to_large 0.50 | probe_then_check pass 0.736 to_large 0.26 | large 0.761
+  seed 17: probe auc 0.706 to_large 0.69 | probe_then_check pass 0.736 to_large 0.27 | large 0.736
+  seed 18: probe auc 0.743 to_large 0.60 | probe_then_check pass 0.828 to_large 0.31 | large 0.847
+  seed 19: probe auc 0.639 to_large 0.50 | probe_then_check pass 0.730 to_large 0.29 | large 0.748
+
+== pool ==
+  HumanEval: {'n': 164, 'small_pass': 0.676829268292683, 'large_pass': 0.8353658536585366, 'large_only': 33, 'with_examples': 141, 'check_catches_failures': '38/53', 'check_false_alarms': '0/111', 'check_catches_large_only': '24/33'}
+  MBPP+: {'n': 378, 'small_pass': 0.582010582010582, 'large_pass': 0.7380952380952381, 'large_only': 79, 'with_examples': 376, 'check_catches_failures': '100/158', 'check_false_alarms': '0/220', 'check_catches_large_only': '57/79'}
+  all: {'n': 542, 'small_pass': 0.6107011070110702, 'large_pass': 0.7675276752767528, 'large_only': 112, 'with_examples': 517, 'check_catches_failures': '138/211', 'check_false_alarms': '0/331', 'check_catches_large_only': '81/112'}
+
+== 20 splits, alpha=0.2, test n=163 (mean [min, max]) ==
+  router                             pass  vs large              to 7B  1.5B ran  both ran        retained fail  >alpha    AUC
+  always_small          0.610 [0.61,0.61]            0.000 [0.00,0.00]      1.00      0.00    0.390 [0.39,0.39]            nan
+  always_large          0.770 [0.72,0.85]            1.000 [1.00,1.00]      0.00      0.00                                 nan
+  oracle                0.820 [0.78,0.87]            0.210 [0.17,0.26]      1.00      0.21    0.228 [0.17,0.27]            nan
+  probe                 0.749 [0.69,0.83]    -0.021  0.628 [0.46,0.77]      0.37      0.00    0.201 [0.09,0.32]     45%  0.714
+  probe_transfer        0.771 [0.72,0.85]    +0.001  0.969 [0.69,1.00]      0.03      0.00    0.149 [0.00,0.44]     14%  0.656
+  example_cascade       0.763 [0.73,0.83]    -0.007  0.258 [0.22,0.31]      1.00      0.26    0.177 [0.12,0.21]     15%  0.831
+  probe_then_check      0.763 [0.72,0.83]    -0.008  0.272 [0.22,0.36]      0.97      0.24    0.174 [0.12,0.21]     15%    nan
+  stacked_post          0.754 [0.69,0.82]    -0.016  0.247 [0.18,0.33]      1.00      0.25    0.190 [0.11,0.26]     40%  0.912
+
+wrote data/results/analysis_combined/combined_report.json

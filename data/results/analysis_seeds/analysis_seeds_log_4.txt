@@ -1,0 +1,36 @@
+items 1124: train 449, calib 337, test 338
+name check: flags 13 answers, 13 of them failed
+signals: data/results/signals_8659356.npz (Qwen/Qwen2.5-Coder-1.5B-Instruct), label mismatches vs records: 0
+
+test: always_small 0.565, always_large 0.763, large-only problems 79
+
+router                   AUC        95% CI   area pass@50% share->L-1pt | CRC a=0.2: %large  pass retained
+tfidf_risk             0.639   [0.58,0.70]  0.672    0.680         0.96 |  0.932 0.746    0.348
+learned_router         0.608   [0.54,0.67]  0.669    0.666         0.89 |  0.908 0.754    0.323
+tfidf+name_check       0.648   [0.59,0.71]  0.672    0.680         0.96 |  0.932 0.746    0.348
+pre_scalars            0.583   [0.52,0.64]  0.664    0.663         0.96 |  0.885 0.743    0.282
+probe                  0.740   [0.68,0.79]  0.679    0.695         0.95 |  0.651 0.713    0.229
+pre_combined           0.740   [0.68,0.79]  0.679    0.698         0.92 |  0.704 0.722    0.240
+partial_gen            0.770   [0.71,0.82]  0.687    0.698         0.91 |  0.618 0.728    0.186
+cascade_answer_conf    0.726   [0.67,0.78]  0.687    0.698         0.81 |  0.565 0.704    0.259
+cascade_combined       0.767   [0.71,0.82]  0.689    0.695         0.84 |  0.506 0.698    0.234
+random                     -             -  0.658    0.648         0.95 | 
+oracle                     -             -  0.771    0.799         0.19 | 
+
+name check (post-generation): {'n_flagged': 13, 'n_flagged_and_small_failed': 13, 'n_small_failures': 472}
+
+probe selected on train CV: {'pool': 'hidden_last', 'layer': 21, 'C': 0.001, 'train_cv_auc': 0.7329443079443079}
+
+feasibility (base fail 0.42, alpha 0.2): share kept on small [P(no threshold)]
+  AUC   inf-data n=   50 n=  111 n=  211 n=  337 n= 1000
+  0.60  0.006   0.091[0.61] 0.068[0.52] 0.059[0.46] 0.047[0.40] 0.031[0.31]
+  0.62  0.024   0.112[0.55] 0.092[0.44] 0.079[0.37] 0.070[0.30] 0.052[0.18]
+  0.65  0.084   0.152[0.45] 0.139[0.30] 0.126[0.21] 0.119[0.17] 0.106[0.05]
+  0.70  0.231   0.227[0.29] 0.244[0.14] 0.238[0.06] 0.238[0.04] 0.238[0.00]
+  0.75  0.379   0.322[0.17] 0.357[0.04] 0.363[0.01] 0.367[0.01] 0.380[0.00]
+  0.80  0.502   0.417[0.09] 0.473[0.01] 0.483[0.00] 0.493[0.00] 0.502[0.00]
+  0.85  0.597   0.515[0.03] 0.570[0.00] 0.580[0.00] 0.591[0.00] 0.598[0.00]
+  0.90  0.665   0.599[0.01] 0.646[0.00] 0.652[0.00] 0.660[0.00] 0.666[0.00]
+  0.95  0.710   0.670[0.00] 0.695[0.00] 0.701[0.00] 0.706[0.00] 0.711[0.00]
+
+wrote data/results/analysis_seeds/seed_4/analysis_report.json, quality_vs_large_share.png, feasibility.png

@@ -47,3 +47,10 @@ def load_problems(
             break
         problems.extend(_LOADERS[name](cache_dir=cache_dir, limit=remaining, with_groups=with_groups))
     return problems
+
+
+def load_benchmark(
+    name: str, cache_dir: str | Path = "data/cache", limit: int | None = None, with_groups: bool = False
+) -> list[Problem]:
+    """Same as `load_problems`; kept for the scripts that call it by this name."""
+    return load_problems(name, cache_dir=cache_dir, limit=limit, with_groups=with_groups)

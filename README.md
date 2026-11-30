@@ -15,6 +15,10 @@ reference it's built on. For a one-command reproduction, run
 `bash scripts/run_demo.sh` -- see MIDTERM_REPORT.md §0 for what it does
 and why, and §4 below for the CLIs it chains together.
 
+**After the midterm:** see `POST_MIDTERM_PROGRESS.md` for the response to the
+midterm feedback -- the failure taxonomy, the docstring-example cascade, MBPP+
+support and results, and next steps.
+
 ## 1. The research idea, in one paragraph
 
 Route each coding request to either a small (cheap) or large (expensive) code
@@ -49,7 +53,7 @@ CMSC848N/
 │   ├── cache/                  # trained model artifacts (.joblib), reports (gitignored)
 │   └── results/                # RunRecord jsonl outputs, experiment reports (gitignored)
 ├── src/router/                 # the package (see §3 for the module map)
-└── tests/                      # 89 tests, all passing, see §6
+└── tests/                      # 91 tests, all passing, see §6
 ```
 
 Nothing here is a git repository yet (no `git init` has been run); this is
@@ -152,7 +156,9 @@ cli/ wires these into 5 runnable scripts (see §5).
   crash the run). Explicitly documented as a **research-grade sandbox**, not
   a hard security boundary (no network/filesystem namespace isolation) —
   matches the safety level of the reference HumanEval/EvalPlus harnesses.
-- `scorer.py`: `score_candidate()` concatenates candidate code + the
+- `scorer.py`: `score_candidate()` concatenates the problem's `prompt`
+  (for its imports and helper functions -- 23 HumanEval prompts have
+  imports and 4 define helpers the solution calls) + candidate code + the
   problem's `test` field + `check(entry_point)` call (official HumanEval
   protocol), runs it through the sandbox, returns pass/fail + a reason string
   (`"ok"`, `"timeout"`, `"runtime error"`, `"empty candidate"`).
@@ -520,7 +526,7 @@ static baseline-labeling phase, which is what's implemented so far.
 
 ## 6. Tests
 
-`tests/` has 89 tests, all passing (`python -m pytest -q` from repo root with
+`tests/` has 91 tests, all passing (`python -m pytest -q` from repo root with
 venv active). Coverage by module: extraction, sandbox (success/failure/
 timeout/exception), scorer, mock-backend end-to-end pipeline, HumanEval
 loading (network-skippable), group classifier (fit/predict/evaluate/save-
@@ -566,7 +572,7 @@ descending-risk ordering, dedup by task_id).
 cd /Users/akhil/CMSC848N
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest -q               # should show 89 passed
+.venv/bin/python -m pytest -q               # should show 91 passed
 ```
 
 Python 3.14 was used on this dev machine; all dependencies (scikit-learn,
