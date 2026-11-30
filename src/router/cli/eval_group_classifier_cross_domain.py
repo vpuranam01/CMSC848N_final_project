@@ -1,6 +1,6 @@
 """Evaluate a GroupClassifier trained on CodeContests against an
 INDEPENDENT out-of-domain test set: HumanEval, using the provisional
-Claude-assigned reference labels in data/labels/humaneval_groups.json.
+LLM-assigned reference labels in data/labels/humaneval_groups.json.
 
 Why this is worth having as its own CLI rather than folding into
 cli.train_group_classifier: that CLI's held-out split is still
@@ -39,22 +39,23 @@ from pathlib import Path
 
 from sklearn.metrics import confusion_matrix
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.groups import ALL_GROUPS
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
+from router.classification.group_classifier import GroupClassifier
+from router.data.groups import ALL_GROUPS
+from router.data.benchmarks import load_problems
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group-classifier", default="data/cache/group_classifier.joblib")
     parser.add_argument("--cache-dir", default="data/cache")
+    parser.add_argument("--benchmark", default="humaneval", help="humaneval, mbpp, or both: humaneval+mbpp")
     parser.add_argument(
         "--report-out", default="data/cache/group_classifier_cross_domain_report.json"
     )
     args = parser.parse_args()
 
     clf = GroupClassifier.load(args.group_classifier)
-    problems = load_humaneval(cache_dir=args.cache_dir, with_groups=True)
+    problems = load_problems(args.benchmark, cache_dir=args.cache_dir, with_groups=True)
     labeled = [p for p in problems if p.tags]
     if len(labeled) < len(problems):
         print(f"WARNING: only {len(labeled)}/{len(problems)} problems have a reference label.")

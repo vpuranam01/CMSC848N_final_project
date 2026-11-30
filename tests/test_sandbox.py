@@ -1,4 +1,4 @@
-from CMSC848N_final_project.src.router.execution.sandbox import run_python_snippet
+from router.execution.sandbox import run_python_snippet
 
 
 def test_successful_program_returns_zero():

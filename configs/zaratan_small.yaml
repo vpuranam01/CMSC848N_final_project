@@ -12,5 +12,5 @@ models:
     base_url: "http://127.0.0.1:8000/v1"
     backend: openai_compatible
     max_tokens: 1024
-    temperature: 0.2
+    temperature: 0.0   # greedy: reproducible labels across reruns
     timeout_s: 120

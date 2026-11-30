@@ -18,7 +18,7 @@
 
 set -euo pipefail
 
-SCRATCH_DIR="${SCRATCH_DIR:?set SCRATCH_DIR to your scratch path first, e.g. export SCRATCH_DIR=/scratch/zt1/project/<alloc>/<you>}"
+SCRATCH_DIR="${SCRATCH_DIR:-/scratch/zt1/project/cmsc848n/user/$USER}"
 PROJECT_DIR="$SCRATCH_DIR/risk-aware-router"
 VENV_DIR="$SCRATCH_DIR/venvs/router"
 export HF_HOME="$SCRATCH_DIR/hf_cache"
@@ -43,20 +43,21 @@ rsync -a --exclude .venv --exclude .git --exclude data/raw --exclude data/cache 
     "$(dirname "$0")/../../" "$PROJECT_DIR/"
 
 module purge
-module load python   # <-- confirm the right module/version for Zaratan
+module load python/3.10.10
+unset PYTHONPATH  # module points it at its own site-packages, which shadows the venv
 
 python3 -m venv "$VENV_DIR"
 # shellcheck disable=SC1091
 source "$VENV_DIR/bin/activate"
 
-pip install --upgrade pip
-pip install -e "$PROJECT_DIR[dev]"
-pip install vllm   # large download: CUDA-matched torch wheel + vLLM itself
+python -m pip install --upgrade pip
+python -m pip install -e "$PROJECT_DIR[dev]"
+python -m pip install vllm==0.11.2   # newest vLLM whose deps are all wheels on py3.10/RHEL8 (0.31 needs llguidance 1.7 = Rust build, which fails on Zaratan)
 
 cd "$PROJECT_DIR"
 
-echo "== Pre-caching HumanEval =="
-python -c "from router.data import load_humaneval; load_humaneval(cache_dir='data/cache')"
+echo "== Pre-caching HumanEval + MBPP =="
+python -c "from router.data import load_problems; print(len(load_problems('humaneval+mbpp', cache_dir='data/cache')), 'problems')"
 
 echo "== Training the group classifier fresh (downloads CodeContests here, since compute nodes can't) =="
 python -m router.cli.train_group_classifier --cache-dir data/raw --model-out data/cache/group_classifier.joblib
@@ -64,6 +65,30 @@ python -m router.cli.train_group_classifier --cache-dir data/raw --model-out dat
 echo "== Pre-downloading model weights (into \$HF_HOME) =="
 huggingface-cli download Qwen/Qwen2.5-Coder-1.5B-Instruct
 huggingface-cli download Qwen/Qwen2.5-Coder-7B-Instruct
+
+echo "== Checking model files are complete offline =="
+python scripts/zaratan/check_models.py Qwen/Qwen2.5-Coder-1.5B-Instruct Qwen/Qwen2.5-Coder-7B-Instruct
+
+# Jobs extract this tarball onto node-local disk (lib_vllm.sh: stage_venv),
+# because importing torch+vLLM from the scratch venv means tens of
+# thousands of small-file opens on scratch. Measured on 2026-11-11:
+# `import torch` alone took 142 s from scratch, while torch+vLLM took 7.8 s
+# from local /tmp. Packing the scratch venv itself crawls (~3 MB/min) for
+# the same reason, so rebuild an identical venv on the login node's local
+# /tmp and pack THAT (11 GB written to scratch in ~16 s).
+# Re-run this block whenever you pip install anything into the venv; jobs
+# detect a stale tarball and fall back to the slow scratch venv.
+echo "== Building + packing a node-local copy of the venv =="
+BUILD=/tmp/${USER}_venvbuild
+rm -rf "$BUILD" && mkdir -p "$BUILD"
+python -m pip freeze --exclude-editable > "$BUILD/requirements.txt"
+PIP_CACHE_DIR="$BUILD/pipcache" python3 -m venv "$BUILD/router"
+PIP_CACHE_DIR="$BUILD/pipcache" "$BUILD/router/bin/python" -m pip install --upgrade pip
+PIP_CACHE_DIR="$BUILD/pipcache" "$BUILD/router/bin/python" -m pip install -r "$BUILD/requirements.txt"
+PIP_CACHE_DIR="$BUILD/pipcache" "$BUILD/router/bin/python" -m pip install --no-deps -e "$PROJECT_DIR"
+tar -C "$BUILD" -cf "$SCRATCH_DIR/venvs/router.tar.tmp" router
+mv "$SCRATCH_DIR/venvs/router.tar.tmp" "$SCRATCH_DIR/venvs/router.tar"
+rm -rf "$BUILD"
 
 echo "Setup complete."
 echo "Next: mkdir -p \"$PROJECT_DIR/logs\" && cd \"$PROJECT_DIR\" && SCRATCH_DIR=$SCRATCH_DIR sbatch scripts/zaratan/run_baseline.slurm"

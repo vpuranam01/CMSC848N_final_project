@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from CMSC848N_final_project.src.router.data.groups import assign_group, merge_rare_groups
+from router.data.groups import assign_group, merge_rare_groups
 
 _BASE_URL = "https://huggingface.co/datasets/deepmind/code_contests/resolve/main/data"
 _SPLIT_FILES = {

@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.execution.sandbox import SandboxResult, run_python_snippet
+from router.data.types import Problem
+from router.execution.sandbox import SandboxResult, run_python_snippet
 
 
 @dataclass
@@ -27,11 +27,13 @@ def build_program(candidate_code: str, problem: Problem) -> str:
 
 
 def score_candidate(
-    candidate_code: str, problem: Problem, timeout_s: float = 10.0
+    candidate_code: str, problem: Problem, timeout_s: float | None = None
 ) -> ScoreResult:
     if not candidate_code.strip():
         return ScoreResult(passed=False, sandbox=SandboxResult(None, "", "", False), reason="empty candidate")
 
+    if timeout_s is None:
+        timeout_s = problem.timeout_s
     program = build_program(candidate_code, problem)
     sandbox = run_python_snippet(program, timeout_s=timeout_s)
 

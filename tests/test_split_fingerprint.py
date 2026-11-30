@@ -1,6 +1,6 @@
 import pytest
 
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem, split_fingerprint, validate_split_fingerprint
+from router.evaluation.dataset import EvalItem, split_fingerprint, validate_split_fingerprint
 
 
 def _item(task_id):

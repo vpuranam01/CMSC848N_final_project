@@ -1,7 +1,7 @@
 # Risk-Aware Model Routing — Implementation Notes
 
 This document describes the **code in this repository**, not just the research
-proposal. It exists so that someone (or some other LLM) with no prior context
+proposal. It exists so that someone with no prior context
 can understand what has been built, how the pieces fit together, what is real
 vs. synthetic, and what remains to be done. It assumes the reader has access
 to the research proposal text separately (title: "Risk-Aware Model Routing",

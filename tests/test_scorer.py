@@ -1,5 +1,5 @@
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.execution.scorer import score_candidate
+from router.data.types import Problem
+from router.execution.scorer import score_candidate
 
 PROBLEM = Problem(
     task_id="synthetic/0",

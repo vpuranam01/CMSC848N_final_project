@@ -17,24 +17,49 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from CMSC848N_final_project.src.router.calibration.thresholds import calibrate_global_threshold, calibrate_group_thresholds
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.calibration.thresholds import calibrate_global_threshold, calibrate_group_thresholds
+from router.classification.group_classifier import GroupClassifier
+from router.data.benchmarks import load_problems
+from router.evaluation.dataset import (
     build_eval_items,
     resolve_groups,
     split_eval_items_3way,
     split_fingerprint,
     validate_split_fingerprint,
 )
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.storage.records import read_records
+from router.risk.risk_predictor import RiskPredictor
+from router.storage.records import read_records
+
+
+def _calibrate(calib_items, groups, risk_model, args, label):
+    """Global + per-group thresholds on `calib_items` under one group
+    assignment (reference or classifier-predicted)."""
+    risks = risk_model.predict_proba([i.text for i in calib_items], groups)
+    failed = [not i.small_passed for i in calib_items]
+
+    global_result = calibrate_global_threshold(risks, failed, args.target_risk)
+    print(f"\n[{label}] Global threshold: {global_result.threshold:.3f} (achieved risk {global_result.achieved_risk})")
+
+    group_risks: dict[str, list[float]] = {}
+    group_failed: dict[str, list[bool]] = {}
+    for g, r, f in zip(groups, risks, failed, strict=True):
+        group_risks.setdefault(g, []).append(r)
+        group_failed.setdefault(g, []).append(f)
+
+    group_results = calibrate_group_thresholds(
+        group_risks, group_failed, args.target_risk, min_calib_size=args.min_calib_size
+    )
+    print(f"[{label}] Per-group thresholds:")
+    for g, res in group_results.items():
+        fallback = " (fallback to global)" if res.fallback_to_global else ""
+        print(f"  {g:25s} tau={res.threshold:.3f}  n={res.n_calib}{fallback}")
+    return global_result, group_results
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", required=True)
-    parser.add_argument("--benchmark", default="humaneval")
+    parser.add_argument("--benchmark", default="humaneval", help="humaneval, mbpp, or both: humaneval+mbpp")
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--group-classifier", default=None)
     parser.add_argument("--risk-predictor", required=True)
@@ -65,9 +90,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if args.benchmark != "humaneval":
-        raise ValueError(f"Unsupported benchmark: {args.benchmark!r}")
-    problems = load_humaneval(cache_dir=args.cache_dir, with_groups=True)
+    problems = load_problems(args.benchmark, cache_dir=args.cache_dir, with_groups=True)
     records = read_records(args.records)
     items = build_eval_items(problems, records)
 
@@ -96,28 +119,25 @@ def main() -> None:
     group_classifier = (
         GroupClassifier.load(args.group_classifier) if args.group_classifier else None
     )
-    groups = resolve_groups(calib_items, group_classifier)
-
     risk_model = RiskPredictor.load(args.risk_predictor)
-    risks = risk_model.predict_proba([i.text for i in calib_items], groups)
-    failed = [not i.small_passed for i in calib_items]
 
-    global_result = calibrate_global_threshold(risks, failed, args.target_risk)
-    print(f"\nGlobal threshold: {global_result.threshold:.3f} (achieved risk {global_result.achieved_risk})")
+    groups = resolve_groups(calib_items, group_classifier)
+    global_result, group_results = _calibrate(calib_items, groups, risk_model, args, "reference labels")
 
-    group_risks: dict[str, list[float]] = {}
-    group_failed: dict[str, list[bool]] = {}
-    for g, r, f in zip(groups, risks, failed, strict=True):
-        group_risks.setdefault(g, []).append(r)
-        group_failed.setdefault(g, []).append(f)
-
-    group_results = calibrate_group_thresholds(
-        group_risks, group_failed, args.target_risk, min_calib_size=args.min_calib_size
-    )
-    print("\nPer-group thresholds:")
-    for g, res in group_results.items():
-        fallback = " (fallback to global)" if res.fallback_to_global else ""
-        print(f"  {g:25s} tau={res.threshold:.3f}  n={res.n_calib}{fallback}")
+    # Same calibration items, but grouped (and risk-scored, since group is a
+    # risk feature) by the CLASSIFIER's prediction for every item. This is
+    # the deployable variant: at serving time only predicted groups exist,
+    # and the per-group guarantee holds for the groups the thresholds were
+    # calibrated on. cli.run_experiment evaluates it as a third arm
+    # ("predicted_labels_recalibrated").
+    predicted_calibration = None
+    if group_classifier is not None:
+        pred_groups = resolve_groups(calib_items, group_classifier, force_predicted=True)
+        p_global, p_groups = _calibrate(calib_items, pred_groups, risk_model, args, "classifier-predicted groups")
+        predicted_calibration = {
+            "global": asdict(p_global),
+            "groups": {g: asdict(res) for g, res in p_groups.items()},
+        }
 
     Path(args.thresholds_out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.thresholds_out).write_text(
@@ -127,6 +147,7 @@ def main() -> None:
                 "min_calib_size": args.min_calib_size,
                 "global": asdict(global_result),
                 "groups": {g: asdict(res) for g, res in group_results.items()},
+                "predicted_calibration": predicted_calibration,
                 "seed": args.seed,
                 "calib_fraction": args.calib_fraction,
                 "test_fraction": args.test_fraction,

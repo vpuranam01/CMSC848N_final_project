@@ -32,7 +32,7 @@ import itertools
 import math
 from dataclasses import dataclass
 
-from CMSC848N_final_project.src.router.routing.load_aware import EscalationKind, QueueState, decide_with_load_awareness
+from router.routing.load_aware import EscalationKind, QueueState, decide_with_load_awareness
 
 
 @dataclass

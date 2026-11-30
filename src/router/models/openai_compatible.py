@@ -11,11 +11,11 @@ import time
 
 import requests
 
-from CMSC848N_final_project.src.router.models.base import GenerationResult, ModelClient
+from router.models.base import GenerationResult, ModelClient
 
 
 class OpenAICompatibleClient(ModelClient):
-    def generate(self, prompt: str) -> GenerationResult:
+    def generate(self, prompt: str, priority: int | None = None) -> GenerationResult:
         url = f"{self.config.base_url.rstrip('/')}/chat/completions"
         payload = {
             "model": self.config.model_id,
@@ -23,6 +23,8 @@ class OpenAICompatibleClient(ModelClient):
             "max_tokens": self.config.max_tokens,
             "temperature": self.config.temperature,
         }
+        if priority is not None:
+            payload["priority"] = priority  # vLLM extension; needs --scheduling-policy priority
         headers = {"Authorization": f"Bearer {self.config.api_key}"}
 
         start = time.monotonic()

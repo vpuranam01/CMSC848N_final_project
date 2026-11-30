@@ -1,6 +1,6 @@
 import math
 
-from CMSC848N_final_project.src.router.calibration.thresholds import calibrate_global_threshold, calibrate_group_thresholds
+from router.calibration.thresholds import calibrate_global_threshold, calibrate_group_thresholds
 
 
 def test_global_threshold_controls_corrected_risk():

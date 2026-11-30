@@ -1,6 +1,6 @@
 import random
 
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
+from router.risk.risk_predictor import RiskPredictor
 
 random.seed(0)
 

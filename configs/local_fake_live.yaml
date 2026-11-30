@@ -1,0 +1,14 @@
+# Local dry run of cli.run_live_routing against scripts/fake_vllm_server.py
+# (no GPU). Start the two fake servers first -- see that script's docstring.
+models:
+  - name: small
+    model_id: fake-small
+    base_url: "http://127.0.0.1:8000/v1"
+    backend: openai_compatible
+    timeout_s: 60
+
+  - name: large
+    model_id: fake-large
+    base_url: "http://127.0.0.1:8001/v1"
+    backend: openai_compatible
+    timeout_s: 60

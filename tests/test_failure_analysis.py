@@ -1,7 +1,7 @@
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem
-from CMSC848N_final_project.src.router.evaluation.failure_analysis import find_failure_examples
-from CMSC848N_final_project.src.router.routing.load_aware import EscalationKind
-from CMSC848N_final_project.src.router.simulation.engine import SimOutcome
+from router.evaluation.dataset import EvalItem
+from router.evaluation.failure_analysis import find_failure_examples
+from router.routing.load_aware import EscalationKind
+from router.simulation.engine import SimOutcome
 
 ITEMS = [
     EvalItem("t0", "x", None, small_passed=False, large_passed=True, small_latency_s=1, large_latency_s=1),

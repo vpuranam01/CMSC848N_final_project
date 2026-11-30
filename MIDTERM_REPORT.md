@@ -151,7 +151,7 @@ equally plausible, and this experiment alone doesn't distinguish them.
 
 **On the reference labels**: HumanEval has no tags, so we labeled all 164
 problems ourselves (`data/labels/humaneval_groups.json`) — **a single
-Claude rating pass, not independently verified**. The distribution is
+LLM rating pass, not independently verified**. The distribution is
 itself skewed (94 arrays/strings, 63 math/greedy, 6 dynamic programming, 1
 graphs/trees), so any accuracy number is dominated by the two largest
 classes. **We are asking for a human spot-check of the 7 rare-class

@@ -1,6 +1,6 @@
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.routing.router import RiskAwareRouter
+from router.classification.group_classifier import GroupClassifier
+from router.risk.risk_predictor import RiskPredictor
+from router.routing.router import RiskAwareRouter
 
 TEXTS = [
     "dynamic programming longest increasing subsequence",

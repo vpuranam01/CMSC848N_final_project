@@ -2,12 +2,12 @@
 generate -> extract -> score without needing a GPU or network access.
 """
 
-from CMSC848N_final_project.src.router.config import ModelConfig
-from CMSC848N_final_project.src.router.data.types import Problem
-from CMSC848N_final_project.src.router.execution.scorer import score_candidate
-from CMSC848N_final_project.src.router.generation.extraction import extract_code
-from CMSC848N_final_project.src.router.generation.prompting import build_prompt
-from CMSC848N_final_project.src.router.models.mock import MockModelClient
+from router.config import ModelConfig
+from router.data.types import Problem
+from router.execution.scorer import score_candidate
+from router.generation.extraction import extract_code
+from router.generation.prompting import build_prompt
+from router.models.mock import MockModelClient
 
 PROBLEM = Problem(
     task_id="synthetic/0",
@@ -43,7 +43,7 @@ def test_custom_responder_can_pass():
 
 
 def test_build_client_dispatches_mock_backend():
-    from CMSC848N_final_project.src.router.models import build_client
+    from router.models import build_client
 
     client = build_client(ModelConfig(name="small", model_id="mock-small", backend="mock"))
     assert isinstance(client, MockModelClient)

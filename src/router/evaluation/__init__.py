@@ -1,10 +1,10 @@
-from CMSC848N_final_project.src.router.evaluation.baselines import (
+from router.evaluation.baselines import (
     BaselineSpec,
     align_to_arrivals,
     build_baselines,
     run_baseline,
 )
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.evaluation.dataset import (
     EvalItem,
     build_eval_items,
     resolve_groups,
@@ -13,8 +13,8 @@ from CMSC848N_final_project.src.router.evaluation.dataset import (
     split_fingerprint,
     validate_split_fingerprint,
 )
-from CMSC848N_final_project.src.router.evaluation.failure_analysis import FailureExample, find_failure_examples
-from CMSC848N_final_project.src.router.evaluation.metrics import ComparisonMetrics, compute_metrics
+from router.evaluation.failure_analysis import FailureExample, find_failure_examples
+from router.evaluation.metrics import ComparisonMetrics, compute_metrics
 
 __all__ = [
     "EvalItem",

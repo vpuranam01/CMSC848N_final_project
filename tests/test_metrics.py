@@ -1,7 +1,7 @@
-from CMSC848N_final_project.src.router.evaluation.dataset import EvalItem
-from CMSC848N_final_project.src.router.evaluation.metrics import compute_metrics
-from CMSC848N_final_project.src.router.routing.load_aware import EscalationKind
-from CMSC848N_final_project.src.router.simulation.engine import SimMetrics, SimOutcome
+from router.evaluation.dataset import EvalItem
+from router.evaluation.metrics import compute_metrics
+from router.routing.load_aware import EscalationKind
+from router.simulation.engine import SimMetrics, SimOutcome
 
 # 4 items: 2 "dp" (one escalated-and-wrong-call, one correctly kept small),
 # 2 "arrays" (one missed escalation, one unnecessary escalation).

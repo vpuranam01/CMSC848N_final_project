@@ -14,74 +14,58 @@
 #SBATCH -A cmsc848n-class
 #SBATCH --partition=gpu
 #SBATCH --gpus=a100:1
-#SBATCH --time=04:00:00          # MIDTERM_REPORT.md's own estimate is ~2-3.5h worst case (generation +
-                                  # model-load overhead for both models); this adds margin above that,
-                                  # not a tight bound -- lower it once a real run's actual time is known
+#SBATCH --time=01:30:00          # smoke did 3 problems x 2 models in 3m39s; 164 problems fits well inside this
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH -o logs/router-baseline-%j.out
 #SBATCH -e logs/router-baseline-%j.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=vpuranam@umd.edu
 
 set -euo pipefail
-
-SCRATCH_DIR="${SCRATCH_DIR:?set SCRATCH_DIR to your scratch path, matching setup_login_node.sh}"
-PROJECT_DIR="$SCRATCH_DIR/risk-aware-router"
-VENV_DIR="$SCRATCH_DIR/venvs/router"
-export HF_HOME="$SCRATCH_DIR/hf_cache"
-export XDG_CACHE_HOME="$SCRATCH_DIR/cache"
-export HF_HUB_OFFLINE=1   # compute nodes have no internet -- fail loudly instead of hanging on a fetch
-
-module purge
-module load python   # <-- confirm the right module/version for Zaratan
-module load cuda      # <-- confirm the right module/version for Zaratan
-
-# shellcheck disable=SC1091
-source "$VENV_DIR/bin/activate"
+source "${SCRATCH_DIR:=/scratch/zt1/project/cmsc848n/user/$USER}/risk-aware-router/scripts/zaratan/lib_vllm.sh"
+zaratan_env   # env vars, modules, cleanup trap; see lib_vllm.sh
 cd "$PROJECT_DIR"
-mkdir -p logs
+mkdir -p logs data/results
 
-HOST=127.0.0.1
+SMALL_MODEL="Qwen/Qwen2.5-Coder-1.5B-Instruct"
+LARGE_MODEL="Qwen/Qwen2.5-Coder-7B-Instruct"
 PORT=8000
+# BENCHMARK=mbpp (or humaneval+mbpp) at submit time; MBPP is 960 problems,
+# so give it more time, e.g. --time=03:00:00.
+BENCHMARK="${BENCHMARK:-humaneval}"
+if [[ "$BENCHMARK" == humaneval ]]; then
+  OUT=data/results/zaratan_baseline.jsonl   # name kept from the original HumanEval run
+else
+  OUT="data/results/zaratan_${BENCHMARK//+/_}_baseline.jsonl"
+fi
 
-wait_for_server() {
-  # 10 minutes: a 7B model's first load (weights already cached locally by
-  # setup_login_node.sh, but still need to move into GPU memory + vLLM's
-  # own startup/compilation) can take several minutes; 5 minutes was too
-  # tight a margin for that, not for genuine failures.
-  for _ in $(seq 1 120); do
-    if curl -sf "http://${HOST}:${PORT}/health" >/dev/null 2>&1; then
-      return 0
-    fi
-    sleep 5
-  done
-  echo "vLLM server did not become healthy within 10 minutes" >&2
-  return 1
-}
+# run_baseline APPENDS. A leftover file from an earlier/failed run would mix
+# into this one, so move it aside rather than delete it.
+if [[ -s "$OUT" ]]; then
+  mv "$OUT" "${OUT%.jsonl}.before_${SLURM_JOB_ID}.jsonl"
+  log "moved existing $OUT aside to ${OUT%.jsonl}.before_${SLURM_JOB_ID}.jsonl"
+fi
+
+RESULT_FILES+=("$OUT")
+stage_venv
+preflight "$SMALL_MODEL" "$LARGE_MODEL"
 
 run_model() {
-  local model_id="$1" config="$2"
-  local log_tag
-  log_tag="$(basename "$model_id")"
+  local model="$1" config="$2" tag="$3"
+  local logf="logs/vllm_${SLURM_JOB_ID}_${tag}.log"
 
-  echo "=== serving ${model_id} on port ${PORT} ==="
-  vllm serve "$model_id" --port "$PORT" --api-key EMPTY \
-      > "logs/vllm_${SLURM_JOB_ID}_${log_tag}.log" 2>&1 &
-  local server_pid=$!
+  # shellcheck disable=SC2086  # VLLM_EXTRA_ARGS is intentionally word-split
+  start_vllm - "$PORT" "$logf" "$model" ${VLLM_EXTRA_ARGS:-}
+  wait_healthy "$VLLM_PID" "$PORT" "$logf" "${HEALTH_TIMEOUT_S:-1200}"
 
-  if ! wait_for_server; then
-    kill "$server_pid" 2>/dev/null || true
-    return 1
-  fi
+  log "=== baseline ($BENCHMARK) for $model ==="
+  "$PY" -m router.cli.run_baseline --config "$config" --benchmark "$BENCHMARK" --output "$OUT"
 
-  echo "=== running baseline for ${model_id} ==="
-  python -m router.cli.run_baseline --config "$config"
-
-  kill "$server_pid"
-  wait "$server_pid" 2>/dev/null || true
-  echo "=== stopped server for ${model_id} ==="
+  stop_vllm "$VLLM_PID"
 }
 
-run_model "Qwen/Qwen2.5-Coder-1.5B-Instruct" "configs/zaratan_small.yaml"
-run_model "Qwen/Qwen2.5-Coder-7B-Instruct"  "configs/zaratan_large.yaml"
+run_model "$SMALL_MODEL" configs/zaratan_small.yaml small
+run_model "$LARGE_MODEL" configs/zaratan_large.yaml large
 
-echo "Done. Results appended to data/results/zaratan_baseline.jsonl"
+log "Done: $OUT has $(wc -l < "$OUT") records (expect 2 x the problem count: 164 humaneval, 960 mbpp, 378 mbpp_plus)"

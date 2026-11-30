@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from CMSC848N_final_project.src.router.data.types import Problem
+from router.data.types import Problem
 
 _SOURCE_URL = (
     "https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz"

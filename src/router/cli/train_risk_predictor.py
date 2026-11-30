@@ -21,22 +21,22 @@ import argparse
 import json
 from pathlib import Path
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.classification.group_classifier import GroupClassifier
+from router.data.benchmarks import load_problems
+from router.evaluation.dataset import (
     build_eval_items,
     resolve_groups,
     split_eval_items_3way,
     split_fingerprint,
 )
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.storage.records import read_records
+from router.risk.risk_predictor import RiskPredictor
+from router.storage.records import read_records
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", required=True)
-    parser.add_argument("--benchmark", default="humaneval")
+    parser.add_argument("--benchmark", default="humaneval", help="humaneval, mbpp, or both: humaneval+mbpp")
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--group-classifier", default=None)
     parser.add_argument("--model-out", default="data/cache/risk_predictor.joblib")
@@ -52,9 +52,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    if args.benchmark != "humaneval":
-        raise ValueError(f"Unsupported benchmark: {args.benchmark!r}")
-    problems = load_humaneval(cache_dir=args.cache_dir, with_groups=True)
+    problems = load_problems(args.benchmark, cache_dir=args.cache_dir, with_groups=True)
     records = read_records(args.records)
     items = build_eval_items(problems, records)
     print(f"Joined {len(items)} problems with both small+large results.")

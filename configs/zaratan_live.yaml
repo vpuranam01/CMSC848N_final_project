@@ -1,0 +1,21 @@
+# Both models served CONCURRENTLY (scripts/zaratan/serve_both_models.slurm:
+# small on GPU 0 / port 8000, large on GPU 1 / port 8001), for
+# cli.run_live_routing. timeout_s is much higher than the baseline configs
+# because under bursty load a request can legitimately sit in vLLM's
+# queue for a long time -- that wait is part of what we're measuring.
+models:
+  - name: small
+    model_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+    base_url: "http://127.0.0.1:8000/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.0   # greedy: reproducible labels across reruns
+    timeout_s: 600
+
+  - name: large
+    model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    base_url: "http://127.0.0.1:8001/v1"
+    backend: openai_compatible
+    max_tokens: 1024
+    temperature: 0.0   # greedy: reproducible labels across reruns
+    timeout_s: 600

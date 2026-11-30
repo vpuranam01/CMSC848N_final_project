@@ -33,10 +33,14 @@ class ModelClient(ABC):
         self.config = config
 
     @abstractmethod
-    def generate(self, prompt: str) -> GenerationResult:
+    def generate(self, prompt: str, priority: int | None = None) -> GenerationResult:
         """Generate a completion for `prompt`. Must not raise on ordinary
         failures (timeouts, HTTP errors) -- those are reported via
         GenerationResult.error so a benchmark run doesn't crash on one bad
         request.
+
+        `priority` (lower = served first) is forwarded to servers that
+        support per-request priority (vLLM with `--scheduling-policy
+        priority`); None leaves it out of the request entirely.
         """
         raise NotImplementedError

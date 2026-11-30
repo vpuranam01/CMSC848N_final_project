@@ -11,6 +11,14 @@ cli.calibrate_thresholds) and held fixed across both arms here -- only the
 group assignment used at evaluation time varies, which is exactly what
 isolates "classifier error" as the thing being measured.
 
+A THIRD arm, "predicted_labels_recalibrated", is the deployable variant:
+it routes with the classifier's predicted groups using thresholds that were
+ALSO calibrated on predicted groups (cli.calibrate_thresholds stores these
+under "predicted_calibration"). Its per-group guarantee applies to the
+predicted groups, so besides the usual metrics (bucketed by reference group,
+comparable across all three arms) it also reports each policy's
+small-retained failure rate per PREDICTED group ("by_routing_group").
+
 Evaluates on the TEST partition of a 3-way train/calibration/test split
 (--calib-fraction and --test-fraction here must match the values passed to
 cli.train_risk_predictor and cli.calibrate_thresholds, so all three agree
@@ -32,11 +40,11 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from CMSC848N_final_project.src.router.classification.group_classifier import GroupClassifier
-from CMSC848N_final_project.src.router.data.groups import ALL_GROUPS
-from CMSC848N_final_project.src.router.data.humaneval import load_humaneval
-from CMSC848N_final_project.src.router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
-from CMSC848N_final_project.src.router.evaluation.dataset import (
+from router.classification.group_classifier import GroupClassifier
+from router.data.groups import ALL_GROUPS
+from router.data.benchmarks import load_problems
+from router.evaluation.baselines import align_to_arrivals, build_baselines, run_baseline
+from router.evaluation.dataset import (
     EvalItem,
     build_eval_items,
     resolve_groups,
@@ -44,11 +52,11 @@ from CMSC848N_final_project.src.router.evaluation.dataset import (
     split_fingerprint,
     validate_split_fingerprint,
 )
-from CMSC848N_final_project.src.router.evaluation.failure_analysis import find_failure_examples
-from CMSC848N_final_project.src.router.evaluation.metrics import compute_metrics
-from CMSC848N_final_project.src.router.risk.risk_predictor import RiskPredictor
-from CMSC848N_final_project.src.router.simulation.traffic import TrafficConfig, generate_arrival_times
-from CMSC848N_final_project.src.router.storage.records import read_records
+from router.evaluation.failure_analysis import find_failure_examples
+from router.evaluation.metrics import compute_metrics
+from router.risk.risk_predictor import RiskPredictor
+from router.simulation.traffic import TrafficConfig, generate_arrival_times
+from router.storage.records import read_records
 
 PATTERNS = ["low", "normal", "bursty"]
 _METRIC_FIELDS = [
@@ -72,6 +80,7 @@ def _run_one_group_source(
     specs: dict,
     group_risk_budget: dict,
     args,
+    also_report_by_routing_group: bool = False,
 ) -> dict:
     """Run all patterns x baselines for one choice of ROUTING group
     assignment (`routing_groups`: which group is used to pick a threshold
@@ -131,6 +140,17 @@ def _run_one_group_source(
                 group_risk_budget=group_risk_budget,
             )
             report[pattern][name] = asdict(comparison)
+            if also_report_by_routing_group:
+                by_routing = compute_metrics(
+                    outcomes, sim_metrics, eval_items, item_order, routing_groups,
+                    always_large_pass_rate=always_large_pass_rate,
+                    group_risk_budget=group_risk_budget,
+                )
+                report[pattern][name]["by_routing_group"] = {
+                    "small_retained_failure_rate": by_routing.small_retained_failure_rate,
+                    "worst_group_small_retained_failure_rate": by_routing.worst_group_small_retained_failure_rate,
+                    "n_groups_exceeding_budget": by_routing.n_groups_exceeding_budget,
+                }
 
             def _fmt(f: str) -> str:
                 v = getattr(comparison, f)
@@ -164,7 +184,7 @@ def _run_one_group_source(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", required=True)
-    parser.add_argument("--benchmark", default="humaneval")
+    parser.add_argument("--benchmark", default="humaneval", help="humaneval, mbpp, or both: humaneval+mbpp")
     parser.add_argument("--cache-dir", default="data/cache")
     parser.add_argument("--group-classifier", default=None)
     parser.add_argument("--risk-predictor", required=True)
@@ -184,9 +204,7 @@ def main() -> None:
     parser.add_argument("--output", default="data/results/experiment_report.json")
     args = parser.parse_args()
 
-    if args.benchmark != "humaneval":
-        raise ValueError(f"Unsupported benchmark: {args.benchmark!r}")
-    problems = load_humaneval(cache_dir=args.cache_dir, with_groups=True)
+    problems = load_problems(args.benchmark, cache_dir=args.cache_dir, with_groups=True)
     records = read_records(args.records)
     items = build_eval_items(problems, records)
 
@@ -234,21 +252,21 @@ def main() -> None:
     # so this is just making that budget apply everywhere it should.
     group_risk_budget = dict.fromkeys(ALL_GROUPS, thresholds["target_risk"])
 
-    specs = build_baselines(
-        global_tau=global_tau,
-        group_thresholds=group_thresholds,
-        # Any group missing from group_thresholds (never seen during
-        # calibration, not even as a fallback entry) must fall back to the
-        # calibrated GLOBAL threshold, not an arbitrary hardcoded 0.5 --
-        # this was a real bug: build_baselines' own default (0.5) could
-        # differ substantially from global_tau (0.641 in one real run),
-        # silently changing the escalate/no-escalate decision for any
-        # such group.
-        default_threshold=global_tau,
-        random_p=args.random_p,
-        random_seed=args.seed,
-        load_aware_target_depth=args.load_aware_target_depth,
-    )
+    def _specs(global_tau: float, group_thresholds: dict[str, float]) -> dict:
+        return build_baselines(
+            global_tau=global_tau,
+            group_thresholds=group_thresholds,
+            default_threshold=global_tau,
+            random_p=args.random_p,
+            random_seed=args.seed,
+            load_aware_target_depth=args.load_aware_target_depth,
+        )
+
+    # Any group missing from group_thresholds (never seen during calibration,
+    # not even as a fallback entry) falls back to the calibrated GLOBAL
+    # threshold, not build_baselines' hardcoded 0.5 default -- a real bug
+    # once (0.5 vs global_tau 0.641 silently flipped decisions).
+    specs = _specs(global_tau, group_thresholds)
 
     risk_model = RiskPredictor.load(args.risk_predictor)
 
@@ -282,6 +300,28 @@ def main() -> None:
         for field in ("overall_pass_rate", "worst_group_final_failure_rate", "pct_to_large"):
             rv, pv = ref_cmp.get(field), pred_cmp.get(field)
             print(f"  {field:35s} reference={_fmt3(rv):>10} predicted={_fmt3(pv):>10}")
+
+        recal = thresholds.get("predicted_calibration")
+        if recal:
+            r_global = recal["global"]["threshold"]
+            r_groups = {g: v["threshold"] for g, v in recal["groups"].items()}
+            print(f"\nRecalibrated-on-predicted-groups thresholds: global={r_global:.3f}, "
+                  + ", ".join(f"{g}={t:.3f}" for g, t in r_groups.items()))
+            full_report["predicted_labels_recalibrated"] = _run_one_group_source(
+                "predicted_labels_recalibrated", eval_items, predicted_groups, reference_groups,
+                risk_model, _specs(r_global, r_groups), group_risk_budget, args,
+                also_report_by_routing_group=True,
+            )
+            rc = full_report["predicted_labels_recalibrated"].get("normal", {}).get("group_threshold", {})
+            print("\nDeployable arm (predicted groups, recalibrated), group_threshold, 'normal' traffic:")
+            print(f"  overall_pass_rate={_fmt3(rc.get('overall_pass_rate'))}  pct_to_large={_fmt3(rc.get('pct_to_large'))}")
+            byr = rc.get("by_routing_group", {})
+            print("  small-retained failure rate per PREDICTED group (target "
+                  f"{thresholds['target_risk']}): "
+                  + ", ".join(f"{g}={_fmt3(v)}" for g, v in byr.get("small_retained_failure_rate", {}).items()))
+        else:
+            print("\n(thresholds file has no 'predicted_calibration' -- re-run cli.calibrate_thresholds "
+                  "with --group-classifier to get the recalibrated arm)")
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(full_report, indent=2))

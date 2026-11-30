@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from CMSC848N_final_project.src.router.models.base import GenerationResult, ModelClient
+from router.models.base import GenerationResult, ModelClient
 
 
 def _default_responder(prompt: str) -> str:
@@ -23,7 +23,7 @@ class MockModelClient(ModelClient):
         super().__init__(config)
         self.responder = responder or _default_responder
 
-    def generate(self, prompt: str) -> GenerationResult:
+    def generate(self, prompt: str, priority: int | None = None) -> GenerationResult:
         try:
             text = self.responder(prompt)
         except Exception as e:  # noqa: BLE001 - mirror real-client error reporting

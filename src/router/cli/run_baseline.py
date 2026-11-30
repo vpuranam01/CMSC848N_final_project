@@ -17,12 +17,12 @@ import datetime as dt
 import sys
 from collections import defaultdict
 
-from CMSC848N_final_project.src.router.config import RunConfig, load_run_config
-from CMSC848N_final_project.src.router.data import load_humaneval
-from CMSC848N_final_project.src.router.execution import score_candidate
-from CMSC848N_final_project.src.router.generation import build_prompt, extract_code
-from CMSC848N_final_project.src.router.models import build_client
-from CMSC848N_final_project.src.router.storage import RunRecord, append_record
+from router.config import RunConfig, load_run_config
+from router.data.benchmarks import load_problems
+from router.execution import score_candidate
+from router.generation import build_prompt, extract_code
+from router.models import build_client
+from router.storage import RunRecord, append_record
 
 
 def run(cfg: RunConfig) -> bool:
@@ -31,10 +31,7 @@ def run(cfg: RunConfig) -> bool:
     up) -- main() uses this to exit non-zero so a broken Zaratan job fails
     loudly in Slurm's exit code rather than silently writing a baseline.jsonl
     that LOOKS complete but is actually full of "model_call_failed" rows."""
-    if cfg.benchmark != "humaneval":
-        raise ValueError(f"Unsupported benchmark: {cfg.benchmark!r} (only 'humaneval' so far)")
-
-    problems = load_humaneval(cache_dir=cfg.cache_dir, limit=cfg.limit)
+    problems = load_problems(cfg.benchmark, cache_dir=cfg.cache_dir, limit=cfg.limit)
     print(f"Loaded {len(problems)} problems from {cfg.benchmark}.")
 
     pass_counts: dict[str, int] = defaultdict(int)
@@ -108,11 +105,14 @@ def main() -> None:
     parser.add_argument("--config", required=True, help="Path to a RunConfig YAML file.")
     parser.add_argument("--limit", type=int, default=None, help="Override problem count cap.")
     parser.add_argument("--output", default=None, help="Override output JSONL path.")
+    parser.add_argument("--benchmark", default=None, help="Override the config's benchmark (humaneval, mbpp, humaneval+mbpp).")
     args = parser.parse_args()
 
     cfg = load_run_config(args.config)
     if args.limit is not None:
         cfg.limit = args.limit
+    if args.benchmark is not None:
+        cfg.benchmark = args.benchmark
     if args.output is not None:
         from pathlib import Path
 
