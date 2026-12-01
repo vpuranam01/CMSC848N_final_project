@@ -31,10 +31,10 @@ Cost columns: `to_large` = share answered by the 7B; `small_runs` = share
 where the 1.5B generated at all; `both_ran` = 1.5B ran and was then
 escalated (paid twice).
 
-Usage (after the MBPP+ Zaratan run and its signals job):
+Usage (defaults are the committed Zaratan records and signals):
     PYTHONPATH=src python -m router.cli.analyze_combined \\
-        --mbpp-plus-records data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl \\
-        --mbpp-plus-signals data/results/signals_<job>.npz
+        [--mbpp-plus-records data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl] \\
+        [--mbpp-plus-signals data/results/signals_<job>.npz]
 """
 
 from __future__ import annotations
@@ -149,7 +149,11 @@ def _fit_probe(H_tr, y_tr, layers, seed):
 
 
 def one_split(seed, keys, bench, y, s_ok, l_ok, H, flag, frac_failed, has_ex, post, extra_H, extra_y,
-              layers, alpha) -> dict:
+              layers, alpha, decisions: dict | None = None) -> dict:
+    """If `decisions` is given, it is filled with {router: {"test", "to_large",
+    "small_ran", "score"}} (test indices, the two masks over them, and the
+    router's score on them, or None for fixed rules), so other analyses
+    (cli.analyze_cost) can score exactly the same routing decisions."""
     strat = np.array([f"{b}:{int(v)}" for b, v in zip(bench, y)])
     idx = np.arange(len(keys))
     tr, rest = train_test_split(idx, train_size=0.4, random_state=seed, stratify=strat)
@@ -177,27 +181,34 @@ def one_split(seed, keys, bench, y, s_ok, l_ok, H, flag, frac_failed, has_ex, po
 
     S, L, ones = s_ok[te], l_ok[te], np.ones(len(te), bool)
     res = {"n_test": len(te), "probe_layer": layers[j], "probe_C": C, "probe_train_cv_auc": cv_auc}
-    res["always_small"] = _outcome(~ones, ones, S, L)
-    res["always_large"] = _outcome(ones, ~ones, S, L)
-    res["oracle"] = _outcome(~S & L, ones, S, L)
+
+    def outcome(name, to_large, small_ran, score=None) -> dict:
+        if decisions is not None:
+            decisions[name] = {"test": te, "to_large": to_large, "small_ran": small_ran, "score": score}
+        res[name] = _outcome(to_large, small_ran, S, L)
+        return res[name]
+
+    outcome("always_small", ~ones, ones)
+    outcome("always_large", ones, ~ones)
+    outcome("oracle", ~S & L, ones)
 
     for name, sc in (("probe", p_all), ("probe_transfer", p_tr_only)):
         tau = _crc(sc[cal], y[cal], alpha)
-        res[name] = _outcome(sc[te] > tau, sc[te] <= tau, S, L)
+        outcome(name, sc[te] > tau, sc[te] <= tau, sc[te])
         res[name]["auc"] = float(roc_auc_score(y[te], sc[te]))
         res[name]["tau_finite"] = bool(np.isfinite(tau))
 
-    res["example_cascade"] = _outcome(flag[te], ones, S, L)
+    outcome("example_cascade", flag[te], ones)
     res["example_cascade"]["auc"] = float(roc_auc_score(y[te], flag[te] + 1e-3 * frac_failed[te]))
 
     ok_cal = cal[~flag[cal]]
     tau = _crc(p_all[ok_cal], y[ok_cal], alpha)
     pre = p_all[te] > tau
-    res["probe_then_check"] = _outcome(pre | flag[te], ~pre, S, L)
+    outcome("probe_then_check", pre | flag[te], ~pre, p_all[te])
     res["probe_then_check"]["tau_finite"] = bool(np.isfinite(tau))
 
     tau = _crc(s_post[cal], y[cal], alpha)
-    res["stacked_post"] = _outcome(s_post[te] > tau, ones, S, L)
+    outcome("stacked_post", s_post[te] > tau, ones, s_post[te])
     res["stacked_post"]["auc"] = float(roc_auc_score(y[te], s_post[te]))
     return res
 
@@ -207,22 +218,19 @@ ROUTERS = ["always_small", "always_large", "oracle", "probe", "probe_transfer",
 METRICS = ["pass", "to_large", "small_runs", "both_ran", "retained_failure", "auc"]
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def add_pool_args(ap: argparse.ArgumentParser) -> None:
+    """The inputs that define the pool; shared with cli.analyze_cost."""
     ap.add_argument("--he-records", default="data/results/zaratan_t0_he_mbpp_baseline.jsonl",
                     help="HumanEval + original MBPP records (Zaratan, t=0)")
     ap.add_argument("--he-signals", default="data/results/signals_8659356.npz",
                     help="signals for those records (HumanEval + original MBPP)")
-    ap.add_argument("--mbpp-plus-records", required=True)
-    ap.add_argument("--mbpp-plus-signals", required=True)
+    ap.add_argument("--mbpp-plus-records", default="data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl")
+    ap.add_argument("--mbpp-plus-signals", default="data/results/signals_8661426.npz")
     ap.add_argument("--cache-dir", default="data/cache")
-    ap.add_argument("--alpha", type=float, default=0.2)
-    ap.add_argument("--seeds", type=int, default=20)
-    ap.add_argument("--out-dir", default="data/results/analysis_combined")
-    args = ap.parse_args(argv)
-    out = Path(args.out_dir)
-    out.mkdir(parents=True, exist_ok=True)
 
+
+def load_pool(args, check_cache: Path) -> dict:
+    """Everything one_split needs, plus the raw small/large records per key."""
     mp_problems = load_problems("mbpp_plus", cache_dir=args.cache_dir)
     mp_nums = {p.task_id.split("/")[1] for p in mp_problems}
     is_he = lambda t: t.startswith("HumanEval/")
@@ -252,27 +260,56 @@ def main(argv: list[str] | None = None) -> None:
     mism = sum(sig[k]["passed"] != bool(small[k]["passed"]) for k in keys)
     assert mism == 0, f"{mism} label mismatches between signals and records"
 
-    checks = example_checks(problems, {k: small[k] for k in keys}, out / "example_checks.jsonl")
+    checks = example_checks(problems, {k: small[k] for k in keys}, check_cache)
 
-    bench = np.array(["he" if is_he(k) else "mp" for k in keys])
     s_ok = np.array([bool(small[k]["passed"]) for k in keys])
-    l_ok = np.array([bool(large[k]["passed"]) for k in keys])
-    y = ~s_ok
-    H = np.stack([sig[k]["hidden"] for k in keys])
-    flag = np.array([checks[k]["flagged"] for k in keys])
     n_ex = np.array([checks[k]["n_examples"] for k in keys])
-    frac_failed = np.array([checks[k]["n_failed"] / max(1, checks[k]["n_examples"]) for k in keys])
-    has_ex = (n_ex > 0).astype(float)
     post = np.array([[sig[k]["scalars"][n] for n in POST_SCALARS] for k in keys])
-    post = np.where(np.isnan(post), np.nanmean(post, 0), post)
-
     extra_keys = sorted(k for k in sig_he["by_key"] if is_mbpp_disjoint(k))
-    extra_H = np.stack([sig[k]["hidden"] for k in extra_keys])
-    extra_y = np.array([not sig[k]["passed"] for k in extra_keys])
     print(f"extra probe training data: {len(extra_keys)} original-MBPP problems not in MBPP+")
+    return {
+        "keys": keys,
+        "small": {k: small[k] for k in keys},
+        "large": {k: large[k] for k in keys},
+        "bench": np.array(["he" if is_he(k) else "mp" for k in keys]),
+        "s_ok": s_ok,
+        "l_ok": np.array([bool(large[k]["passed"]) for k in keys]),
+        "y": ~s_ok,
+        "H": np.stack([sig[k]["hidden"] for k in keys]),
+        "flag": np.array([checks[k]["flagged"] for k in keys]),
+        "n_ex": n_ex,
+        "frac_failed": np.array([checks[k]["n_failed"] / max(1, checks[k]["n_examples"]) for k in keys]),
+        "has_ex": (n_ex > 0).astype(float),
+        "post": np.where(np.isnan(post), np.nanmean(post, 0), post),
+        "extra_H": np.stack([sig[k]["hidden"] for k in extra_keys]),
+        "extra_y": np.array([not sig[k]["passed"] for k in extra_keys]),
+        "layers": layers,
+    }
+
+
+def run_split(pool: dict, seed: int, alpha: float, decisions: dict | None = None) -> dict:
+    p = pool
+    return one_split(seed, p["keys"], p["bench"], p["y"], p["s_ok"], p["l_ok"], p["H"], p["flag"],
+                     p["frac_failed"], p["has_ex"], p["post"], p["extra_H"], p["extra_y"],
+                     p["layers"], alpha, decisions)
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    add_pool_args(ap)
+    ap.add_argument("--alpha", type=float, default=0.2)
+    ap.add_argument("--seeds", type=int, default=20)
+    ap.add_argument("--out-dir", default="data/results/analysis_combined")
+    args = ap.parse_args(argv)
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    pool = load_pool(args, out / "example_checks.jsonl")
+    keys, bench, y, s_ok, l_ok = pool["keys"], pool["bench"], pool["y"], pool["s_ok"], pool["l_ok"]
+    flag, n_ex = pool["flag"], pool["n_ex"]
 
     # whole-pool facts (no split needed)
-    facts = {"n": len(keys), "n_extra_train": len(extra_keys), "alpha": args.alpha}
+    facts = {"n": len(keys), "n_extra_train": len(pool["extra_y"]), "alpha": args.alpha}
     for b, name in (("he", "HumanEval"), ("mp", "MBPP+"), (None, "all")):
         m = np.ones(len(keys), bool) if b is None else bench == b
         f = y[m]
@@ -287,8 +324,7 @@ def main(argv: list[str] | None = None) -> None:
 
     runs = []
     for seed in range(args.seeds):
-        runs.append(one_split(seed, keys, bench, y, s_ok, l_ok, H, flag, frac_failed, has_ex, post,
-                              extra_H, extra_y, layers, args.alpha))
+        runs.append(run_split(pool, seed, args.alpha))
         r = runs[-1]
         print(f"  seed {seed:2d}: probe auc {r['probe']['auc']:.3f} to_large {r['probe']['to_large']:.2f} | "
               f"probe_then_check pass {r['probe_then_check']['pass']:.3f} to_large "
