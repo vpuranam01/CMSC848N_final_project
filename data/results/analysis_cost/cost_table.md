@@ -10,3 +10,6 @@ Mean over 20 random splits (163 test problems each, HumanEval + MBPP+, threshold
 | Example check + confidence score | 75.4% (69% to 82%) | 24.7% | 24.7% | 67.2% (56% to 77%) | 45.7% | 2.0 s |
 | Probe only (decides before generating) | 74.9% (69% to 83%) | 62.8% | 0.0% | 80.1% (71% to 88%) | 81.3% | 1.9 s |
 | Probe trained on other data | 77.1% (72% to 85%) | 96.9% | 0.0% | 100.0% (88% to 101%) | 110.8% | 2.0 s |
+| Learned router, Hybrid LLM style (prompt embedding) | 76.5% (71% to 85%) | 97.9% | 0.0% | 98.7% (95% to 100%) | 98.5% | 2.0 s |
+| Learned router, prompt embedding, small-fails label | 76.7% (71% to 85%) | 98.3% | 0.0% | 98.9% (94% to 100%) | 98.6% | 2.0 s |
+| Learned router, RouteLLM SW ranking | 76.6% (71% to 85%) | 98.4% | 0.0% | 98.9% (93% to 100%) | 98.8% | 2.0 s |

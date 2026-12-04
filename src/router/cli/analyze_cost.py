@@ -24,7 +24,9 @@ The probe reads the 1.5B's hidden state at the end of the prompt, so a
 router that uses it pays for one 1.5B pass over the prompt (no answer
 written) on every problem. On problems the probe keeps, that pass is the
 start of the 1.5B's own generation and costs nothing extra; on problems it
-sends straight to the 7B it is charged separately. Its compute is exact
+sends straight to the 7B it is charged separately. The learned-router
+baselines' text encoder (BGE-small, ~33M parameters) is not charged: it is
+under 3% of a 1.5B prompt pass. Its compute is exact
 under the estimate above; its GPU time is estimated from a per-model
 linear fit of latency on (prompt tokens, answer tokens), taking the
 intercept plus the prompt term (~0.01 s, vs ~0.35 s for a full 1.5B call).
@@ -74,6 +76,9 @@ NAMES = {
     "example_cascade": "Example check",
     "probe_then_check": "Probe, then example check",
     "stacked_post": "Example check + confidence score",
+    "hybrid_det": "Learned router, Hybrid LLM style (prompt embedding)",
+    "hybrid_fail": "Learned router, prompt embedding, small-fails label",
+    "routellm_sw": "Learned router, RouteLLM SW ranking",
 }
 
 
@@ -170,6 +175,8 @@ def cost_split(pool: dict, calls: dict, seed: int, alpha: float, check_s: float,
 
     metrics = {}
     for name in ROUTERS:
+        if name not in dec:   # learned routers skipped with --no-learned
+            continue
         d = dec[name]
         to_large, small_ran = d["to_large"], d["small_ran"]
         checked = small_ran if name in USES_CHECK else np.zeros(len(te), bool)
@@ -201,7 +208,7 @@ def _spread(values) -> dict:
 
 
 TABLE_ORDER = ["always_small", "always_large", "oracle", "example_cascade", "probe_then_check",
-               "stacked_post", "probe", "probe_transfer"]
+               "stacked_post", "probe", "probe_transfer", "hybrid_det", "hybrid_fail", "routellm_sw"]
 
 
 def _table(summary: dict, seeds: int, alpha: float, n_test: int) -> str:
@@ -220,6 +227,8 @@ def _table(summary: dict, seeds: int, alpha: float, n_test: int) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     for name in TABLE_ORDER:
+        if name not in summary:
+            continue
         s = summary[name]
         lines.append(
             f"| {NAMES[name]} | {rng(s['pass'])} | {pct(s['to_large'])} | {pct(s['both_ran'])} "
@@ -244,7 +253,7 @@ def _plot(path: Path, summary: dict, curves: dict) -> None:
         "example_cascade": ((-10, 6), "right"),
     }
     titles = {"gpu_time": "Measured GPU time", "compute": "Estimated compute"}
-    rc = {"font.family": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 10}
+    rc = {"font.family": ["Arial", "DejaVu Sans"], "font.size": 10}
     with plt.rc_context(rc):
         fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True, facecolor=surface)
         for ax, cm in zip(axes, COST_MODELS):
@@ -310,7 +319,7 @@ def main(argv: list[str] | None = None) -> None:
               f"{m['example_cascade']['gpu_time_vs_large']:.0%} of always-7B GPU time", flush=True)
 
     metrics = list(runs[0][ROUTERS[0]])
-    summary = {name: {k: _spread([r[name][k] for r in runs]) for k in metrics} for name in ROUTERS}
+    summary = {name: {k: _spread([r[name][k] for r in runs]) for k in metrics} for name in ROUTERS if name in runs[0]}
     curves = {name: {k: np.mean([c[name][k] for c in split_curves], axis=0).tolist()
                      for k in split_curves[0][name]} for name in split_curves[0]}
 

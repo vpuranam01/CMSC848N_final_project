@@ -17,7 +17,8 @@ and why, and §4 below for the CLIs it chains together.
 
 **After the midterm:** see `POST_MIDTERM_PROGRESS.md` for the response to the
 midterm feedback -- the failure taxonomy, the docstring-example cascade, MBPP+
-support and results, and next steps.
+support and results, and next steps. The taxonomy's groups and categories
+are summarized in §10 below.
 
 ## 1. The research idea, in one paragraph
 
@@ -603,3 +604,72 @@ and risk ranking; summary:
    `serve_both_models.slurm` is waiting for, and move to the 2-GPU
    concurrent-serving experiments for proposal Step 4's full "load-aware
    under live traffic" question.
+
+## 10. Failure taxonomy (post-midterm)
+
+Built in response to the midterm feedback's closing ask: what do the
+"large-only" problems (small model fails, large model passes) have in
+common? The answer decides which failure signal is worth building.
+
+It covers the **31 HumanEval problems that are large-only in both saved
+local runs** (`data/results/local_full.jsonl`); the other 10 large-only
+problems flip between runs and are kept in `labels.csv` with
+`consistent_large_only = no`.
+
+### Groups
+
+| Group | Meaning | Problems (of 31) |
+|---|---|---|
+| `spec_comprehension` | Misread **what** to do: the bug traces to something the docstring or its examples state. | 20 (65%) |
+| `implementation` | Knew what to do, coded it wrong: a careful reader of the docstring could still have written this bug. | 10 (32%) |
+| `dependency` | Called something that doesn't exist in scope; executing the code catches it. | 1 (3%) |
+
+An empty fallback group/category `other` also exists for failures that
+fit none of these; no problem was assigned to it.
+
+### Categories
+
+| Category | Group | Definition (short) | Problems (of 31) |
+|---|---|---|---|
+| `ignored_or_misapplied_named_constraint` | spec_comprehension | The main operation is right, but one stated requirement is dropped, swapped or inverted: a qualifier, superlative, filter, tie-break, rounding mode, output type or format (e.g. "largest", "odd", "distinct", "ceiling", "0b" prefix). Inputs that don't exercise it still come out right. | 15 |
+| `wrong_input_format_assumption` | spec_comprehension | Assumed a simpler input structure than the docstring shows (fixed delimiter, one kind of separator, only numeric tokens), so parsing breaks on valid inputs. | 3 |
+| `task_misunderstanding` | spec_comprehension | Solved a different problem: the main operation or concept is wrong, so the output is wrong on almost every input. | 2 |
+| `algorithmic_logic_error` | implementation | Read every requirement correctly but wrote the wrong procedure: wrong formula or count, broken loop/recursion, state not tracked, missing branch. | 9 |
+| `edge_case_boundary_failure` | implementation | Correct on typical inputs; fails only on a degenerate input (empty, single element, zero) for lack of a guard. | 1 |
+| `missing_dependency` | dependency | Calls a module function never imported, or a helper that doesn't exist (NameError / ImportError). | 1 |
+
+Full definitions and the tie-breaking rules (e.g. "if the bug matches a
+requirement the docstring states, prefer a spec_comprehension category")
+are in `data/labels/failure_taxonomy/categories.json`. With all 41
+large-only problems instead of the 31 consistent ones, spec comprehension
+is still 61%.
+
+### What it implies
+
+Spec-comprehension failures break the examples the prompt itself shows, so
+running the small model's code on those examples catches them (on
+HumanEval: named constraint 12/15, input format 3/3, misunderstanding 2/2).
+Implementation bugs mostly pass the visible examples (algorithmic 4/9,
+edge case 0/1), so they need a different signal (hidden-state probe,
+answer confidence). See `POST_MIDTERM_PROGRESS.md` §4–§5.
+
+### How it was built
+
+`router.cli.categorize_failures`, judge model Claude Sonnet 5:
+
+1. `describe`: the LLM describes each failure in free text (`descriptions.jsonl`).
+2. `propose`: it proposes categories from all descriptions.
+3. The definitions were **hand-edited** (`categories.json`): sharper
+   boundaries between categories, the parent groups, and decision rules.
+4. `label`: every problem is re-labelled against the edited definitions (`labels.csv`).
+
+`python -m router.cli.categorize_failures summarize` prints the counts
+without calling the LLM.
+
+### Caveats
+
+- Labels come from **one LLM judge pass**; the blind human check has not
+  been done yet.
+- HumanEval only; MBPP+'s large-only problems are not labelled yet.
+- The `predictable_from_prompt` column in `labels.csv` is not evidence: the
+  judge saw the bug before answering.
