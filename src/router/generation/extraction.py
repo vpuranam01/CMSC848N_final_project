@@ -77,11 +77,20 @@ def strip_test_code(code: str) -> str:
     return "\n".join(kept).strip()
 
 
-def extract_code(text: str) -> str:
+def extract_code(text: str, strip_tests: bool = True) -> str:
     """Extract code from a model response.
 
     Tries, in order: a ```python fenced block, any fenced block, an unclosed
     fence (truncated response), then falls back to the raw text (some models
-    omit fences entirely). Module-level test code is then stripped.
+    omit fences entirely). Module-level test code is then stripped, unless
+    `strip_tests=False`: a stdin/stdout program (APPS) IS module-level code
+    (`main()`, `if __name__ == "__main__":`, top-level loops that print), so
+    nothing may be removed from it. Use `extract_code_for(problem, text)`.
     """
-    return strip_test_code(_find_block(text))
+    block = _find_block(text)
+    return strip_test_code(block) if strip_tests else block
+
+
+def extract_code_for(problem, text: str) -> str:
+    """`extract_code` with the right setting for the problem's benchmark."""
+    return extract_code(text, strip_tests=getattr(problem, "benchmark", "") != "apps")

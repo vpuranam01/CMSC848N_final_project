@@ -48,7 +48,7 @@ from router.evaluation.dataset import (
 )
 from router.evaluation.metrics import compute_metrics
 from router.execution.scorer import score_candidate
-from router.generation.extraction import extract_code
+from router.generation.extraction import extract_code_for
 from router.generation.prompting import build_prompt
 from router.live.metrics import live_to_sim
 from router.live.runner import LiveRequest, LiveRunOutput, run_live_policy
@@ -88,7 +88,8 @@ def _score_all(output: LiveRunOutput, problems_by_item: list, workers: int) -> N
         if not r.generation.ok:
             r.passed, r.score_reason = False, "model_call_failed"
             return
-        s = score_candidate(extract_code(r.generation.text), problems_by_item[r.item_idx])
+        p = problems_by_item[r.item_idx]
+        s = score_candidate(extract_code_for(p, r.generation.text), p)
         r.passed, r.score_reason = s.passed, s.reason
 
     with ThreadPoolExecutor(max_workers=workers) as ex:

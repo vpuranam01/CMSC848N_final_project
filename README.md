@@ -17,8 +17,13 @@ and why, and §4 below for the CLIs it chains together.
 
 **After the midterm:** see `POST_MIDTERM_PROGRESS.md` for the response to the
 midterm feedback -- the failure taxonomy, the docstring-example cascade, MBPP+
-support and results, and next steps. The taxonomy's groups and categories
-are summarized in §10 below.
+support and results, the learned-router baselines and curves, APPS, and next
+steps. The taxonomy's groups and categories are summarized in §10 below.
+
+**Benchmarks supported now:** `humaneval`, `mbpp`, `mbpp_plus` (function
+calls checked by asserts) and `apps` (whole programs on stdin/stdout, 2,581
+validated introductory/interview problems; see §3.1, §3.4 and
+`POST_MIDTERM_PROGRESS.md` §7).
 
 ## 1. The research idea, in one paragraph
 
@@ -126,6 +131,14 @@ cli/ wires these into 5 runnable scripts (see §5).
     proposal mentions it, but its schema only has `difficulty` and `platform`
     — no topic tags at all. CodeContests' `cf_tags` field is the real source
     of algorithmic-category labels.
+- `apps.py` (post-midterm): **APPS** (Hendrycks et al., 2021). Two steps:
+  `cli.prepare_apps` reads the raw Hugging Face files in `data/cache/apps/`,
+  keeps introductory/interview stdin/stdout problems with at least 5 tests,
+  checks that a reference solution passes all of them (193 problems fail
+  this and are dropped), and writes `apps_prepared.jsonl` (2,581 problems);
+  `load_apps` reads that file. The difficulty level is the problem's tag.
+  `parse_samples` pulls the statement's sample input/output pairs, which the
+  example check runs.
 
 ### 3.2 `generation/`
 - `prompting.py`: wraps a `Problem.prompt` in an instruction asking the model
@@ -162,7 +175,11 @@ cli/ wires these into 5 runnable scripts (see §5).
   imports and 4 define helpers the solution calls) + candidate code + the
   problem's `test` field + `check(entry_point)` call (official HumanEval
   protocol), runs it through the sandbox, returns pass/fail + a reason string
-  (`"ok"`, `"timeout"`, `"runtime error"`, `"empty candidate"`).
+  (`"ok"`, `"timeout"`, `"runtime error"`, `"empty candidate"`). For APPS
+  it instead runs the program once per hidden test with that test's input on
+  stdin (`stdio.py`: 4 s per test, stops at the first failure, outputs
+  compared after trimming whitespace with a float tolerance) and adds the
+  reason `"wrong answer"`.
 
 ### 3.5 `storage/`
 - `records.py`: `RunRecord` dataclass — one row per (problem, model) with
@@ -346,7 +363,10 @@ active (`PYTHONPATH=src` is set automatically via `pyproject.toml`'s
    model servers.
 1. **`run_baseline`** — generate+score every problem for every configured
    model, write `RunRecord`s to a JSONL file. Config-driven (YAML, see
-   `configs/`). This is proposal Future-Plan steps 1-2.
+   `configs/`). This is proposal Future-Plan steps 1-2. `--benchmark`
+   overrides the config's benchmark (e.g. `apps`); an interrupted run
+   resumes and retries failed model calls when rerun.
+   - **`prepare_apps`** (post-midterm) — one-time APPS preparation, see §3.1.
 2. **`train_group_classifier`** — trains `GroupClassifier` on CodeContests,
    reports held-out (in-domain, CodeContests test split) accuracy/macro-F1,
    saves the model + a JSON report.
@@ -507,7 +527,11 @@ avoidable.
   runs `cli.run_baseline` against it, kills that server, then repeats for the
   large model on the same port. **Deliberately sequential on one GPU** — the
   baseline-labeling step (CLIs 1-2 above) never needs both models running at
-  once, so this matches "request the minimum GPU footprint."
+  once, so this matches "request the minimum GPU footprint." Set at submit
+  time: `BENCHMARK=` (humaneval, mbpp, mbpp_plus, apps), `LIMIT=N` for a
+  trial run into its own file, `RESUME=1` to continue a run that hit its
+  time limit. For APPS, copy `data/cache/apps/apps_prepared.jsonl` over
+  first (it is not in git) and use `--time=10:00:00`.
 - **`serve_both_models.slurm`** (2 A100s, one per model via
   `CUDA_VISIBLE_DEVICES`): scaffolded for **later** — live-traffic routing
   experiments genuinely need both models serving concurrently, because a

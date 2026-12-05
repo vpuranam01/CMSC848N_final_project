@@ -24,7 +24,7 @@ import random
 from router.config import ModelConfig
 from router.data import load_humaneval
 from router.execution import score_candidate
-from router.generation import build_prompt, extract_code
+from router.generation import build_prompt, extract_code_for
 from router.models.mock import MockModelClient
 from router.storage import RunRecord, append_record
 
@@ -74,7 +74,7 @@ def main() -> None:
         for problem in problems:
             prompt = build_prompt(problem)
             gen = client.generate(prompt)
-            code = extract_code(gen.text)
+            code = extract_code_for(problem, gen.text)
             score = score_candidate(code, problem)
             n_pass += int(score.passed)
             record = RunRecord(

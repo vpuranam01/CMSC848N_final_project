@@ -70,7 +70,8 @@ def test_prompt_shows_task_and_tests(cache):
 def test_parse_benchmark():
     assert parse_benchmark("humaneval+mbpp") == ["humaneval", "mbpp"]
     assert parse_benchmark("MBPP") == ["mbpp"]
-    for bad in ("", "apps", "mbpp+mbpp"):
+    assert parse_benchmark("apps") == ["apps"]
+    for bad in ("", "codecontests", "mbpp+mbpp"):
         with pytest.raises(ValueError):
             parse_benchmark(bad)
 

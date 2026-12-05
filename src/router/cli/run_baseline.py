@@ -25,7 +25,7 @@ from collections import defaultdict
 from router.config import RunConfig, load_run_config
 from router.data.benchmarks import load_benchmark
 from router.execution import score_candidate
-from router.generation import build_prompt, extract_code
+from router.generation import build_prompt, extract_code_for
 from router.models import build_client
 from router.storage import RunRecord, append_record, read_records
 
@@ -80,7 +80,7 @@ def run(cfg: RunConfig, resume: bool = True) -> bool:
                 if (problem.task_id, model_cfg.name, model_cfg.model_id, sample_idx) in done:
                     continue
                 gen = client.generate(prompt)
-                extracted = extract_code(gen.text) if gen.ok else ""
+                extracted = extract_code_for(problem, gen.text) if gen.ok else ""
                 score = (
                     score_candidate(extracted, problem)
                     if gen.ok

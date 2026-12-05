@@ -174,7 +174,13 @@ def _assert_examples(prompt: str, entry_point: str) -> list[Example]:
 
 def extract_examples(problem: Problem) -> list[Example]:
     """All examples that look parseable, deduplicated by expression. NOT yet
-    validated -- use `validate_examples` before trusting them."""
+    validated -- use `validate_examples` before trusting them.
+
+    APPS (stdin/stdout): the statement's sample input/output pairs; `expr`
+    holds the input text and `expected` the output text."""
+    if problem.benchmark == "apps":
+        from router.data.apps import parse_samples
+        return [Example(i, o, False) for i, o in dict(parse_samples(problem.prompt)).items()]
     seen, out = set(), []
     found = (
         _doctest_examples(problem.prompt, problem.entry_point)
@@ -251,6 +257,8 @@ def run_examples(code: str, problem: Problem, examples: list[Example], timeout_s
         return CheckResult(0, 0, False, "no examples")
     if not code.strip():
         return CheckResult(len(examples), len(examples), True, "empty candidate")
+    if problem.benchmark == "apps":
+        return _run_stdio_examples(code, examples, problem.timeout_s)
     payload = json.dumps([asdict(e) for e in examples])
     program = f"{problem.prompt}\n{code}\n\n__EXAMPLES = {payload!r}\n{_HARNESS}"
     res = run_python_snippet(program, timeout_s=timeout_s)
@@ -267,6 +275,24 @@ def run_examples(code: str, problem: Problem, examples: list[Example], timeout_s
     )
 
 
+def _run_stdio_examples(code: str, examples: list[Example], timeout_s: float) -> CheckResult:
+    """APPS: run the program once per sample input and compare its output
+    the way the hidden tests are scored. A crash or timeout fails that
+    example only (the program may handle other inputs fine)."""
+    from router.execution.stdio import outputs_match, run_one
+
+    statuses = []
+    for ex in examples:
+        res = run_one(code, ex.expr, timeout_s)
+        if res.timed_out or res.returncode != 0:
+            statuses.append("error")
+        else:
+            statuses.append("pass" if outputs_match(res.stdout, ex.expected) else "fail")
+    failed = sum(st != "pass" for st in statuses)
+    first_bad = next((st for st in statuses if st != "pass"), "")
+    return CheckResult(len(examples), failed, False, first_bad, statuses=statuses)
+
+
 def validate_examples(problem: Problem, examples: list[Example] | None = None) -> list[Example]:
     """Keep only examples the reference solution passes. All examples run in
     one sandbox call; if that crashes (e.g. one example hangs), fall back to
@@ -274,7 +300,9 @@ def validate_examples(problem: Problem, examples: list[Example] | None = None) -
     examples = extract_examples(problem) if examples is None else examples
     if not examples:
         return []
-    reference = problem.prompt + problem.canonical_solution
+    # APPS answers are whole programs; elsewhere the prompt carries the imports
+    # and helpers the reference relies on.
+    reference = problem.canonical_solution if problem.benchmark == "apps" else problem.prompt + problem.canonical_solution
     res = run_examples(reference, problem, examples)
     if res.statuses is not None:
         return [ex for ex, s in zip(examples, res.statuses) if s == "pass"]

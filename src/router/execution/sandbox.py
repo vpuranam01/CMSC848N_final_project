@@ -70,9 +70,12 @@ def _limit_resources(memory_mb: int, cpu_s: int) -> Callable[[], None] | None:
 
 
 def run_python_snippet(
-    code: str, timeout_s: float = 10.0, memory_mb: int = 512
+    code: str, timeout_s: float = 10.0, memory_mb: int = 512, stdin: str | None = None
 ) -> SandboxResult:
-    """Run `code` as a standalone Python program and capture the result."""
+    """Run `code` as a standalone Python program and capture the result.
+
+    `stdin`, if given, is fed to the program's standard input (stdin/stdout
+    problems such as APPS); otherwise the program gets an empty stdin."""
     with tempfile.TemporaryDirectory(prefix="router_sandbox_") as tmpdir:
         script_path = Path(tmpdir) / "snippet.py"
         script_path.write_text(code, encoding="utf-8")
@@ -82,6 +85,7 @@ def run_python_snippet(
             proc = subprocess.run(
                 [sys.executable, "-I", str(script_path)],
                 cwd=tmpdir,
+                input=stdin if stdin is not None else "",
                 capture_output=True,
                 text=True,
                 encoding="utf-8",

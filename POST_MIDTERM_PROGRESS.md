@@ -2,7 +2,8 @@
 
 What we have done since the midterm feedback (score 88.4/100), what we found,
 and how to reproduce it. Status as of 28 Nov 2026; §6 (learned-router
-baseline, curves, confidence intervals, learning curve) added 3 Dec 2026.
+baseline, curves, confidence intervals, learning curve) added 3 Dec 2026;
+§7 (APPS: data preparation and a first local baseline) added 4 Dec 2026.
 
 **Short version:** the failure taxonomy the professor asked for is done. It
 pointed to a signal that actually separates failures: run the small model's
@@ -16,8 +17,16 @@ which read only the problem text, route no better than chance (AUC
 0.52–0.57) and do not improve much with 10× more training data. On the
 542-problem Zaratan pool the example check matches always-7B (−0.7 points,
 95% CI [−3.5, +2.0]) while sending 74.5 points fewer problems to the 7B,
-about 32% less GPU time. Still open: dropping load-aware escalation, the α
-feasibility write-up, and a larger dataset (APPS).
+about 32% less GPU time. Still open: dropping load-aware escalation and the α
+feasibility write-up.
+
+**APPS (§7):** 2,581 stdin/stdout problems (introductory 436, interview
+2,145), every one with a reference solution that passes its own tests, are
+prepared and scored. A first baseline with the local Ollama models is done:
+the 1.5B solves 6.7%, the 7B 16.9%, a perfect router 18.6%. APPS is far
+harder than HumanEval/MBPP+ (81% of problems are failed by both models), so
+it needs a different risk measure than "failure rate among kept problems".
+Not yet in the router analysis; the Zaratan run is ready to submit.
 
 ---
 
@@ -27,7 +36,7 @@ feasibility write-up, and a larger dataset (APPS).
 |---|---|---|---|
 | **Closing ask:** what do the large-only problems have in common? | Done | 6-category taxonomy in 3 groups (§3) | Blind human check of the labels (~1 hour for the team) |
 | **(1)** Pick one question; drop load-aware escalation | To discuss | All new work targets risk-calibrated routing | Team decision; then remove load-aware from code and report |
-| **(2)** The data can't answer the questions | Partly | Measured the label noise; added MBPP+ (378 problems); built multi-sample / soft-label code | APPS (larger, with difficulty groups); decide labelling strategy |
+| **(2)** The data can't answer the questions | Partly | Measured the label noise; added MBPP+ (378 problems); built multi-sample / soft-label code; **APPS: 2,581 validated problems with difficulty groups, first local baseline (§7)** | APPS on Zaratan + into the router analysis; decide labelling strategy |
 | **(3)** The predictor is the bottleneck | Partly | Docstring-example check: a signal that separates (§4, §5); learning curve shows prompt-only predictors barely improve with more data (§6.5) | α feasibility simulation; a signal for implementation bugs |
 | **(4)** The baselines are too weak | Done | Post-generation cascade evaluated on HumanEval and MBPP+; learned routers (RouteLLM / Hybrid LLM style); quality vs large-share and quality vs cost curves; paired 95% CIs (§6) | Optional: fine-tuned DeBERTa router as a robustness row |
 
@@ -303,7 +312,94 @@ test AUC (predicting a 1.5B failure), mean over 20 splits
 
 ---
 
-## 7. What changed in the code
+## 7. APPS: a larger dataset with natural groups
+
+[APPS](https://github.com/hendrycks/apps) (Hendrycks et al., 2021) is
+10,000 competitive-programming problems; each answer is a full program that
+reads standard input and prints to standard output. The data is the Hugging
+Face copy (`codeparrot/apps`, `test.jsonl` 1.3 GB + `train.jsonl` 107 MB, in
+`data/cache/apps/`, git-ignored).
+
+### 7.1 Which problems we kept
+
+`python -m router.cli.prepare_apps` filters the raw file once and writes
+`data/cache/apps/apps_prepared.jsonl` (41 MB) plus a report:
+
+| Step | Problems |
+|---|---|
+| APPS test split | 5,000 |
+| Dropped: competition level (too hard for 1.5B/7B to give a routing signal) | 1,000 |
+| Dropped: fewer than 5 hidden tests | 1,162 |
+| Dropped: function-call style (LeetCode-like), not stdin/stdout | 53 |
+| Dropped: no reference solution | 11 |
+| Candidates | 2,774 |
+| Dropped: **no reference solution passes its own tests** (broken tests) | 193 |
+| **Kept** | **2,581** (interview 2,145, introductory 436) |
+
+The train split adds little: most of its problems have fewer than 5 tests
+or are function-call style.
+
+- **Tests:** on average 25 hidden tests per problem (capped at 50; tests
+  over 100,000 characters dropped). Each test runs as its own process with
+  4 s, as in the official APPS evaluator. Outputs are compared after
+  trimming whitespace, with a small tolerance for floats. We do **not** use
+  APPS's lenient "same set of words" fallback, so `2 1 3` ≠ `1 2 3`.
+- **Groups:** the difficulty level (introductory / interview) is the
+  problem's tag. These are natural groups for feedback point (2). They are
+  unbalanced (436 vs 2,145), but each is far larger than any HumanEval group.
+- **Example check:** the statement's sample input/output pairs are parsed
+  (Codeforces, AtCoder, CodeChef, Kattis, ... formats) and kept only if the
+  reference passes them. 2,521 problems (98%) have at least one, 5,672 in
+  total.
+- **Caveat for the example check:** 5,668 of those 5,672 samples are also
+  hidden tests (about 2.2 of 25 tests per problem, ~9%, vs ~1% for MBPP+).
+  The check therefore sees part of what it is scored on; we plan to also
+  report scores with the samples removed from the hidden tests.
+
+### 7.2 First baseline (local Ollama, temperature 0)
+
+Both models answered all 2,581 problems
+(`data/results/apps_ollama_t0.jsonl`, 5,162 answers, no failed calls).
+**These are the 4-bit Ollama models**, so like §4–5 they are not directly
+comparable with the Zaratan numbers in §6.
+
+| Solved | 1.5B | 7B |
+|---|---|---|
+| All 2,581 | **6.7%** (172) | **16.9%** (436) |
+| Introductory (436) | 18.8% | 40.4% |
+| Interview (2,145) | 4.2% | 12.1% |
+
+| Per problem | Count | Share |
+|---|---|---|
+| Both pass | 129 | 5.0% |
+| Only the 1.5B passes | 43 | 1.7% |
+| **Only the 7B passes** (where routing matters) | **307** | **11.9%** |
+| Both fail | 2,102 | 81.4% |
+
+Perfect router: **18.6%** solved. Failure reasons for the 1.5B: 1,819 wrong
+answer, 502 crash, 87 timeout; 89 answers hit the 1,024-token limit (21 for
+the 7B). Median time per answer on a laptop RTX 4050: 4 s (1.5B), 9 s (7B,
+partly on CPU because it does not fit in 6 GB of GPU memory).
+
+### 7.3 What this means for the analysis
+
+1. **APPS is much harder than our other data.** The 1.5B fails 93% of
+   problems (39% on HumanEval + MBPP+), and both models fail 81%.
+2. **α = 0.2 on "failure rate among problems kept on the 1.5B" barely
+   fits.** With a 93% base failure rate almost nothing can be kept. For
+   APPS we plan to bound the share of **problems the 7B would have solved
+   but we did not escalate** instead (only 11.9% of problems can cost us
+   anything), and to report introductory separately (18.8% vs 40.4%, close
+   to the HumanEval/MBPP+ setting).
+3. **The two levels behave very differently**, which supports
+   group-specific thresholds.
+4. **Next:** the same run on Zaratan (vLLM, bf16) for the canonical labels;
+   hidden-state signals for the probe; then APPS in `analyze_combined`
+   (example check, learned routers, curves, paired CIs, per level).
+
+---
+
+## 8. What changed in the code
 
 | Area | Files |
 |---|---|
@@ -319,6 +415,11 @@ test AUC (predicting a 1.5B failure), mean over 20 splits
 | **Learning curve (§6.6)** | `src/router/cli/learning_curve.py` → `data/results/analysis_learning_curve/` |
 | Cost table | `src/router/cli/analyze_cost.py` lists the learned routers |
 | Tests (§6) | `tests/test_learned_router.py`, `tests/test_paired.py`, `tests/test_learning_curve.py` (162 tests pass in total) |
+| **APPS loader and preparation (§7)** | `src/router/data/apps.py` (filters, sample parsing, `load_apps`), `src/router/cli/prepare_apps.py` (reference validation, resumable, report); `apps` registered in `src/router/data/benchmarks.py` |
+| **stdin/stdout scoring (§7)** | `src/router/execution/stdio.py` (one process per test, 4 s each, output comparison); `sandbox.run_python_snippet(..., stdin=)`; APPS branch in `scorer.py` |
+| **APPS prompt, code extraction, example check (§7)** | APPS template in `generation/prompting.py`; `extract_code_for` in `generation/extraction.py` keeps `if __name__ == "__main__"` blocks for programs; APPS branch in `evaluation/example_check.py` (sample inputs run through stdin) |
+| **Zaratan job (§7)** | `scripts/zaratan/run_baseline.slurm`: `BENCHMARK=apps`, `LIMIT=N` (trial run into its own file), `RESUME=1` (continue after a time-out) |
+| Tests (§7) | `tests/test_apps.py` (174 tests pass in total) |
 
 **Behavior change:** `run_baseline` now **resumes by default**: if the
 output file already has an answer for a problem (and sample), it is skipped.
@@ -342,7 +443,7 @@ their own tests:
 
 ---
 
-## 8. How to reproduce
+## 9. How to reproduce
 
 The MBPP+ data file goes in `data/cache/MbppPlus.jsonl`, or is downloaded
 automatically from the EvalPlus release. Both Qwen models must be pulled in
@@ -380,15 +481,39 @@ python -m router.cli.analyze_cost
 python -m router.cli.learning_curve
 ```
 
+**§7 (APPS).** Download `test.jsonl` from
+huggingface.co/datasets/codeparrot/apps into `data/cache/apps/`, then:
+
+```powershell
+# Filter + validate references -> data/cache/apps/apps_prepared.jsonl (resumes if interrupted)
+python -m router.cli.prepare_apps
+
+# Local baseline with both Ollama models (~15 h on a laptop GPU; resumes, rerun to retry failed calls)
+python -m router.cli.run_baseline --config configs/local_ollama_mbpp_plus.yaml --benchmark apps --output data/results/apps_ollama_t0.jsonl
+```
+
+On Zaratan, copy `apps_prepared.jsonl` into the project's
+`data/cache/apps/` (it is not in git), then:
+
+```bash
+BENCHMARK=apps LIMIT=20 sbatch --time=00:30:00 scripts/zaratan/run_baseline.slurm   # trial
+BENCHMARK=apps sbatch --time=10:00:00 scripts/zaratan/run_baseline.slurm             # full run
+RESUME=1 BENCHMARK=apps sbatch --time=10:00:00 scripts/zaratan/run_baseline.slurm    # after a time-out
+```
+
 ---
 
-## 9. Next steps
+## 10. Next steps
 
 1. **Team decision on point (1)**: drop load-aware escalation from the code and report.
 2. **Old TF-IDF router on MBPP+**: with 378 problems instead of 164, does it start working? (`--benchmark mbpp_plus` on the existing CLIs.)
 3. **α feasibility simulation** for the (F+1)/(k+1) rule: what AUC and calibration size α = 0.2 needs.
 4. **A second signal for implementation bugs** (token entropy, log-likelihood, hidden-state probe), aimed at the 15 large-only problems the cascade misses and the 46 wasted escalations.
 5. ~~**Learned-router baseline** (RouteLLM style) and quality vs large-share curves.~~ Done (§6).
-6. **APPS** as the larger dataset, with difficulty levels as groups. Not to rescue the learned routers (§6.6 says more data barely helps them), but to narrow the ±2–3 point intervals and get natural groups for feedback point (2).
+6. **APPS** as the larger dataset, with difficulty levels as groups. Not to rescue the learned routers (§6.6 says more data barely helps them), but to narrow the ±2–3 point intervals and get natural groups for feedback point (2). *Data prepared and local baseline done (§7).* Still to do:
+   - Zaratan run (vLLM, bf16) for the canonical labels;
+   - hidden-state signals for the probe (`extract_model_signals`);
+   - APPS in `analyze_combined`, with a risk measure that fits a 93% base failure rate (§7.3) and results per difficulty level;
+   - example-check scores with the samples removed from the hidden tests.
 7. **Blind human check** of the taxonomy labels (~10 problems each).
 8. *Optional:* fine-tuned DeBERTa router (the Hybrid LLM setup) as a robustness row, if a reviewer asks for "the real thing".

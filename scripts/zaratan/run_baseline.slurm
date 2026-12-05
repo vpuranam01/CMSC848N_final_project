@@ -32,17 +32,26 @@ SMALL_MODEL="Qwen/Qwen2.5-Coder-1.5B-Instruct"
 LARGE_MODEL="Qwen/Qwen2.5-Coder-7B-Instruct"
 PORT=8000
 # BENCHMARK=mbpp (or humaneval+mbpp) at submit time; MBPP is 960 problems,
-# so give it more time, e.g. --time=03:00:00.
+# so give it more time, e.g. --time=03:00:00. BENCHMARK=apps (2581 problems,
+# needs data/cache/apps/apps_prepared.jsonl copied over) wants --time=10:00:00.
+# LIMIT=N runs only the first N problems (a trial run); it writes to a
+# separate *_limitN file so it never mixes with the full run.
+# RESUME=1 keeps an existing output file and skips what it already has
+# (resubmit with this after a job hits its time limit).
 BENCHMARK="${BENCHMARK:-humaneval}"
+LIMIT="${LIMIT:-}"
+RESUME="${RESUME:-0}"
 if [[ "$BENCHMARK" == humaneval ]]; then
   OUT=data/results/zaratan_baseline.jsonl   # name kept from the original HumanEval run
 else
-  OUT="data/results/zaratan_${BENCHMARK//+/_}_baseline.jsonl"
+  OUT="data/results/zaratan_${BENCHMARK//+/_}_baseline${LIMIT:+_limit$LIMIT}.jsonl"
 fi
 
 # run_baseline APPENDS. A leftover file from an earlier/failed run would mix
-# into this one, so move it aside rather than delete it.
-if [[ -s "$OUT" ]]; then
+# into this one, so move it aside rather than delete it -- unless RESUME=1.
+if [[ "$RESUME" == 1 ]]; then
+  log "RESUME=1: continuing $OUT ($( [[ -s "$OUT" ]] && wc -l < "$OUT" || echo 0) records so far)"
+elif [[ -s "$OUT" ]]; then
   mv "$OUT" "${OUT%.jsonl}.before_${SLURM_JOB_ID}.jsonl"
   log "moved existing $OUT aside to ${OUT%.jsonl}.before_${SLURM_JOB_ID}.jsonl"
 fi
@@ -60,7 +69,8 @@ run_model() {
   wait_healthy "$VLLM_PID" "$PORT" "$logf" "${HEALTH_TIMEOUT_S:-1200}"
 
   log "=== baseline ($BENCHMARK) for $model ==="
-  "$PY" -m router.cli.run_baseline --config "$config" --benchmark "$BENCHMARK" --output "$OUT"
+  "$PY" -m router.cli.run_baseline --config "$config" --benchmark "$BENCHMARK" --output "$OUT" \
+    ${LIMIT:+--limit "$LIMIT"}
 
   stop_vllm "$VLLM_PID"
 }
@@ -68,4 +78,4 @@ run_model() {
 run_model "$SMALL_MODEL" configs/zaratan_small.yaml small
 run_model "$LARGE_MODEL" configs/zaratan_large.yaml large
 
-log "Done: $OUT has $(wc -l < "$OUT") records (expect 2 x the problem count: 164 humaneval, 960 mbpp, 378 mbpp_plus)"
+log "Done: $OUT has $(wc -l < "$OUT") records (expect 2 x the problem count: 164 humaneval, 960 mbpp, 378 mbpp_plus, 2581 apps)"

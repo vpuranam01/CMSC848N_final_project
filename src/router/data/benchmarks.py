@@ -1,6 +1,6 @@
 """One entry point for every CLI that needs the problem set.
 
-`benchmark` is "humaneval", "mbpp", or several joined with "+"
+`benchmark` is "humaneval", "mbpp", "mbpp_plus", "apps", or several joined with "+"
 (e.g. "humaneval+mbpp"); problems are concatenated in that order. Task ids
 are prefixed per benchmark ("HumanEval/…", "Mbpp/…"), so pooled sets never
 collide, and records from separate per-benchmark runs can be concatenated.
@@ -12,12 +12,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from router.data.apps import load_apps
 from router.data.humaneval import load_humaneval
 from router.data.mbpp import load_mbpp
 from router.data.mbpp_plus import load_mbpp_plus
 from router.data.types import Problem
 
-_LOADERS = {"humaneval": load_humaneval, "mbpp": load_mbpp, "mbpp_plus": load_mbpp_plus}
+_LOADERS = {"humaneval": load_humaneval, "mbpp": load_mbpp, "mbpp_plus": load_mbpp_plus, "apps": load_apps}
 BENCHMARKS = tuple(_LOADERS)
 
 

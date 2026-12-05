@@ -41,7 +41,16 @@ include any explanation, tests, or extra text.
 {prompt}"""
 
 
+# APPS: a full competitive-programming statement (with its sample input and
+# output); the answer is a whole program that reads stdin and writes stdout.
+_APPS_TEMPLATE = """Solve the following programming problem in Python 3. Write a complete program that reads the input from standard input and prints the answer to standard output. Return ONLY the program inside a single ```python code block. Do not include any explanation.
+
+{prompt}"""
+
+
 def build_prompt(problem: Problem) -> str:
+    if problem.benchmark == "apps":
+        return _APPS_TEMPLATE.format(prompt=problem.prompt.strip())
     if problem.benchmark == "mbpp_plus":
         body = problem.prompt.strip().strip('"').strip()
         return _MBPP_PLUS_TEMPLATE.format(entry_point=problem.entry_point, prompt=body)

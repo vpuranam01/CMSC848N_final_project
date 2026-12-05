@@ -12,10 +12,12 @@ candidate's full definition.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 
 from router.data.types import Problem
 from router.execution.sandbox import SandboxResult, run_python_snippet
+from router.execution.stdio import run_io_tests
 
 
 @dataclass
@@ -46,6 +48,14 @@ def score_candidate(
         timeout_s = problem.timeout_s
     if not candidate_code.strip():
         return ScoreResult(passed=False, sandbox=SandboxResult(None, "", "", False), reason="empty candidate")
+
+    if problem.benchmark == "apps":
+        # stdin/stdout program: run it once per hidden test; problem.timeout_s
+        # is the per-test limit here (execution.stdio).
+        tests = json.loads(problem.test)
+        res = run_io_tests(candidate_code, tests["inputs"], tests["outputs"], timeout_s=timeout_s)
+        sandbox = res.sandbox or SandboxResult(None, "", "", False)
+        return ScoreResult(passed=res.passed, sandbox=sandbox, reason=res.reason)
 
     program = build_program(candidate_code, problem)
     sandbox = run_python_snippet(program, timeout_s=timeout_s)
