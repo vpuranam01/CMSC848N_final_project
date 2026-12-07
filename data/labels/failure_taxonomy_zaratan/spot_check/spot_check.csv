@@ -1,0 +1,557 @@
+row,task_id,problem,reference_solution,small_model_code,error_type,error_message,human_category,notes
+1,Mbpp/792,"""""""
+Write a python function to count the number of lists in a given number of lists.
+assert count_list([[1, 3], [5, 7], [9, 11], [13, 15, 17]]) == 4
+""""""","def count_list(input_list): 
+    return sum(isinstance(e, list) for e in input_list)","def count_list(lists):
+    return len(lists)",wrong_answer,"AssertionError: input #15: expected 1, got 3",,
+2,Mbpp/786,"""""""
+Write a function to locate the right insertion point for a specified value in sorted order.
+assert right_insertion([1,2,4,5],6)==4
+""""""","import bisect
+def right_insertion(a, x):
+    return bisect.bisect_right(a, x)","def right_insertion(arr, x):
+    low = 0
+    high = len(arr)
+    
+    while low < high:
+        mid = (low + high) // 2
+        
+        if arr[mid] < x:
+            low = mid + 1
+        else:
+            high = mid
+    
+    return low",wrong_answer,"AssertionError: input #24: expected 2, got 0",,
+3,Mbpp/473,"""""""
+Write a function to find the tuple intersection of elements in the given tuple list irrespective of their order.
+assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)] , [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}
+""""""","def tuple_intersection(test_list1, test_list2):
+  return set([tuple(sorted(ele)) for ele in test_list1]) & set([tuple(sorted(ele)) for ele in test_list2])","def tuple_intersection(tup1, tup2):
+    return set(tup1).intersection(set(tup2))",wrong_answer,"AssertionError: input #0: expected {(4, 5), (5, 6), (3, 4)}, got {(3, 4)}",,
+4,Mbpp/89,"""""""
+Write a function to find the closest smaller number than n.
+assert closest_num(11) == 10
+""""""","def closest_num(N):
+  return (N - 1)","def closest_num(n):
+    return n - 1 if n > 1 else 0",wrong_answer,"AssertionError: input #3: expected -6, got 0",,
+5,HumanEval/114,"def minSubArraySum(nums):
+    """"""
+    Given an array of integers nums, find the minimum sum of any non-empty sub-array
+    of nums.
+    Example
+    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1
+    minSubArraySum([-1, -2, -3]) == -6
+    """"""","max_sum = 0
+    s = 0
+    for num in nums:
+        s += -num
+        if (s < 0):
+            s = 0
+        max_sum = max(s, max_sum)
+    if max_sum == 0:
+        max_sum = max(-i for i in nums)
+    min_sum = -max_sum
+    return min_sum","def minSubArraySum(nums):
+    if not nums:
+        return 0
+    
+    current_sum = max_sum = nums[0]
+    
+    for num in nums[1:]:
+        current_sum = min(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+    
+    return max_sum",wrong_answer,AssertionError: This prints if this assert fails 1 (good for debugging!),,
+6,Mbpp/763,"""""""
+Write a python function to find the minimum difference between any two elements in a given array. 
+assert find_min_diff((1,5,3,19,18,25),6) == 1
+""""""","def find_min_diff(arr,n): 
+    arr = sorted(arr) 
+    diff = 10**20 
+    for i in range(n-1): 
+        if arr[i+1] - arr[i] < diff: 
+            diff = arr[i+1] - arr[i]  
+    return diff","def find_min_diff(arr, k):
+    arr.sort()  # Sort the array to make finding the minimum difference easier
+    min_diff = float('inf')  # Initialize min_diff with infinity
+    
+    for i in range(len(arr) - 1):  # Iterate through the array up to the second last element
+        diff = arr[i + 1] - arr[i]  # Calculate the difference between consecutive elements
+        if diff < min_diff:  # If the current difference is smaller than min_diff, update min_diff
+            min_diff = diff
+            
+    return min_diff",exception:AttributeError,AttributeError: 'tuple' object has no attribute 'sort',,
+7,Mbpp/471,"""""""
+Write a python function to find the product of the array multiplication modulo n.
+assert find_remainder([ 100, 10, 5, 25, 35, 14 ],11) ==9
+""""""","def find_remainder(arr, n): 
+    from functools import reduce
+    return reduce(lambda x, y: x * y, arr) % n","def find_remainder(arr, n):
+    return sum(x % n for x in arr) % n",wrong_answer,"AssertionError: input #0: expected 9, got 2",,
+8,Mbpp/428,"""""""
+Write a function to sort the given array by using shell sort.
+assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]
+""""""","def shell_sort(my_list):
+    gap = len(my_list) // 2
+    while gap > 0:
+        for i in range(gap, len(my_list)):
+            current_item = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > current_item:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = current_item
+        gap //= 2
+    return my_list","def shell_sort(arr):
+    n = len(arr)
+    gap = n // 2
+
+    while gap > 0:
+        for i in range(gap, n):
+            temp = arr[i]
+            j = i - gap
+
+            while j >= 0 and temp < arr[j]:
+                arr[j + gap] = arr[j]
+                j -= gap
+
+            arr[j + gap] = temp
+
+        gap //= 2",wrong_answer,"AssertionError: input #0: expected [2, 3, 4, 5, 12, 12, 23, 56, 81, 95], got None",,
+9,Mbpp/14,"""""""
+Write a python function to find the volume of a triangular prism.
+assert find_Volume(10,8,6) == 240
+""""""","def find_Volume(l,b,h) : 
+    return ((l * b * h) / 2)","def find_Volume(length, width, height):
+    return length * width * height",wrong_answer,"AssertionError: input #0: expected 240.0, got 480",,
+10,Mbpp/775,"""""""
+Write a python function to check whether every odd index contains odd numbers of a given list.
+assert odd_position([2,1,4,3,6,7,6,3]) == True
+""""""","def odd_position(nums):
+	return all(n % 2 == 1 for n in nums[1::2])","def odd_position(lst):
+    return all(len(str(i)) % 2 != 0 for i in lst[::2])",wrong_answer,"AssertionError: input #2: expected False, got True",,
+11,Mbpp/432,"""""""
+Write a function to find the median length of a trapezium.
+assert median_trapezium(15,25,35)==20
+""""""","def median_trapezium(base1,base2,height):
+    return (base1 + base2) / 2","def median_trapezium(a, b, c):
+    return (a + b + c) / 2",wrong_answer,"AssertionError: input #0: expected 20.0, got 37.5",,
+12,HumanEval/103,"def rounded_avg(n, m):
+    """"""You are given two positive integers n and m, and your task is to compute the
+    average of the integers from n through m (including n and m). 
+    Round the answer to the nearest integer and convert that to binary.
+    If n is greater than m, return -1.
+    Example:
+    rounded_avg(1, 5) => ""0b11""
+    rounded_avg(7, 5) => -1
+    rounded_avg(10, 20) => ""0b1111""
+    rounded_avg(20, 33) => ""0b11010""
+    """"""","if m < n:
+        return -1
+    summation = 0
+    for i in range(n, m+1):
+        summation += i
+    return bin(round(summation/(m - n + 1)))","def rounded_avg(n, m):
+    if n > m:
+        return -1
+    avg = round((n + m) / 2)
+    return bin(avg)[2:]",wrong_answer,AssertionError,,
+13,HumanEval/126,"def is_sorted(lst):
+    '''
+    Given a list of numbers, return whether or not they are sorted
+    in ascending order. If list has more than 1 duplicate of the same
+    number, return False. Assume no negative numbers and only integers.
+
+    Examples
+    is_sorted([5]) ➞ True
+    is_sorted([1, 2, 3, 4, 5]) ➞ True
+    is_sorted([1, 3, 2, 4, 5]) ➞ False
+    is_sorted([1, 2, 3, 4, 5, 6]) ➞ True
+    is_sorted([1, 2, 3, 4, 5, 6, 7]) ➞ True
+    is_sorted([1, 3, 2, 4, 5, 6, 7]) ➞ False
+    is_sorted([1, 2, 2, 3, 3, 4]) ➞ True
+    is_sorted([1, 2, 2, 2, 3, 4]) ➞ False
+    '''","count_digit = dict([(i, 0) for i in lst])
+    for i in lst:
+        count_digit[i]+=1 
+    if any(count_digit[i] > 2 for i in lst):
+        return False
+    if all(lst[i-1] <= lst[i] for i in range(1, len(lst))):
+        return True
+    else:
+        return False","def is_sorted(lst):
+    for i in range(len(lst) - 1):
+        if lst[i] > lst[i + 1]:
+            return False
+        elif lst[i] == lst[i + 1]:
+            continue
+        else:
+            break
+    return True",wrong_answer,AssertionError,,
+14,HumanEval/146,"def specialFilter(nums):
+    """"""Write a function that takes an array of numbers as input and returns 
+    the number of elements in the array that are greater than 10 and both 
+    first and last digits of a number are odd (1, 3, 5, 7, 9).
+    For example:
+    specialFilter([15, -73, 14, -15]) => 1 
+    specialFilter([33, -2, -3, 45, 21, 109]) => 2
+    """"""","count = 0
+    for num in nums:
+        if num > 10:
+            odd_digits = (1, 3, 5, 7, 9)
+            number_as_string = str(num)
+            if int(number_as_string[0]) in odd_digits and int(number_as_string[-1]) in odd_digits:
+                count += 1
+        
+    return count","def specialFilter(nums):
+    count = 0
+    for num in nums:
+        if abs(num) > 10 and int(str(abs(num))[0]) % 2 != 0 and int(str(abs(num))[-1]) % 2 != 0:
+            count += 1
+    return count",wrong_answer,AssertionError,,
+15,Mbpp/6,"""""""
+Write a python function to check whether the two numbers differ at one bit position only or not.
+assert differ_At_One_Bit_Pos(13,9) == True
+""""""","def is_Power_Of_Two(x: int): 
+    return x > 0 and (x & (x - 1)) == 0
+def differ_At_One_Bit_Pos(a: int,b: int):
+    return is_Power_Of_Two(a ^ b)","def differ_At_One_Bit_Pos(num1, num2):
+    return bin(num1 ^ num2).count('1') == 1",wrong_answer,"AssertionError: input #7: expected False, got True",,
+16,Mbpp/259,"""""""
+Write a function to maximize the given two tuples.
+assert maximize_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((6, 7), (4, 9), (2, 9), (7, 10))
+""""""","def maximize_elements(test_tup1, test_tup2):
+  return tuple((max(a, c), max(b, d)) for (a, b), (c, d) in zip(test_tup1, test_tup2))","def maximize_elements(tuple1, tuple2):
+    # Sort both tuples based on the second element of each tuple in descending order
+    sorted_tuple1 = sorted(tuple1, key=lambda x: x[1], reverse=True)
+    sorted_tuple2 = sorted(tuple2, key=lambda x: x[1], reverse=True)
+    
+    # Merge the sorted tuples into one
+    merged_tuple = sorted_tuple1 + sorted_tuple2
+    
+    return merged_tuple",wrong_answer,"AssertionError: input #0: expected ((6, 7), (4, 9), (2, 9), (7, 10)), got [(1, 10), (2, 9), (4, 5), (1, 3), (3, 9), (6, 7), (7, 3), (1, 1)]",,
+17,Mbpp/56,"""""""
+Write a python function to check if a given number is one less than twice its reverse.
+assert check(70) == False
+""""""","def check(n):    
+    return n == 2 * int(str(n)[::-1]) - 1","def check(n):
+    return n - 2 * int(str(n)[::-1]) == 0",wrong_answer,"AssertionError: input #2: expected True, got False",,
+18,HumanEval/81,"def numerical_letter_grade(grades):
+    """"""It is the last week of the semester and the teacher has to give the grades
+    to students. The teacher has been making her own algorithm for grading.
+    The only problem is, she has lost the code she used for grading.
+    She has given you a list of GPAs for some students and you have to write 
+    a function that can output a list of letter grades using the following table:
+             GPA       |    Letter grade
+              4.0                A+
+            > 3.7                A 
+            > 3.3                A- 
+            > 3.0                B+
+            > 2.7                B 
+            > 2.3                B-
+            > 2.0                C+
+            > 1.7                C
+            > 1.3                C-
+            > 1.0                D+ 
+            > 0.7                D 
+            > 0.0                D-
+              0.0                E
+    
+
+    Example:
+    grade_equation([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']
+    """"""","letter_grade = []
+    for gpa in grades:
+        if gpa == 4.0:
+            letter_grade.append(""A+"")
+        elif gpa > 3.7:
+            letter_grade.append(""A"")
+        elif gpa > 3.3:
+            letter_grade.append(""A-"")
+        elif gpa > 3.0:
+            letter_grade.append(""B+"")
+        elif gpa > 2.7:
+            letter_grade.append(""B"")
+        elif gpa > 2.3:
+            letter_grade.append(""B-"")
+        elif gpa > 2.0:
+            letter_grade.append(""C+"")
+        elif gpa > 1.7:
+            letter_grade.append(""C"")
+        elif gpa > 1.3:
+            letter_grade.append(""C-"")
+        elif gpa > 1.0:
+            letter_grade.append(""D+"")
+        elif gpa > 0.7:
+            letter_grade.append(""D"")
+        elif gpa > 0.0:
+            letter_grade.append(""D-"")
+        else:
+            letter_grade.append(""E"")
+    return letter_grade","def numerical_letter_grade(grades):
+    """"""It is the last week of the semester and the teacher has to give the grades
+    to students. The teacher has been making her own algorithm for grading.
+    The only problem is, she has lost the code she used for grading.
+    She has given you a list of GPAs for some students and you have to write 
+    a function that can output a list of letter grades using the following table:
+             GPA       |    Letter grade
+              4.0                A+
+            > 3.7                A 
+            > 3.3                A- 
+            > 3.0                B+
+            > 2.7                B 
+            > 2.3                B-
+            > 2.0                C+
+            > 1.7                C
+            > 1.3                C-
+            > 1.0                D+ 
+            > 0.7                D 
+            > 0.0                D-
+              0.0                E
+    
+    Example:
+    grade_equation([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']
+    """"""
+    return [grade_equation(gpa) for gpa in grades]",missing_name_or_import,NameError: name 'grade_equation' is not defined,,
+19,HumanEval/74,"def total_match(lst1, lst2):
+    '''
+    Write a function that accepts two lists of strings and returns the list that has 
+    total number of chars in the all strings of the list less than the other list.
+
+    if the two lists have the same number of chars, return the first list.
+
+    Examples
+    total_match([], []) ➞ []
+    total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']
+    total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']
+    total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']
+    total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']
+    '''","l1 = 0
+    for st in lst1:
+        l1 += len(st)
+    
+    l2 = 0
+    for st in lst2:
+        l2 += len(st)
+    
+    if l1 <= l2:
+        return lst1
+    else:
+        return lst2","def total_match(lst1, lst2):
+    """"""
+    Write a function that accepts two lists of strings and returns the list that has 
+    total number of chars in the all strings of the list less than the other list.
+
+    if the two lists have the same number of chars, return the first list.
+
+    Examples
+    total_match([], []) ➞ []
+    total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']
+    total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']
+    total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']
+    total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']
+    """"""
+    return lst1 if sum(len(s) for s in lst1) < sum(len(s) for s in lst2) else lst2",wrong_answer,AssertionError,,
+20,Mbpp/580,"""""""
+Write a function to remove uneven elements in the nested mixed tuple.
+assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)
+""""""","def even_ele(test_tuple, ): 
+	res = tuple() 
+	for ele in test_tuple: 
+		if isinstance(ele, tuple): 
+			res += (even_ele(ele), ) 
+		elif ele % 2 == 0: 
+			res += (ele, ) 
+	return res 
+def extract_even(test_tuple):
+	return even_ele(test_tuple)","def extract_even(mixed_tuple):
+    return tuple(item for item in mixed_tuple if isinstance(item, int) and item % 2 == 0)",wrong_answer,"AssertionError: input #0: expected (4, (6, (2, 4)), 6, 8), got (4, 6, 8)",,
+21,HumanEval/75,"def is_multiply_prime(a):
+    """"""Write a function that returns true if the given number is the multiplication of 3 prime numbers
+    and false otherwise.
+    Knowing that (a) is less then 100. 
+    Example:
+    is_multiply_prime(30) == True
+    30 = 2 * 3 * 5
+    """"""","def is_prime(n):
+        for j in range(2,n):
+            if n%j == 0:
+                return False
+        return True
+
+    for i in range(2,101):
+        if not is_prime(i): continue
+        for j in range(2,101):
+            if not is_prime(j): continue
+            for k in range(2,101):
+                if not is_prime(k): continue
+                if i*j*k == a: return True
+    return False","def is_multiply_prime(a):
+    def is_prime(n):
+        if n <= 1:
+            return False
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                return False
+        return True
+
+    count = 0
+    for i in range(2, a // 2 + 1):
+        if a % i == 0 and is_prime(i):
+            count += 1
+            if count > 3:
+                return False
+    return count == 3",wrong_answer,AssertionError,,
+22,HumanEval/148,"def bf(planet1, planet2):
+    '''
+    There are eight planets in our solar system: the closerst to the Sun 
+    is Mercury, the next one is Venus, then Earth, Mars, Jupiter, Saturn, 
+    Uranus, Neptune.
+    Write a function that takes two planet names as strings planet1 and planet2. 
+    The function should return a tuple containing all planets whose orbits are 
+    located between the orbit of planet1 and the orbit of planet2, sorted by 
+    the proximity to the sun. 
+    The function should return an empty tuple if planet1 or planet2
+    are not correct planet names. 
+    Examples
+    bf(""Jupiter"", ""Neptune"") ==> (""Saturn"", ""Uranus"")
+    bf(""Earth"", ""Mercury"") ==> (""Venus"")
+    bf(""Mercury"", ""Uranus"") ==> (""Venus"", ""Earth"", ""Mars"", ""Jupiter"", ""Saturn"")
+    '''","planet_names = (""Mercury"", ""Venus"", ""Earth"", ""Mars"", ""Jupiter"", ""Saturn"", ""Uranus"", ""Neptune"")
+    if planet1 not in planet_names or planet2 not in planet_names or planet1 == planet2:
+        return ()
+    planet1_index = planet_names.index(planet1)
+    planet2_index = planet_names.index(planet2)
+    if planet1_index < planet2_index:
+        return (planet_names[planet1_index + 1: planet2_index])
+    else:
+        return (planet_names[planet2_index + 1 : planet1_index])","def bf(planet1, planet2):
+    planets = [""Mercury"", ""Venus"", ""Earth"", ""Mars"", ""Jupiter"", ""Saturn"", ""Uranus"", ""Neptune""]
+    index1 = planets.index(planet1)
+    index2 = planets.index(planet2)
+    
+    if index1 < index2:
+        return tuple(planets[index1+1:index2])
+    else:
+        return tuple(planets[index2+1:index1])",exception:ValueError,ValueError: list.index(x): x not in list,,
+23,Mbpp/167,"""""""
+Write a python function to find the smallest power of 2 greater than or equal to n.
+assert next_power_of_2(0) == 1
+""""""","def next_power_of_2(n): 
+  if n and not n & (n - 1):
+    return n
+  res = 1
+  while n != 0: 
+    n >>= 1
+    res <<= 1
+  return res;","def next_power_of_2(n):
+    if n <= 0:
+        return 1
+    else:
+        return 2 ** int(math.ceil(math.log2(n)))",missing_name_or_import,NameError: name 'math' is not defined. Did you mean: '_math'? Or did you forget to import 'math'?,,
+24,Mbpp/91,"""""""
+Write a function to check if a string is present as a substring in a given list of string values.
+assert find_substring([""red"", ""black"", ""white"", ""green"", ""orange""],""ack"")==True
+""""""","def find_substring(str1, sub_str):
+   return any(sub_str in s for s in str1)","def find_substring(lst, sub):
+    return sub in lst",wrong_answer,"AssertionError: input #0: expected True, got False",,
+25,Mbpp/120,"""""""
+Write a function to find the maximum absolute product between numbers in pairs of tuples within a given list.
+assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36
+""""""","def max_product_tuple(list1):
+    return max(abs(x * y) for x, y in list1)","def max_product_tuple(tuples_list):
+    # Initialize the maximum product to negative infinity
+    max_product = float('-inf')
+    
+    # Iterate through each tuple in the list
+    for tup in tuples_list:
+        # Calculate the product of the two numbers in the tuple
+        product = tup[0] * tup[1]
+        
+        # Update the maximum product if the current product is greater
+        if product > max_product:
+            max_product = product
+    
+    # Return the maximum product found
+    return max_product",wrong_answer,"AssertionError: input #3: expected 200, got -30",,
+26,Mbpp/256,"""""""
+Write a python function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.
+assert count_Primes_nums(5) == 2
+""""""","def count_Primes_nums(n):
+    return sum(all(i % j != 0 for j in range(2, i)) for i in range(2, n))","def count_Primes_nums(n):
+    if n <= 1:
+        return 0
+    primes = [True] * (n + 1)
+    p = 2
+    while (p * p <= n):
+        if primes[p]:
+            for i in range(p * p, n + 1, p):
+                primes[i] = False
+        p += 1
+    return sum(primes[2:])",wrong_answer,"AssertionError: input #0: expected 2, got 3",,
+27,HumanEval/137,"def compare_one(a, b):
+    """"""
+    Create a function that takes integers, floats, or strings representing
+    real numbers, and returns the larger variable in its given variable type.
+    Return None if the values are equal.
+    Note: If a real number is represented as a string, the floating point might be . or ,
+
+    compare_one(1, 2.5) ➞ 2.5
+    compare_one(1, ""2,3"") ➞ ""2,3""
+    compare_one(""5,1"", ""6"") ➞ ""6""
+    compare_one(""1"", 1) ➞ None
+    """"""","temp_a, temp_b = a, b
+    if isinstance(temp_a, str): temp_a = temp_a.replace(',','.')
+    if isinstance(temp_b, str): temp_b = temp_b.replace(',','.')
+    if float(temp_a) == float(temp_b): return None
+    return a if float(temp_a) > float(temp_b) else b","def compare_one(a, b):
+    """"""
+    Create a function that takes integers, floats, or strings representing
+    real numbers, and returns the larger variable in its given variable type.
+    Return None if the values are equal.
+    Note: If a real number is represented as a string, the floating point might be . or ,
+    """"""
+    # Convert strings to float for comparison
+    if isinstance(a, str):
+        a = float(a.replace(',', '.'))
+    if isinstance(b, str):
+        b = float(b.replace(',', '.'))
+
+    # Compare the values
+    if a > b:
+        return a
+    elif b > a:
+        return b
+    else:
+        return None",wrong_answer,AssertionError,,
+28,Mbpp/301,"""""""
+Write a function to find the depth of a dictionary.
+assert dict_depth({'a':1, 'b': {'c': {'d': {}}}})==4
+""""""","def dict_depth_aux(d):
+    if isinstance(d, dict):
+        return 1 + (max(map(dict_depth_aux, d.values())) if d else 0)
+    return 0
+def dict_depth(d):
+    return dict_depth_aux(d)","def dict_depth(d):
+    if isinstance(d, dict):
+        return 1 + max(dict_depth(v) for v in d.values())
+    else:
+        return 0",exception:ValueError,ValueError: max() iterable argument is empty,,
+29,Mbpp/279,"""""""
+Write a function to find the nth decagonal number.
+assert is_num_decagonal(3) == 27
+""""""","def is_num_decagonal(n): 
+	return 4 * n * n - 3 * n","def is_num_decagonal(n):
+    return n * (3 * n - 1) // 2",wrong_answer,"AssertionError: input #0: expected 27, got 12",,
+30,Mbpp/9,"""""""
+Write a python function to find the minimum number of rotations (greater than 0) required to get the same string.
+assert find_Rotations(""aaaa"") == 1
+""""""","def find_Rotations(s): 
+    n = len(s)
+    s += s
+    for i in range(1, n + 1):
+        if s[i: i + n] == s[0: n]:
+            return i
+    return n","def find_Rotations(s):
+    return len(s) - s.find(s[0])",wrong_answer,"AssertionError: input #0: expected 1, got 4",,
