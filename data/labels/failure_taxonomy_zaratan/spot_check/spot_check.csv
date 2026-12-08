@@ -4,7 +4,7 @@ Write a python function to count the number of lists in a given number of lists.
 assert count_list([[1, 3], [5, 7], [9, 11], [13, 15, 17]]) == 4
 """"""","def count_list(input_list): 
     return sum(isinstance(e, list) for e in input_list)","def count_list(lists):
-    return len(lists)",wrong_answer,"AssertionError: input #15: expected 1, got 3",,
+    return len(lists)",wrong_answer,"AssertionError: input #15: expected 1, got 3",other,the hidden test passes a list that also contains non-list items
 2,Mbpp/786,"""""""
 Write a function to locate the right insertion point for a specified value in sorted order.
 assert right_insertion([1,2,4,5],6)==4
@@ -22,19 +22,19 @@ def right_insertion(a, x):
         else:
             high = mid
     
-    return low",wrong_answer,"AssertionError: input #24: expected 2, got 0",,
+    return low",wrong_answer,"AssertionError: input #24: expected 2, got 0",implementation,The binary search uses < where it needs <=
 3,Mbpp/473,"""""""
 Write a function to find the tuple intersection of elements in the given tuple list irrespective of their order.
 assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)] , [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}
 """"""","def tuple_intersection(test_list1, test_list2):
   return set([tuple(sorted(ele)) for ele in test_list1]) & set([tuple(sorted(ele)) for ele in test_list2])","def tuple_intersection(tup1, tup2):
-    return set(tup1).intersection(set(tup2))",wrong_answer,"AssertionError: input #0: expected {(4, 5), (5, 6), (3, 4)}, got {(3, 4)}",,
+    return set(tup1).intersection(set(tup2))",wrong_answer,"AssertionError: input #0: expected {(4, 5), (5, 6), (3, 4)}, got {(3, 4)}",spec_comprehension,the function only matches exact tuples
 4,Mbpp/89,"""""""
 Write a function to find the closest smaller number than n.
 assert closest_num(11) == 10
 """"""","def closest_num(N):
   return (N - 1)","def closest_num(n):
-    return n - 1 if n > 1 else 0",wrong_answer,"AssertionError: input #3: expected -6, got 0",,
+    return n - 1 if n > 1 else 0",wrong_answer,"AssertionError: input #3: expected -6, got 0",spec_comprehension,"The model adds a rule the problem never states, returning 0 for any input of 1 or less"
 5,HumanEval/114,"def minSubArraySum(nums):
     """"""
     Given an array of integers nums, find the minimum sum of any non-empty sub-array
@@ -62,7 +62,7 @@ assert closest_num(11) == 10
         current_sum = min(num, current_sum + num)
         max_sum = max(max_sum, current_sum)
     
-    return max_sum",wrong_answer,AssertionError: This prints if this assert fails 1 (good for debugging!),,
+    return max_sum",wrong_answer,AssertionError: This prints if this assert fails 1 (good for debugging!),implementation,"the function used the right algorithm, Kadane's adapted for the minimum, but only converted half of it."
 6,Mbpp/763,"""""""
 Write a python function to find the minimum difference between any two elements in a given array. 
 assert find_min_diff((1,5,3,19,18,25),6) == 1
@@ -81,14 +81,14 @@ assert find_min_diff((1,5,3,19,18,25),6) == 1
         if diff < min_diff:  # If the current difference is smaller than min_diff, update min_diff
             min_diff = diff
             
-    return min_diff",exception:AttributeError,AttributeError: 'tuple' object has no attribute 'sort',,
+    return min_diff",exception:AttributeError,AttributeError: 'tuple' object has no attribute 'sort',spec_comprehension,"The problem's only example passes a tuple, but the model assumed a list and called .sort(), so it crashes even on the given example."
 7,Mbpp/471,"""""""
 Write a python function to find the product of the array multiplication modulo n.
 assert find_remainder([ 100, 10, 5, 25, 35, 14 ],11) ==9
 """"""","def find_remainder(arr, n): 
     from functools import reduce
     return reduce(lambda x, y: x * y, arr) % n","def find_remainder(arr, n):
-    return sum(x % n for x in arr) % n",wrong_answer,"AssertionError: input #0: expected 9, got 2",,
+    return sum(x % n for x in arr) % n",wrong_answer,"AssertionError: input #0: expected 9, got 2",spec_comprehension,The question asks for product but the small_model_code calculates sum
 8,Mbpp/428,"""""""
 Write a function to sort the given array by using shell sort.
 assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]
@@ -118,25 +118,25 @@ assert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 
 
             arr[j + gap] = temp
 
-        gap //= 2",wrong_answer,"AssertionError: input #0: expected [2, 3, 4, 5, 12, 12, 23, 56, 81, 95], got None",,
+        gap //= 2",wrong_answer,"AssertionError: input #0: expected [2, 3, 4, 5, 12, 12, 23, 56, 81, 95], got None",implementation,"The shell sort logic is correct, but the function never returns it"
 9,Mbpp/14,"""""""
 Write a python function to find the volume of a triangular prism.
 assert find_Volume(10,8,6) == 240
 """"""","def find_Volume(l,b,h) : 
     return ((l * b * h) / 2)","def find_Volume(length, width, height):
-    return length * width * height",wrong_answer,"AssertionError: input #0: expected 240.0, got 480",,
+    return length * width * height",wrong_answer,"AssertionError: input #0: expected 240.0, got 480",implementation,"The model understood the task, but used the wrong formula"
 10,Mbpp/775,"""""""
 Write a python function to check whether every odd index contains odd numbers of a given list.
 assert odd_position([2,1,4,3,6,7,6,3]) == True
 """"""","def odd_position(nums):
 	return all(n % 2 == 1 for n in nums[1::2])","def odd_position(lst):
-    return all(len(str(i)) % 2 != 0 for i in lst[::2])",wrong_answer,"AssertionError: input #2: expected False, got True",,
+    return all(len(str(i)) % 2 != 0 for i in lst[::2])",wrong_answer,"AssertionError: input #2: expected False, got True",spec_comprehension,"The function checks the even indices, and it tests whether each number has an odd count of digits"
 11,Mbpp/432,"""""""
 Write a function to find the median length of a trapezium.
 assert median_trapezium(15,25,35)==20
 """"""","def median_trapezium(base1,base2,height):
     return (base1 + base2) / 2","def median_trapezium(a, b, c):
-    return (a + b + c) / 2",wrong_answer,"AssertionError: input #0: expected 20.0, got 37.5",,
+    return (a + b + c) / 2",wrong_answer,"AssertionError: input #0: expected 20.0, got 37.5",implementation,The code used the wrong formula
 12,HumanEval/103,"def rounded_avg(n, m):
     """"""You are given two positive integers n and m, and your task is to compute the
     average of the integers from n through m (including n and m). 
@@ -156,7 +156,7 @@ assert median_trapezium(15,25,35)==20
     if n > m:
         return -1
     avg = round((n + m) / 2)
-    return bin(avg)[2:]",wrong_answer,AssertionError,,
+    return bin(avg)[2:]",wrong_answer,AssertionError,spec_comprehension,"The model strips ""0b"" prefix it with bin(avg)[2:]"
 13,HumanEval/126,"def is_sorted(lst):
     '''
     Given a list of numbers, return whether or not they are sorted
@@ -188,7 +188,7 @@ assert median_trapezium(15,25,35)==20
             continue
         else:
             break
-    return True",wrong_answer,AssertionError,,
+    return True",wrong_answer,AssertionError,spec_comprehension,The model ignores the stated rule that more than two copies of the same number must return False
 14,HumanEval/146,"def specialFilter(nums):
     """"""Write a function that takes an array of numbers as input and returns 
     the number of elements in the array that are greater than 10 and both 
@@ -209,7 +209,7 @@ assert median_trapezium(15,25,35)==20
     for num in nums:
         if abs(num) > 10 and int(str(abs(num))[0]) % 2 != 0 and int(str(abs(num))[-1]) % 2 != 0:
             count += 1
-    return count",wrong_answer,AssertionError,,
+    return count",wrong_answer,AssertionError,spec_comprehension,"The problem says to count numbers greater than 10, but the model checks abs(num) > 10"
 15,Mbpp/6,"""""""
 Write a python function to check whether the two numbers differ at one bit position only or not.
 assert differ_At_One_Bit_Pos(13,9) == True
@@ -217,7 +217,7 @@ assert differ_At_One_Bit_Pos(13,9) == True
     return x > 0 and (x & (x - 1)) == 0
 def differ_At_One_Bit_Pos(a: int,b: int):
     return is_Power_Of_Two(a ^ b)","def differ_At_One_Bit_Pos(num1, num2):
-    return bin(num1 ^ num2).count('1') == 1",wrong_answer,"AssertionError: input #7: expected False, got True",,
+    return bin(num1 ^ num2).count('1') == 1",wrong_answer,"AssertionError: input #7: expected False, got True",implementation,it misses the negative-number edge case
 16,Mbpp/259,"""""""
 Write a function to maximize the given two tuples.
 assert maximize_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((6, 7), (4, 9), (2, 9), (7, 10))
@@ -230,13 +230,13 @@ assert maximize_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1,
     # Merge the sorted tuples into one
     merged_tuple = sorted_tuple1 + sorted_tuple2
     
-    return merged_tuple",wrong_answer,"AssertionError: input #0: expected ((6, 7), (4, 9), (2, 9), (7, 10)), got [(1, 10), (2, 9), (4, 5), (1, 3), (3, 9), (6, 7), (7, 3), (1, 1)]",,
+    return merged_tuple",wrong_answer,"AssertionError: input #0: expected ((6, 7), (4, 9), (2, 9), (7, 10)), got [(1, 10), (2, 9), (4, 5), (1, 3), (3, 9), (6, 7), (7, 3), (1, 1)]",spec_comprehension,"The task is to take the element-wise maximum of matching tuples, but the model sorts each tuple by its second element and joins them, solving a different problem"
 17,Mbpp/56,"""""""
 Write a python function to check if a given number is one less than twice its reverse.
 assert check(70) == False
 """"""","def check(n):    
     return n == 2 * int(str(n)[::-1]) - 1","def check(n):
-    return n - 2 * int(str(n)[::-1]) == 0",wrong_answer,"AssertionError: input #2: expected True, got False",,
+    return n - 2 * int(str(n)[::-1]) == 0",wrong_answer,"AssertionError: input #2: expected True, got False",implementation,Missing -1
 18,HumanEval/81,"def numerical_letter_grade(grades):
     """"""It is the last week of the semester and the teacher has to give the grades
     to students. The teacher has been making her own algorithm for grading.
@@ -313,7 +313,7 @@ assert check(70) == False
     Example:
     grade_equation([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']
     """"""
-    return [grade_equation(gpa) for gpa in grades]",missing_name_or_import,NameError: name 'grade_equation' is not defined,,
+    return [grade_equation(gpa) for gpa in grades]",missing_name_or_import,NameError: name 'grade_equation' is not defined,dependency,"The code calls grade_equation, that it is not defined"
 19,HumanEval/74,"def total_match(lst1, lst2):
     '''
     Write a function that accepts two lists of strings and returns the list that has 
@@ -352,7 +352,7 @@ assert check(70) == False
     total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']
     total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']
     """"""
-    return lst1 if sum(len(s) for s in lst1) < sum(len(s) for s in lst2) else lst2",wrong_answer,AssertionError,,
+    return lst1 if sum(len(s) for s in lst1) < sum(len(s) for s in lst2) else lst2",wrong_answer,AssertionError,implementation,Used < instead of <=
 20,Mbpp/580,"""""""
 Write a function to remove uneven elements in the nested mixed tuple.
 assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)
@@ -366,7 +366,7 @@ assert extract_even((4, 5, (7, 6, (2, 4)), 6, 8)) == (4, (6, (2, 4)), 6, 8)
 	return res 
 def extract_even(test_tuple):
 	return even_ele(test_tuple)","def extract_even(mixed_tuple):
-    return tuple(item for item in mixed_tuple if isinstance(item, int) and item % 2 == 0)",wrong_answer,"AssertionError: input #0: expected (4, (6, (2, 4)), 6, 8), got (4, 6, 8)",,
+    return tuple(item for item in mixed_tuple if isinstance(item, int) and item % 2 == 0)",wrong_answer,"AssertionError: input #0: expected (4, (6, (2, 4)), 6, 8), got (4, 6, 8)",spec_comprehension,The function ignores the nested tuples
 21,HumanEval/75,"def is_multiply_prime(a):
     """"""Write a function that returns true if the given number is the multiplication of 3 prime numbers
     and false otherwise.
@@ -402,7 +402,7 @@ def extract_even(test_tuple):
             count += 1
             if count > 3:
                 return False
-    return count == 3",wrong_answer,AssertionError,,
+    return count == 3",wrong_answer,AssertionError,implementation,The model counts distinct prime factors instead of prime factors with repeats
 22,HumanEval/148,"def bf(planet1, planet2):
     '''
     There are eight planets in our solar system: the closerst to the Sun 
@@ -434,7 +434,7 @@ def extract_even(test_tuple):
     if index1 < index2:
         return tuple(planets[index1+1:index2])
     else:
-        return tuple(planets[index2+1:index1])",exception:ValueError,ValueError: list.index(x): x not in list,,
+        return tuple(planets[index2+1:index1])",exception:ValueError,ValueError: list.index(x): x not in list,spec_comprehension,the model skips the empty tuple check
 23,Mbpp/167,"""""""
 Write a python function to find the smallest power of 2 greater than or equal to n.
 assert next_power_of_2(0) == 1
@@ -449,13 +449,13 @@ assert next_power_of_2(0) == 1
     if n <= 0:
         return 1
     else:
-        return 2 ** int(math.ceil(math.log2(n)))",missing_name_or_import,NameError: name 'math' is not defined. Did you mean: '_math'? Or did you forget to import 'math'?,,
+        return 2 ** int(math.ceil(math.log2(n)))",missing_name_or_import,NameError: name 'math' is not defined. Did you mean: '_math'? Or did you forget to import 'math'?,dependency,The model deos not import math module
 24,Mbpp/91,"""""""
 Write a function to check if a string is present as a substring in a given list of string values.
 assert find_substring([""red"", ""black"", ""white"", ""green"", ""orange""],""ack"")==True
 """"""","def find_substring(str1, sub_str):
    return any(sub_str in s for s in str1)","def find_substring(lst, sub):
-    return sub in lst",wrong_answer,"AssertionError: input #0: expected True, got False",,
+    return sub in lst",wrong_answer,"AssertionError: input #0: expected True, got False",spec_comprehension,the model checks whether the string is an exact item of the list
 25,Mbpp/120,"""""""
 Write a function to find the maximum absolute product between numbers in pairs of tuples within a given list.
 assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36
@@ -474,7 +474,7 @@ assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36
             max_product = product
     
     # Return the maximum product found
-    return max_product",wrong_answer,"AssertionError: input #3: expected 200, got -30",,
+    return max_product",wrong_answer,"AssertionError: input #3: expected 200, got -30",spec_comprehension,the code never takes the absolute value
 26,Mbpp/256,"""""""
 Write a python function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.
 assert count_Primes_nums(5) == 2
@@ -489,7 +489,7 @@ assert count_Primes_nums(5) == 2
             for i in range(p * p, n + 1, p):
                 primes[i] = False
         p += 1
-    return sum(primes[2:])",wrong_answer,"AssertionError: input #0: expected 2, got 3",,
+    return sum(primes[2:])",wrong_answer,"AssertionError: input #0: expected 2, got 3",implementation,"n is included, it should be excluded"
 27,HumanEval/137,"def compare_one(a, b):
     """"""
     Create a function that takes integers, floats, or strings representing
@@ -524,7 +524,7 @@ assert count_Primes_nums(5) == 2
     elif b > a:
         return b
     else:
-        return None",wrong_answer,AssertionError,,
+        return None",wrong_answer,AssertionError,spec_comprehension,"the function converts strings to floats before comparing and returns the converted value, but it is supposed to return larger value"
 28,Mbpp/301,"""""""
 Write a function to find the depth of a dictionary.
 assert dict_depth({'a':1, 'b': {'c': {'d': {}}}})==4
@@ -537,13 +537,13 @@ def dict_depth(d):
     if isinstance(d, dict):
         return 1 + max(dict_depth(v) for v in d.values())
     else:
-        return 0",exception:ValueError,ValueError: max() iterable argument is empty,,
+        return 0",exception:ValueError,ValueError: max() iterable argument is empty,implementation,the function doesn't handle an empty dictionary
 29,Mbpp/279,"""""""
 Write a function to find the nth decagonal number.
 assert is_num_decagonal(3) == 27
 """"""","def is_num_decagonal(n): 
 	return 4 * n * n - 3 * n","def is_num_decagonal(n):
-    return n * (3 * n - 1) // 2",wrong_answer,"AssertionError: input #0: expected 27, got 12",,
+    return n * (3 * n - 1) // 2",wrong_answer,"AssertionError: input #0: expected 27, got 12",implementation,used the formula for pentagonal numbers instead of decagonal ones
 30,Mbpp/9,"""""""
 Write a python function to find the minimum number of rotations (greater than 0) required to get the same string.
 assert find_Rotations(""aaaa"") == 1
@@ -554,4 +554,4 @@ assert find_Rotations(""aaaa"") == 1
         if s[i: i + n] == s[0: n]:
             return i
     return n","def find_Rotations(s):
-    return len(s) - s.find(s[0])",wrong_answer,"AssertionError: input #0: expected 1, got 4",,
+    return len(s) - s.find(s[0])",wrong_answer,"AssertionError: input #0: expected 1, got 4",implementation,"s.find(s[0]) always returns 0, so the function always returns the string's length"
