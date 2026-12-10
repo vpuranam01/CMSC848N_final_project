@@ -1,7 +1,7 @@
 [project]
 name = "risk-aware-router"
 version = "0.1.0"
-description = "Risk-aware routing between a small and large code model, calibrated per task group, with load-aware escalation."
+description = "Risk-calibrated routing between a small and a large code model, with a post-generation example check."
 requires-python = ">=3.10"
 dependencies = [
     "requests>=2.31",
