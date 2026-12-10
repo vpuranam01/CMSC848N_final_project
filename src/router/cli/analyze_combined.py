@@ -197,11 +197,16 @@ def learned_scores(tr, E, s_ok, l_ok, extra_E, extra_s_ok, extra_l_ok, seed) -> 
 
 
 def one_split(seed, keys, bench, y, s_ok, l_ok, H, flag, frac_failed, has_ex, post, extra_H, extra_y,
-              layers, alpha, decisions: dict | None = None, learned: dict | None = None) -> dict:
+              layers, alpha, decisions: dict | None = None, learned: dict | None = None,
+              scores: dict | None = None) -> dict:
     """If `decisions` is given, it is filled with {router: {"test", "to_large",
     "small_ran", "score"}} (test indices, the two masks over them, and the
     router's score on them, or None for fixed rules), so other analyses
     (cli.analyze_cost) can score exactly the same routing decisions.
+
+    If `scores` is given, it is filled with {"split": (train, calib, test),
+    "probe", "stacked_post"}: those scores on ALL pool problems, so other
+    analyses (cli.analyze_ablations) can recalibrate their thresholds.
 
     `learned` = {"E", "extra_E", "extra_s_ok", "extra_l_ok"} adds the
     learned-router baselines (prompt embeddings for pool and extra problems)."""
@@ -226,6 +231,8 @@ def one_split(seed, keys, bench, y, s_ok, l_ok, H, flag, frac_failed, has_ex, po
     stack_tr = np.column_stack([oof, X_post[tr]])
     stacker = _lr().fit(stack_tr, y[tr])
     s_post = stacker.predict_proba(np.column_stack([p_all, X_post]))[:, 1]
+    if scores is not None:
+        scores.update(split=(tr, cal, te), probe=p_all, stacked_post=s_post)
 
     S, L, ones = s_ok[te], l_ok[te], np.ones(len(te), bool)
     res = {"n_test": len(te), "probe_layer": layers[j], "probe_C": C, "probe_train_cv_auc": cv_auc}
@@ -462,6 +469,8 @@ def load_pool(args, check_cache: Path) -> dict:
               f"({int((~learned['extra_s_ok'] & learned['extra_l_ok']).sum())} large-only)")
     return {
         "keys": keys,
+        "problems": {k: problems[k] for k in keys},
+        "extra_keys": extra_keys,   # task ids behind extra_H / extra_y, same order
         "small": {k: small[k] for k in keys},
         "large": {k: large[k] for k in keys},
         "bench": np.array(["he" if is_he(k) else "mp" for k in keys]),
@@ -481,11 +490,12 @@ def load_pool(args, check_cache: Path) -> dict:
     }
 
 
-def run_split(pool: dict, seed: int, alpha: float, decisions: dict | None = None) -> dict:
+def run_split(pool: dict, seed: int, alpha: float, decisions: dict | None = None,
+              scores: dict | None = None) -> dict:
     p = pool
     return one_split(seed, p["keys"], p["bench"], p["y"], p["s_ok"], p["l_ok"], p["H"], p["flag"],
                      p["frac_failed"], p["has_ex"], p["post"], p["extra_H"], p["extra_y"],
-                     p["layers"], alpha, decisions, p.get("learned"))
+                     p["layers"], alpha, decisions, p.get("learned"), scores)
 
 
 def split_curves(pool: dict, decisions: dict, n_points: int = 51) -> dict:
