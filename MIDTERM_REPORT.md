@@ -2,6 +2,11 @@
 
 Akhilesh Puranam, Aadesh Kabra, Harshil Agarwal
 
+> **Midterm snapshot (October 2026), kept for reference.** Statements about the code and
+> results describe the project at that time; for example, there was no GPU access and the
+> test suite had 91 tests. The current results are in `README.md`, and the module-by-module
+> notes this report refers to are now in `docs/implementation_notes.md`.
+
 This report covers: the research question, related work, the implemented
 method, preliminary evidence, limitations, and an updated evaluation plan.
 `README.md` is the deeper implementation reference (module-by-module, with

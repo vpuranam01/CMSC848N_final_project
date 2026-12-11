@@ -201,6 +201,7 @@ All are run as `python -m router.cli.<name>` from the repository root.
 | `scripts/zaratan/lib_vllm.sh`, `check_models.py`, `smoke.slurm`, `import_probe.slurm` | Shared Slurm helpers, offline model check, smoke test, import timing |
 | `scripts/nexus/*` | The same jobs on the Nexus cluster; `signals.slurm` runs `extract_model_signals` |
 | `scripts/check_benchmark_references.py` | Checks that every reference solution passes its own tests |
+| `scripts/taxonomy_agreement.py` | Failure-taxonomy counts, example-check catch rates and human spot-check agreement |
 | `scripts/diagnose_failures.py` | Groups failed answers by exception type, to catch harness bugs |
 
 ## 5. Engineering checks covered by tests

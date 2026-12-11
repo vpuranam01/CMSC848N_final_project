@@ -1,8 +1,8 @@
 #!/bin/bash
 # Small-model failure signals (router.cli.extract_model_signals) on one Nexus
 # RTX A5000: one forward pass per problem over the 1.5B's own Zaratan answers.
-# No vLLM, no generation. Output is analysed on the Mac with
-# router.cli.analyze_signals.
+# No vLLM, no generation. Output is analysed on a CPU with
+# router.cli.analyze_combined, analyze_routing --signals or analyze_apps --signals.
 #
 # Submit from the project dir:
 #   smoke:  LIMIT=5 sbatch --time=00:15:00 scripts/nexus/signals.slurm

@@ -155,9 +155,9 @@ group level, without seeing the judge's labels
 the human called implementation (6 of 10). The judge therefore leans toward spec comprehension,
 and the 54% above is likely an overestimate.
 
-The catch rates and the spot-check agreement are computed by joining these files with
-`data/results/analysis_combined/example_checks.jsonl`; no command in the repository prints them
-directly.
+The counts, catch rates and spot-check agreement in this section come from
+`python scripts/taxonomy_agreement.py`, which joins these files with
+`data/results/analysis_combined/example_checks.jsonl`.
 
 ## 4. Scale check: APPS
 
@@ -268,6 +268,7 @@ are for a laptop CPU (Apple M3 Pro). The first run downloads HumanEval, MBPP+, o
 | Learning curve | `python -m router.cli.learning_curve` | `data/results/analysis_learning_curve/` | ~1.2 min |
 | APPS ([§4](#4-scale-check-apps)) | `python -m router.cli.analyze_apps` (needs `apps_prepared.jsonl`, below) | `data/results/analysis_apps_no_samples/` | seconds with the committed caches; 10–20 min without |
 | Example check on the local Ollama runs | `python -m router.cli.eval_example_cascade --benchmark mbpp_plus --records data/results/mbpp_plus_t0.jsonl` | stdout + `data/results/example_check_mbpp_plus_t0.jsonl` | ~10 s |
+| Taxonomy catch rates and spot-check agreement ([§3](#3-why-the-example-check-works-failure-taxonomy)) | `python scripts/taxonomy_agreement.py` | stdout | ~1 s |
 | Taxonomy counts (no LLM calls), per benchmark | `python -m router.cli.categorize_failures summarize --results data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl --benchmark mbpp_plus --out-dir data/labels/failure_taxonomy_zaratan/mbpp_plus` | stdout | ~1 s |
 
 Run every command from the repository root with the package installed (or `PYTHONPATH=src`).
@@ -353,7 +354,7 @@ tests/           188 tests
 configs/         run configurations (local Ollama, Zaratan, live, mock)
 scripts/         Zaratan and Nexus Slurm jobs; benchmark sanity checks
 data/labels/     task-group labels; failure taxonomy and the human spot check
-data/results/    saved model answers, signals and every analysis output
+data/results/    saved model answers, signals and every analysis output (index: data/results/README.md)
 ```
 
 **Commands** (`python -m router.cli.<name>`):

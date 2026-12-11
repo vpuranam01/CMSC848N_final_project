@@ -1,5 +1,15 @@
 # Post-midterm progress
 
+> **Dated working log, last updated 4 Dec 2026.** The current results, method and
+> reproduction steps are in `README.md`. Items listed below as open have since been done:
+>
+> - the APPS router analysis on the Zaratan runs (`router.cli.analyze_apps`; README §4)
+> - the blind human spot check of the failure taxonomy (README §3)
+> - the ablation table, which shows load-aware escalation and per-group thresholds give no
+>   measurable gain (`router.cli.analyze_ablations`; README §2)
+>
+> The test suite now has 188 tests.
+
 What we have done since the midterm feedback (score 88.4/100), what we found,
 and how to reproduce it. Status as of 28 Nov 2026; §6 (learned-router
 baseline, curves, confidence intervals, learning curve) added 3 Dec 2026;

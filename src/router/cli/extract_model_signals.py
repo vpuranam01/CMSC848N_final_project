@@ -18,7 +18,8 @@ differ in WHEN a router could use them:
     * mean / min token log-prob and mean entropy over the whole answer
 
 Run on a GPU node (scripts/nexus/signals.slurm); the output .npz is analysed
-on CPU by router.cli.analyze_signals. Uses the records' own `prompt_text` and
+on CPU by router.cli.analyze_combined, analyze_routing (--signals) and
+analyze_apps (--signals). Uses the records' own `prompt_text` and
 `raw_response`, so the features match exactly what the model saw and wrote.
 """
 
