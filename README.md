@@ -329,6 +329,7 @@ are for a laptop CPU (Apple M3 Pro). The first run downloads HumanEval, MBPP+, o
 | Learning curve | `python -m router.cli.learning_curve` | `data/results/analysis_learning_curve/` | ~1.2 min |
 | APPS ([§4](#4-scale-check-apps)) | `python -m router.cli.analyze_apps` (needs `apps_prepared.jsonl`, below) | `data/results/analysis_apps_no_samples/` | seconds with the committed caches; 10–20 min without |
 | Missed rescues, answer-confidence cascade, unvalidated examples ([§5](#5-a-certifiable-risk-missed-rescues)) | `python -m router.cli.analyze_extensions` (APPS part needs `apps_prepared.jsonl`; `--skip-apps` without it) | `data/results/analysis_extensions/` | ~2 min with `--skip-apps` and the committed caches |
+| Report figures: Figure 1 and the Appendix B GPU-time figure | `python -m router.cli.plot_report_figures` (`--replot` redraws from the saved curves in seconds) | `data/results/analysis_extensions/figure*.png`, `figure_curves.json` | a few minutes |
 | Example check on the local Ollama runs | `python -m router.cli.eval_example_cascade --benchmark mbpp_plus --records data/results/mbpp_plus_t0.jsonl` | stdout + `data/results/example_check_mbpp_plus_t0.jsonl` | ~10 s |
 | Taxonomy catch rates and spot-check agreement ([§3](#3-why-the-example-check-works-failure-taxonomy)) | `python scripts/taxonomy_agreement.py` | stdout | ~1 s |
 | Taxonomy counts (no LLM calls), per benchmark | `python -m router.cli.categorize_failures summarize --results data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl --benchmark mbpp_plus --out-dir data/labels/failure_taxonomy_zaratan/mbpp_plus` | stdout | ~1 s |
@@ -433,6 +434,7 @@ data/results/    saved model answers, signals and every analysis output (index: 
 | `learning_curve` | Router AUC vs training-set size |
 | `analyze_apps` | Routers on APPS, with per-difficulty thresholds |
 | `analyze_extensions` | Missed-rescue calibration, answer-confidence cascade, example check without reference validation |
+| `plot_report_figures` | The report's figures: problems solved vs share sent to the 7B and vs measured GPU time |
 | `eval_example_cascade` | Example check on a single records file |
 | `categorize_failures` | Failure taxonomy (LLM judge) and its summary |
 | `extract_model_signals` | Hidden states and token log-probabilities from the 1.5B (GPU) |

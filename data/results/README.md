@@ -13,7 +13,7 @@ temperature 0.
 | `analysis_ablations/` | With-vs-without table for each component | `router.cli.analyze_ablations` |
 | `analysis_learning_curve/` | Router AUC vs training-set size | `router.cli.learning_curve` |
 | `analysis_apps_no_samples/` | APPS routing with the statement samples removed from the hidden tests; the two JSONL files are caches | `router.cli.analyze_apps` |
-| `analysis_extensions/` | Missed-rescue calibration, the answer-confidence cascade, and the example check with all parsed examples instead of reference-validated ones (pool and APPS); the two JSONL files are caches of the unvalidated checks | `router.cli.analyze_extensions` |
+| `analysis_extensions/` | Missed-rescue calibration, the answer-confidence cascade, and the example check with all parsed examples instead of reference-validated ones (pool and APPS); the two JSONL files are caches of the unvalidated checks; the report's figures and their averaged curves (`figure*.png`, `figure_curves.json`) | `router.cli.analyze_extensions`, `router.cli.plot_report_figures` |
 | `analysis/` | Earlier analysis on HumanEval + original MBPP (1,124 problems, split seed 0): TF-IDF and learned routers, α-feasibility simulation, error kinds | `router.cli.analyze_routing` |
 | `analysis_signals/` | The same, with the 1.5B's hidden-state and confidence signals | `router.cli.analyze_routing --signals` |
 | `analysis_seeds/` | The same, over split seeds 1–10, with one log per seed; `summary.json` gathers the per-seed numbers | `router.cli.analyze_routing --signals --seed N` |
