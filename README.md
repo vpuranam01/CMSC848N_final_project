@@ -18,6 +18,25 @@ of 100%, and uses **68.3% of the 7B's GPU time**, counting both model calls when
 Routers that read only the problem text rank failures poorly (AUC 0.52–0.61), give no
 detectable gain over random routing, and gain about 0.03 AUC from ten times more training data.
 
+## Quick demo (CPU, about 2 minutes)
+
+Reruns the main comparison from the committed model outputs. No GPU or model download is needed.
+
+```bash
+git clone https://github.com/vpuranam01/CMSC848N_final_project.git
+cd CMSC848N_final_project
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+mkdir -p /tmp/demo && cp data/results/analysis_combined/example_checks.jsonl /tmp/demo/
+python -m router.cli.analyze_combined --no-learned --out-dir /tmp/demo
+```
+
+It prints, for each router, the share of test problems solved, the share sent to the 7B, the
+failure rate among kept problems and the AUC over 20 splits, followed by the paired 95%
+intervals (the example check vs always-7B line is the main result above). The report and the
+quality-vs-share plot are written to `/tmp/demo/`. To reproduce every table, including the
+learned routers and APPS, see [§8](#8-reproducing-the-results).
+
 ---
 
 ## Contents
