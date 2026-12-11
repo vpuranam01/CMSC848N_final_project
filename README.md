@@ -26,11 +26,12 @@ detectable gain over random routing, and gain about 0.03 AUC from ten times more
 2. [Ablations: which components earn their place](#2-ablations-which-components-earn-their-place)
 3. [Why the example check works: failure taxonomy](#3-why-the-example-check-works-failure-taxonomy)
 4. [Scale check: APPS](#4-scale-check-apps)
-5. [Method](#5-method)
-6. [Limitations](#6-limitations)
-7. [Reproducing the results](#7-reproducing-the-results)
-8. [Repository map](#8-repository-map)
-9. [Further documentation](#9-further-documentation)
+5. [A certifiable risk: missed rescues](#5-a-certifiable-risk-missed-rescues)
+6. [Method](#6-method)
+7. [Limitations](#7-limitations)
+8. [Reproducing the results](#8-reproducing-the-results)
+9. [Repository map](#9-repository-map)
+10. [Further documentation](#10-further-documentation)
 
 ---
 
@@ -41,7 +42,7 @@ temperature 0 with up to 1,024 new tokens. The pool is 164 HumanEval + 378 MBPP+
 of 20 random splits uses 40% for training, 30% for calibration and 30% (163 problems) for
 testing, stratified by benchmark × small-model outcome. Every router sees the same splits and is
 scored on the same test problems. Thresholds are set on the calibration split by the
-(F+1)/(k+1) rule at α = 0.2 ([§5](#5-method)). All numbers are means over the 20 splits.
+(F+1)/(k+1) rule at α = 0.2 ([§6](#6-method)). All numbers are means over the 20 splits.
 
 | Router | Decides | Solved | Sent to 7B | GPU time vs always-7B | AUC | Splits over α |
 |---|---|---|---|---|---|---|
@@ -179,10 +180,68 @@ but the 1.5B fails 93% of problems, so **α = 0.2 is essentially out of reach**.
 check keeps 15% of problems on the 1.5B, and the retained failure rate exceeds α in every
 split. The probe keeps nothing in 19 of 20 splits. Probe-then-check keeps some problems in 8
 splits and stays under α in only 1 of them. Thresholds per difficulty level change nothing.
-On data this hard, a different risk measure is needed; this is left open.
+On data this hard, the failure rate among kept problems is the wrong target; [§5](#5-a-certifiable-risk-missed-rescues)
+bounds missed rescues instead.
 Source: `data/results/analysis_apps_no_samples/apps_report.json`.
 
-## 5. Method
+## 5. A certifiable risk: missed rescues
+
+The failure rate among kept problems has two problems as a routing target:
+- **It counts failures no escalation can fix.** Even the perfect router has a retained failure
+  rate of 22.8% on the pool, above α = 0.2, because it keeps the 99 problems neither model
+  solves.
+- **It is not monotone in the threshold,** so conformal risk control does not certify it.
+
+A **missed rescue** is a problem the router kept on the 1.5B that the 7B would have solved.
+The missed-rescue rate (over all problems) can only grow as the threshold keeps more
+problems, so conformal risk control applies exactly. The threshold is the largest τ with
+(missed rescues on calibration + 1) / (n + 1) ≤ α, and then the expected missed-rescue rate
+on new problems is at most α, under exchangeability.
+
+**Calibrated check:** escalate if the example check flags the answer, *or* if the probe score
+is above a threshold calibrated this way. Flagged problems are always escalated, so they never
+count as missed. Mean over the same 20 splits (`router.cli.analyze_extensions`):
+
+| Router | α = 2%: solved | sent to 7B | α = 5%: solved | sent to 7B |
+|---|---|---|---|---|
+| Text-only routers (3) | 75.6–75.8% | 90.1–91.6% | 73.2–74.1% | 73.1–74.9% |
+| Hidden-state probe | 76.9% | 76.1% | 74.4% | 60.3% |
+| Answer confidence alone | 76.7% | 78.8% | 75.1% | 57.4% |
+| Example check + confidence | 78.3% | 57.6% | 76.8% | 33.9% |
+| **Calibrated check** | **78.0%** | **56.9%** | **77.1%** | **34.5%** |
+
+- At α = 5%, the calibrated check matches always-7B (77.0%) while sending it 34.5% of problems.
+  At α = 2% it solves 78.0%, above always-7B, because it keeps the 27 problems only the 1.5B
+  solves.
+- **The bound holds on average, not in every split.** The realized missed-rescue rate averages
+  4.4% at α = 5% and 2.1% at α = 2%, and exceeds α in 6 and 7 of 20 splits. This is expected
+  for a guarantee that holds in expectation over calibration draws.
+- **The fixed example check alone** misses 5.7% of problems on the pool and 1.7% on APPS, where it
+  rescues 265 of the 310 problems the 7B can fix. On APPS this protection is expensive: it
+  sends 85% of problems to the 7B after running the 1.5B on all of them, which is 1.3× the
+  measured GPU time of always using the 7B.
+- **Text-only routers sit close to random routing** here as well: with no signal, meeting
+  the bound requires sending most problems to the 7B. 20.7% of pool problems are large-only.
+
+**Answer confidence as a cascade.** Escalating when the 1.5B's mean token log-probability on its
+own answer is low (AUC 0.73), with no execution, solves 75.9% at α = 0.2 while sending 67.2% of
+problems to the 7B. That costs 1.04× the GPU time of always using the 7B, against 0.68× for the
+example check.
+
+**No reference solution is needed.** A deployed router has no reference solution to validate
+the parsed examples. Checking against every parsed example (797 instead of 782) instead:
+
+| Fixed rule | Pool: false alarms | Pool: sent to 7B | Pool: solved | APPS: false alarms | APPS: sent to 7B |
+|---|---|---|---|---|---|
+| Validated examples | 0 / 331 | 25.5% | 76.0% | 11 / 175 | 85.4% |
+| All parsed examples | 3 / 331 | 26.4% | 76.2% | 12 / 175 | 87.7% |
+
+All 3 new false alarms are on HumanEval; on MBPP+ the two versions differ by 2 examples and give
+identical decisions. These are whole-dataset numbers for a fixed rule, so they differ slightly
+from the split means above (25.5% vs 25.8% sent to the 7B). Source:
+`data/results/analysis_extensions/extensions_report.json`.
+
+## 6. Method
 
 - **Models and generation.** Each model answers every problem once, and the answer is scored by
   executing the benchmark's tests in a sandboxed subprocess. All routers are then evaluated
@@ -212,12 +271,14 @@ Source: `data/results/analysis_apps_no_samples/apps_report.json`.
   compute (2 × non-embedding parameters × tokens). A post-generation router pays for the 1.5B on
   every problem and for the 7B on every escalation (`router.cli.analyze_cost`).
 
-## 6. Limitations
+## 7. Limitations
 
-- **α is not met in every split.** The example check's retained failure averages 0.177 and
-  exceeds α = 0.2 in 15% of splits. The probe averages 0.201, just over α, and exceeds it in 45%.
-  The +1 correction barely changes this. With 163 calibration problems per split, the rule is
-  an empirical procedure, not a certificate.
+- **The retained-failure bound is empirical.** The example check's retained failure averages
+  0.177 and exceeds α = 0.2 in 15% of splits. The probe averages 0.201, just over α, and exceeds
+  it in 45%. The +1 correction barely changes this. With 163 calibration problems per split,
+  this rule is an empirical procedure, not a certificate. The missed-rescue bound
+  ([§5](#5-a-certifiable-risk-missed-rescues)) is certified, but only in expectation over
+  calibration draws: it is exceeded in 6–7 of 20 splits.
 - **Intervals are ±2–3 points** for differences in problems solved, from 542 problems.
 - **HumanEval's docstring examples overlap its hidden tests** (73% of them are also tests), which
   favours the example check there. MBPP+ shows one example out of about 109 tests per problem.
@@ -232,7 +293,7 @@ Source: `data/results/analysis_apps_no_samples/apps_report.json`.
 - **The APPS probe results cannot be rerun from this repository**: their input
   (`data/results/signals_8789484.npz`) is not committed.
 
-## 7. Reproducing the results
+## 8. Reproducing the results
 
 ### Install
 
@@ -267,6 +328,7 @@ are for a laptop CPU (Apple M3 Pro). The first run downloads HumanEval, MBPP+, o
 | Ablations ([§2](#2-ablations-which-components-earn-their-place)) | `python -m router.cli.analyze_ablations` | `data/results/analysis_ablations/` | ~1.2 min |
 | Learning curve | `python -m router.cli.learning_curve` | `data/results/analysis_learning_curve/` | ~1.2 min |
 | APPS ([§4](#4-scale-check-apps)) | `python -m router.cli.analyze_apps` (needs `apps_prepared.jsonl`, below) | `data/results/analysis_apps_no_samples/` | seconds with the committed caches; 10–20 min without |
+| Missed rescues, answer-confidence cascade, unvalidated examples ([§5](#5-a-certifiable-risk-missed-rescues)) | `python -m router.cli.analyze_extensions` (APPS part needs `apps_prepared.jsonl`; `--skip-apps` without it) | `data/results/analysis_extensions/` | ~2 min with `--skip-apps` and the committed caches |
 | Example check on the local Ollama runs | `python -m router.cli.eval_example_cascade --benchmark mbpp_plus --records data/results/mbpp_plus_t0.jsonl` | stdout + `data/results/example_check_mbpp_plus_t0.jsonl` | ~10 s |
 | Taxonomy catch rates and spot-check agreement ([§3](#3-why-the-example-check-works-failure-taxonomy)) | `python scripts/taxonomy_agreement.py` | stdout | ~1 s |
 | Taxonomy counts (no LLM calls), per benchmark | `python -m router.cli.categorize_failures summarize --results data/results/zaratan/zaratan_mbpp_plus_baseline.jsonl --benchmark mbpp_plus --out-dir data/labels/failure_taxonomy_zaratan/mbpp_plus` | stdout | ~1 s |
@@ -288,9 +350,12 @@ python -m router.cli.analyze_combined --out-dir /tmp/rerun
 ```
 
 `analyze_apps` keeps its caches the same way (`example_checks.jsonl` and
-`rescore_no_samples.jsonl` in its output directory). `analyze_cost`, `analyze_ablations` and
-`learning_curve` read the committed example checks by default (`--checks-cache`).
-`eval_example_cascade` takes `--output` instead of `--out-dir`.
+`rescore_no_samples.jsonl` in its output directory), and so does `analyze_extensions`
+(`example_checks_unfiltered_pool.jsonl` and `example_checks_unfiltered_apps.jsonl`).
+`analyze_cost`, `analyze_ablations` and `learning_curve` read the committed example checks by
+default (`--checks-cache`). `analyze_extensions` takes `--seeds` but no `--alpha`; it runs
+α = 2%, 5% and 10% for missed rescues. `eval_example_cascade` takes `--output` instead of
+`--out-dir`.
 
 Headline numbers reproduce exactly. Some per-split AUC values differ in the fourth decimal
 place across library versions, without changing any routing decision. One learning-curve cell
@@ -334,7 +399,7 @@ Before submitting the Zaratan jobs, change their `#SBATCH -A` account and `--mai
 Configurations are in `configs/` (`zaratan_small.yaml`, `zaratan_large.yaml`,
 `zaratan_live.yaml`); local Ollama runs use `configs/local_ollama*.yaml`.
 
-## 8. Repository map
+## 9. Repository map
 
 ```
 src/router/
@@ -367,6 +432,7 @@ data/results/    saved model answers, signals and every analysis output (index: 
 | `analyze_ablations` | With-vs-without table for each component |
 | `learning_curve` | Router AUC vs training-set size |
 | `analyze_apps` | Routers on APPS, with per-difficulty thresholds |
+| `analyze_extensions` | Missed-rescue calibration, answer-confidence cascade, example check without reference validation |
 | `eval_example_cascade` | Example check on a single records file |
 | `categorize_failures` | Failure taxonomy (LLM judge) and its summary |
 | `extract_model_signals` | Hidden states and token log-probabilities from the 1.5B (GPU) |
@@ -377,7 +443,7 @@ data/results/    saved model answers, signals and every analysis output (index: 
 | `compute_soft_labels` | Pass rates from multi-sample runs (built, not used in the results) |
 | `run_experiment`, `train_risk_predictor`, `calibrate_thresholds`, `train_group_classifier`, `eval_group_classifier_cross_domain`, `generate_demo_data` | Midterm pipeline (see `docs/implementation_notes.md`) |
 
-## 9. Further documentation
+## 10. Further documentation
 
 - `POST_MIDTERM_PROGRESS.md`: dated log of the work after the midterm, with more detail on each
   analysis.

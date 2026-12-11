@@ -167,6 +167,7 @@ All are run as `python -m router.cli.<name>` from the repository root.
 | `analyze_ablations` | With-vs-without table for each component | same, plus the live-run report | `data/results/analysis_ablations/` |
 | `learning_curve` | AUC vs training-set size | same | `data/results/analysis_learning_curve/` |
 | `analyze_apps` | Routers on APPS with per-difficulty thresholds | Zaratan APPS records; `apps_prepared.jsonl`; optional signals | `data/results/analysis_apps_<labels>/` |
+| `analyze_extensions` | Missed-rescue calibration (conformal risk control on a monotone loss), answer-confidence cascade, example check without reference validation | same pool as `analyze_combined`; APPS records and `apps_prepared.jsonl` unless `--skip-apps` | `data/results/analysis_extensions/` |
 | `eval_example_cascade` | Example check on one records file | records JSONL | stdout, per-answer JSONL |
 | `categorize_failures` | Failure taxonomy: `describe`, `propose`, `label` (LLM judge), `summarize` (no LLM) | records, labels | `data/labels/failure_taxonomy*/` |
 | `extract_model_signals` | One teacher-forced pass of the 1.5B over prompt + answer: hidden states at layers 7/14/21/28, prompt and answer log-probabilities and entropies | small-model records; GPU | `.npz` |
